@@ -84,11 +84,6 @@
       "count": 11
     }
   },
-  "components/blog/SeriesNav.tsx": {
-    "tailwindcss/no-arbitrary-value": {
-      "count": 4
-    }
-  },
   "components/blog/SeriesTableOfContents.tsx": {
     "tailwindcss/no-arbitrary-value": {
       "count": 4
@@ -97,11 +92,6 @@
   "components/blog/SpecimenLabel.tsx": {
     "tailwindcss/no-arbitrary-value": {
       "count": 8
-    }
-  },
-  "components/blog/UnifiedDetail.tsx": {
-    "tailwindcss/no-arbitrary-value": {
-      "count": 15
     }
   },
   "components/blog/WikiGraph.tsx": {

@@ -860,9 +860,16 @@ code {
   word-break: normal;
 }
 
-/* BLOG #32: Broadsheet Article Typography & First-Paragraph DropCap */
+/* BLOG #32 & BLOG #47: Broadsheet Article Typography & First-Paragraph DropCap */
 .editorial-article {
   word-break: keep-all;
+  font-size: 1.0625rem;
+  line-height: 1.82;
+}
+
+.editorial-article > p {
+  margin-top: 1.35em;
+  margin-bottom: 1.35em;
 }
 
 .editorial-article > p:first-child::first-letter {
@@ -880,24 +887,64 @@ code {
   content: none;
 }
 
-/* BLOG #36: Broadsheet Footnotes */
+/* BLOG #36 & BLOG #47: Broadsheet Footnotes (홈 D++ 괘선·라벨 정합) */
 .editorial-article .footnotes {
-  margin-top: 3rem;
+  margin-top: 3.5rem;
   padding-top: 1.5rem;
-  border-top: 1px solid var(--mds-color-border-default);
+  border-top: 2px solid var(--mds-color-text-primary);
   font-size: 0.875rem;
-  line-height: 1.65;
+  line-height: 1.7;
   color: var(--mds-color-text-secondary);
+}
+
+.editorial-article .footnotes::before {
+  content: 'FOOTNOTES • 각주';
+  display: block;
+  font-family: var(--mds-font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--mds-color-brand-primary);
+  margin-bottom: 0.875rem;
 }
 
 .editorial-article .footnotes ol {
   padding-left: 1.25rem;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.editorial-article .footnotes li {
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+  padding-left: 0.35rem;
+}
+
+.editorial-article .footnotes li::marker {
+  font-family: var(--mds-font-mono);
+  font-weight: 600;
+  color: var(--mds-color-brand-primary);
 }
 
 .editorial-article a[data-footnote-ref] {
-  font-family: var(--font-mono, monospace);
+  font-family: var(--mds-font-mono);
   font-size: 0.75em;
+  font-weight: 600;
   color: var(--mds-color-brand-primary);
   text-decoration: none;
   padding: 0 2px;
+}
+
+.editorial-article a[data-footnote-ref]:hover,
+.editorial-article a[data-footnote-backref]:hover {
+  text-decoration: underline;
+}
+
+.editorial-article a[data-footnote-backref] {
+  font-family: var(--mds-font-mono);
+  font-size: 0.8em;
+  color: var(--mds-color-brand-primary);
+  text-decoration: none;
+  margin-left: 0.25rem;
 }
