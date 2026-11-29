@@ -65,50 +65,54 @@ export function SearchBar({ className, autoFocus, onClose }: SearchBarProps) {
     >
       <div className="relative">
         <Search
-          className="absolute left-3 top-1/2 -translate-y-1/2"
+          className="absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
           style={{ color: 'var(--mds-color-text-muted)' }}
-          size={20}
+          size={16}
         />
         <input
           ref={inputRef}
           type="text"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search posts... (⌘K)"
-          className={cn(
-            'w-full pl-10 pr-10 py-2.5 rounded-lg',
-            'focus:outline-none focus:ring-2 focus:ring-offset-0',
-            'transition-colors'
-          )}
+          placeholder="Search archive &amp; garden... (⌘K)"
+          className="w-full pl-10 pr-10 py-3 font-mono text-sm border outline-none transition-colors"
           style={{
-            border: '1px solid var(--mds-color-border-default)',
-            backgroundColor: 'var(--mds-color-bg-elevated)',
+            borderColor: 'var(--mds-color-border-default)',
+            backgroundColor: 'var(--mds-color-bg-surface)',
             color: 'var(--mds-color-text-primary)',
           }}
+          onFocus={(e) =>
+            (e.currentTarget.style.borderColor =
+              'var(--mds-color-brand-primary)')
+          }
+          onBlur={(e) =>
+            (e.currentTarget.style.borderColor =
+              'var(--mds-color-border-default)')
+          }
           aria-label="Search posts"
         />
         {query && (
           <button
             type="button"
             onClick={handleClear}
-            className="absolute right-3 top-1/2 -translate-y-1/2 transition-colors"
+            className="absolute right-3.5 top-1/2 -translate-y-1/2 transition-colors"
             style={{ color: 'var(--mds-color-text-muted)' }}
             aria-label="Clear search"
           >
-            <X size={20} />
+            <X size={16} />
           </button>
         )}
       </div>
       <p
-        className="mt-2 text-xs"
+        className="mt-2 font-mono text-xs uppercase tracking-[0.14em]"
         style={{ color: 'var(--mds-color-text-muted)' }}
       >
         Press{' '}
         <kbd
-          className="px-1.5 py-0.5 rounded"
+          className="px-1.5 py-0.5 border"
           style={{
             backgroundColor: 'var(--mds-color-bg-overlay)',
-            border: '1px solid var(--mds-color-border-default)',
+            borderColor: 'var(--mds-color-border-default)',
             color: 'var(--mds-color-text-secondary)',
           }}
         >

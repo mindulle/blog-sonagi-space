@@ -12,3 +12,9 @@ export type { EndMarkProps } from './EndMark';
 
 export { EditorialColumn } from './EditorialColumn';
 export type { EditorialColumnProps } from './EditorialColumn';
+
+export { EditorialPageHeader } from './EditorialPageHeader';
+export type { EditorialPageHeaderProps } from './EditorialPageHeader';
+
+export { EditorialEndRule } from './EditorialEndRule';
+export type { EditorialEndRuleProps } from './EditorialEndRule';

@@ -64,11 +64,11 @@ export function Pagination({
   const pageNumbers = getPageNumbers();
 
   const navBtnBase =
-    'flex h-10 w-10 items-center justify-center rounded-lg border transition-colors';
+    'flex h-9 w-9 items-center justify-center border font-mono text-xs tabular-nums transition-colors';
 
   return (
     <nav
-      className={cn('flex items-center justify-center gap-2', className)}
+      className={cn('flex items-center justify-center gap-1.5', className)}
       aria-label="Pagination"
     >
       {/* 이전 버튼 */}
@@ -90,7 +90,7 @@ export function Pagination({
         }
         aria-label="이전 페이지"
       >
-        <ChevronLeft size={20} />
+        <ChevronLeft size={16} />
       </button>
 
       {/* 페이지 번호들 */}
@@ -99,7 +99,7 @@ export function Pagination({
           return (
             <span
               key={`ellipsis-${index}`}
-              className="flex h-10 w-10 items-center justify-center"
+              className="flex h-9 w-9 items-center justify-center font-mono text-xs"
               style={{ color: 'var(--mds-color-text-muted)' }}
             >
               ...
@@ -114,13 +114,13 @@ export function Pagination({
           <button
             key={pageNumber}
             onClick={() => onPageChange(pageNumber)}
-            className={cn(navBtnBase, 'text-sm font-medium')}
+            className={cn(navBtnBase, isActive && 'font-bold')}
             style={
               isActive
                 ? {
                     borderColor: 'var(--mds-color-brand-primary)',
-                    backgroundColor: 'var(--mds-color-brand-primary)',
-                    color: 'var(--mds-color-text-inverse)',
+                    backgroundColor: 'var(--mds-color-bg-overlay)',
+                    color: 'var(--mds-color-brand-primary)',
                   }
                 : {
                     borderColor: 'var(--mds-color-border-default)',
@@ -154,7 +154,7 @@ export function Pagination({
         }
         aria-label="다음 페이지"
       >
-        <ChevronRight size={20} />
+        <ChevronRight size={16} />
       </button>
     </nav>
   );
