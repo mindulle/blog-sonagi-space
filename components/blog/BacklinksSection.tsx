@@ -1,8 +1,10 @@
 'use client';
+
+import Link from 'next/link';
+import { ArrowUpRight } from 'lucide-react';
+import { useState, useMemo } from 'react';
 import { Button } from '@mindulle/ui';
 
-import { useState, useMemo } from 'react';
-import type React from 'react';
 export interface Backlink {
   sourceSlug: string;
   sourceTitle: string;
@@ -16,57 +18,47 @@ interface BacklinksSectionProps {
 
 const INITIAL_LIMIT = 10;
 
-function BacklinkCard({ link }: { link: Backlink }) {
-  const [isHovered, setIsHovered] = useState(false);
-
+function BacklinkRow({ link }: { link: Backlink }) {
   return (
-    <a
+    <Link
       href={`/notes/${link.sourceSlug}`}
-      style={{
-        display: 'block',
-        padding: 'var(--mds-spacing-4)',
-        border: `2px solid ${isHovered ? 'var(--mds-color-brand-primary)' : 'var(--mds-color-border-default)'}`,
-        borderRadius: 'var(--mds-radius-md)',
-        textDecoration: 'none',
-        transition: 'border-color 0.15s, transform 0.15s',
-        transform: isHovered ? 'translate(-2px, -2px)' : 'none',
-      }}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
+      className="group block py-3.5 px-2 -mx-2 transition-colors hover:bg-bg-surface"
     >
-      <span
-        style={{
-          display: 'block',
-          fontWeight: '600',
-          color: 'var(--mds-color-text-primary)',
-          marginBottom: 'var(--mds-spacing-2)',
-        }}
-      >
-        {link.sourceTitle || 'Untitled'}
-      </span>
-      <span
-        style={
-          {
-            display: '-webkit-box',
-            fontSize: 'var(--mds-font-size-sm)',
-            color: 'var(--mds-color-text-secondary)',
-            lineHeight: '1.5',
-            overflow: 'hidden',
-            WebkitLineClamp: 2,
-            WebkitBoxOrient: 'vertical',
-          } as React.CSSProperties
-        }
-      >
-        {link.excerpt || ''}
-      </span>
-    </a>
+      <div className="flex items-baseline justify-between gap-3">
+        <span
+          className="font-bold text-base leading-snug group-hover:underline group-hover:text-brand-primary transition-colors"
+          style={{
+            color: 'var(--mds-color-text-primary)',
+            fontFamily: 'var(--font-cinematic, serif)',
+          }}
+        >
+          {link.sourceTitle || 'Untitled'}
+        </span>
+        <ArrowUpRight
+          size={14}
+          className="shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+          style={{ color: 'var(--mds-color-text-muted)' }}
+          aria-hidden="true"
+        />
+      </div>
+      {link.excerpt && (
+        <p
+          className="mt-1 text-sm leading-relaxed line-clamp-2"
+          style={{ color: 'var(--mds-color-text-secondary)' }}
+        >
+          {link.excerpt}
+        </p>
+      )}
+    </Link>
   );
 }
 
-export function BacklinksSection({ backlinks, embedded = false }: BacklinksSectionProps) {
+export function BacklinksSection({
+  backlinks,
+  embedded = false,
+}: BacklinksSectionProps) {
   const [isExpanded, setIsExpanded] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
-  const [isInputFocused, setIsInputFocused] = useState(false);
 
   const filteredBacklinks = useMemo(() => {
     if (!searchQuery.trim() || !backlinks) return backlinks || [];
@@ -87,104 +79,74 @@ export function BacklinksSection({ backlinks, embedded = false }: BacklinksSecti
 
   return (
     <section
+      className={embedded ? undefined : 'mt-12 pt-6 border-t-2'}
       style={
         embedded
           ? undefined
-          : {
-              marginTop: 'var(--mds-spacing-12)',
-              paddingTop: 'var(--mds-spacing-8)',
-              borderTop: '2px solid var(--mds-color-border-default)',
-            }
+          : { borderColor: 'var(--mds-color-text-primary)' }
       }
     >
       {(!embedded || backlinks.length > 30) && (
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          marginBottom: 'var(--mds-spacing-4)',
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <h3
-            style={{
-              fontSize: 'var(--mds-font-size-sm)',
-              fontWeight: '600',
-              textTransform: 'uppercase',
-              letterSpacing: '0.05em',
-              color: 'var(--mds-color-text-secondary)',
-              margin: 0,
-            }}
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div
+            className="flex items-center gap-2.5 font-mono text-xs uppercase"
+            style={{ letterSpacing: '0.18em' }}
           >
-            이 노트를 언급한 곳
-          </h3>
-          <span
-            style={{
-              fontSize: 'var(--mds-font-size-xs)',
-              fontWeight: '600',
-              color: 'var(--mds-color-text-muted)',
-              background: 'var(--mds-color-bg-overlay)',
-              padding: '2px 8px',
-              borderRadius: '999px',
-            }}
-          >
-            {backlinks.length}
-          </span>
-        </div>
+            <h3
+              className="font-bold m-0"
+              style={{ color: 'var(--mds-color-brand-primary)' }}
+            >
+              BACKLINKS • 이 노트를 언급한 곳
+            </h3>
+            <span
+              className="tabular-nums"
+              style={{ color: 'var(--mds-color-text-muted)' }}
+            >
+              ({backlinks.length})
+            </span>
+          </div>
 
-        {backlinks.length > 30 && (
-          <input
-            type="text"
-            placeholder="백링크 검색..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            style={{
-              padding: '4px 12px',
-              fontSize: 'var(--mds-font-size-sm)',
-              borderRadius: 'var(--mds-radius-md)',
-              border: `1px solid ${isInputFocused ? 'var(--mds-color-brand-primary)' : 'var(--mds-color-border-default)'}`,
-              background: 'var(--mds-color-bg-surface)',
-              color: 'var(--mds-color-text-primary)',
-              outline: 'none',
-              width: '200px',
-            }}
-            onFocus={() => setIsInputFocused(true)}
-            onBlur={() => setIsInputFocused(false)}
-          />
-        )}
-      </div>
+          {backlinks.length > 30 && (
+            <input
+              type="text"
+              placeholder="백링크 검색..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="px-3 py-1.5 font-mono text-xs rounded-none border outline-none transition-colors focus:border-brand-primary w-48"
+              style={{
+                borderColor: 'var(--mds-color-border-default)',
+                backgroundColor: 'var(--mds-color-bg-surface)',
+                color: 'var(--mds-color-text-primary)',
+              }}
+            />
+          )}
+        </div>
       )}
 
       {filteredBacklinks.length === 0 ? (
         <div
+          className="py-8 text-center font-mono text-xs uppercase border-y"
           style={{
-            padding: 'var(--mds-spacing-8)',
-            textAlign: 'center',
             color: 'var(--mds-color-text-muted)',
-            fontSize: 'var(--mds-font-size-sm)',
-            border: '1px dashed var(--mds-color-border-default)',
-            borderRadius: 'var(--mds-radius-md)',
+            borderColor: 'var(--mds-color-border-subtle)',
+            letterSpacing: '0.14em',
           }}
         >
           검색 결과가 없습니다.
         </div>
       ) : (
         <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))',
-            gap: 'var(--mds-spacing-4)',
-          }}
+          className="divide-y border-y"
+          style={{ borderColor: 'var(--mds-color-border-subtle)' }}
         >
           {visibleBacklinks.map((link) => (
-            <BacklinkCard key={link.sourceSlug} link={link} />
+            <BacklinkRow key={link.sourceSlug} link={link} />
           ))}
         </div>
       )}
 
       {hasMore && !isExpanded && (
-        <div style={{ marginTop: 'var(--mds-spacing-6)', textAlign: 'center' }}>
+        <div className="mt-5 text-center">
           <Button variant="secondary" onClick={() => setIsExpanded(true)}>
             + {filteredBacklinks.length - INITIAL_LIMIT}개의 백링크 더 보기
           </Button>

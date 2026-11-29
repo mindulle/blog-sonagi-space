@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { ArrowUpRight } from 'lucide-react';
 import { MDXContent } from './MDXContent';
 import { TableOfContents } from './TableOfContents';
 import { BacklinksSection } from './BacklinksSection';
@@ -59,35 +60,35 @@ export function UnifiedDetail({
   return (
     <>
       {isBlogView && <ReadingProgress />}
-      <main className="max-w-[760px] mx-auto px-4 sm:px-6 py-8 sm:py-12">
+      <main
+        className="mx-auto px-4 sm:px-6 py-8 sm:py-12"
+        style={{ maxWidth: '720px' }}
+      >
         <header className="mb-10">
-          {/* 상단 신문 이중선 */}
-          <div className="flex flex-col gap-[3px] mb-5" aria-hidden="true">
-            <div
-              className="w-full h-[2px]"
-              style={{ backgroundColor: 'var(--mds-color-text-primary)' }}
-            />
-            <div
-              className="w-full h-[1px]"
-              style={{ backgroundColor: 'var(--mds-color-border-default)' }}
-            />
-          </div>
+          {/* 상단 신문 이중선 (홈 D++ 문법) */}
+          <HairlineRule double thick className="mt-0 mb-5" />
 
           {/* 상단 바이라인: 섹션 복귀 + 발행일/읽기시간 */}
-          <div className="flex flex-wrap items-center justify-between gap-2 mb-5 font-mono text-xs uppercase tracking-wider">
+          <div
+            className="flex flex-wrap items-center justify-between gap-2 mb-5 font-mono text-xs uppercase"
+            style={{ letterSpacing: '0.18em' }}
+          >
             <Link
               href={isBlogView ? '/blog' : '/notes'}
-              className="inline-flex items-center gap-1 transition-colors hover:text-[var(--mds-color-brand-primary)]"
+              className="inline-flex items-center gap-1.5 font-semibold transition-colors hover:text-brand-primary"
               style={{ color: 'var(--mds-color-text-secondary)' }}
             >
-              ← {isBlogView ? 'Blog' : 'Garden'}
+              ← {isBlogView ? 'ALL DISPATCHES' : 'GARDEN'}
             </Link>
             <div
               className="flex items-center gap-2 tabular-nums"
-              style={{ color: 'var(--mds-color-text-muted)' }}
+              style={{
+                color: 'var(--mds-color-text-muted)',
+                letterSpacing: '0.14em',
+              }}
             >
               {displayDate && <span>{displayDate}</span>}
-              {displayDate && <span aria-hidden="true">·</span>}
+              {displayDate && <span aria-hidden="true">•</span>}
               <span>{readingMinutes} MIN READ</span>
             </div>
           </div>
@@ -96,8 +97,11 @@ export function UnifiedDetail({
           <div className="flex flex-wrap items-center gap-3 mb-3 font-mono text-xs">
             {note.status && (
               <span
-                className="inline-flex items-center gap-1.5 font-bold tracking-[0.16em] uppercase"
-                style={{ color: 'var(--mds-color-brand-primary)' }}
+                className="inline-flex items-center gap-1.5 font-bold uppercase"
+                style={{
+                  color: 'var(--mds-color-brand-primary)',
+                  letterSpacing: '0.18em',
+                }}
               >
                 <GrowthGlyph
                   stage={normalizeStage(note.status)}
@@ -110,17 +114,20 @@ export function UnifiedDetail({
             {note.category && (
               <Link
                 href={`/notes?category=${note.category}`}
-                className="uppercase tracking-wider hover:underline"
-                style={{ color: 'var(--mds-color-text-secondary)' }}
+                className="uppercase hover:underline"
+                style={{
+                  color: 'var(--mds-color-text-secondary)',
+                  letterSpacing: '0.16em',
+                }}
               >
-                · {note.category}
+                • {note.category}
               </Link>
             )}
             {note.tags.slice(0, 3).map((tag) => (
               <Link
                 key={tag}
                 href={`/notes?tag=${encodeURIComponent(tag)}`}
-                className="hover:underline transition-colors"
+                className="tracking-wide hover:underline transition-colors"
                 style={{ color: 'var(--mds-color-text-muted)' }}
               >
                 #{tag}
@@ -130,7 +137,7 @@ export function UnifiedDetail({
 
           {/* 기사 헤드라인 */}
           <h1
-            className="mb-4 text-4xl sm:text-5xl lg:text-[56px] font-bold leading-[1.12] tracking-tight break-keep"
+            className="mb-4 text-3xl sm:text-5xl font-bold leading-tight tracking-tight break-keep"
             style={{
               color: 'var(--mds-color-text-primary)',
               fontFamily: 'var(--font-cinematic, serif)',
@@ -142,22 +149,23 @@ export function UnifiedDetail({
           {/* 리드문(Deck) */}
           {showDeck && (
             <p
-              className="text-lg sm:text-xl italic leading-relaxed break-keep max-w-[44ch]"
+              className="text-lg sm:text-xl italic leading-relaxed break-keep"
               style={{
                 color: 'var(--mds-color-text-secondary)',
                 fontFamily: 'var(--font-cinematic, serif)',
+                maxWidth: '46ch',
               }}
             >
               {note.excerpt}
             </p>
           )}
 
-          <HairlineRule thick className="mt-6" />
+          <HairlineRule thick className="mt-7 mb-0" />
         </header>
 
         {showCollapsibleToc && (
           <div className="mb-8">
-            <CollapsibleSection title="목차 보기" defaultExpanded={false}>
+            <CollapsibleSection title="CONTENTS • 목차 보기" defaultExpanded={false}>
               <TableOfContents headings={headings} />
             </CollapsibleSection>
           </div>
@@ -165,17 +173,15 @@ export function UnifiedDetail({
 
         <MDXContent content={note.rawContent} />
 
-        <div
-          className="mt-10 flex items-center justify-center gap-3"
-          aria-hidden="true"
-        >
-          <span className="h-[1px] w-12 bg-[var(--mds-color-border-default)]" />
+        {/* 본문 종결 괘선 + EndMark (홈 D++ 문법) */}
+        <div className="mt-12 flex items-center gap-4" aria-hidden="true">
+          <HairlineRule className="flex-1 my-0" />
           <EndMark size={16} className="ml-0" />
-          <span className="h-[1px] w-12 bg-[var(--mds-color-border-default)]" />
+          <HairlineRule className="flex-1 my-0" />
         </div>
 
         {seriesContext && (
-          <div className="mt-14 mb-8">
+          <div className="mt-12 mb-8">
             <SeriesNav
               series={seriesContext.series}
               seriesOrder={seriesContext.seriesOrder}
@@ -190,17 +196,20 @@ export function UnifiedDetail({
 
         {relatedNotes.length > 0 && (
           <section
-            className="mt-12 pt-6 border-t"
-            style={{ borderColor: 'var(--mds-color-border-default)' }}
+            className="mt-12 pt-6 border-t-2"
+            style={{ borderColor: 'var(--mds-color-text-primary)' }}
           >
             <h3
-              className="font-mono text-xs uppercase tracking-widest mb-4"
-              style={{ color: 'var(--mds-color-brand-primary)' }}
+              className="font-mono text-xs font-bold uppercase mb-4"
+              style={{
+                color: 'var(--mds-color-brand-primary)',
+                letterSpacing: '0.18em',
+              }}
             >
               FURTHER READING • 관련 기록
             </h3>
             <div
-              className="divide-y border-b"
+              className="divide-y border-t border-b"
               style={{ borderColor: 'var(--mds-color-border-subtle)' }}
             >
               {relatedNotes.map((rel) => (
@@ -211,11 +220,11 @@ export function UnifiedDetail({
                       ? `/blog/${rel.slug}`
                       : `/notes/${rel.slug}`
                   }
-                  className="group flex items-baseline justify-between gap-4 py-3 transition-colors hover:bg-[var(--mds-color-bg-surface)] px-2 -mx-2"
+                  className="group flex items-baseline justify-between gap-4 py-3.5 transition-colors hover:bg-bg-surface px-2 -mx-2"
                   style={{ borderColor: 'var(--mds-color-border-subtle)' }}
                 >
                   <span
-                    className="font-medium text-sm sm:text-base group-hover:text-[var(--mds-color-brand-primary)] transition-colors"
+                    className="font-bold text-base group-hover:underline group-hover:text-brand-primary transition-colors"
                     style={{
                       color: 'var(--mds-color-text-primary)',
                       fontFamily: 'var(--font-cinematic, serif)',
@@ -224,10 +233,17 @@ export function UnifiedDetail({
                     {rel.title}
                   </span>
                   <span
-                    className="font-mono text-xs shrink-0 uppercase"
-                    style={{ color: 'var(--mds-color-text-muted)' }}
+                    className="inline-flex items-center gap-1.5 font-mono text-xs shrink-0 uppercase"
+                    style={{
+                      color: 'var(--mds-color-text-muted)',
+                      letterSpacing: '0.14em',
+                    }}
                   >
-                    {rel.category || 'note'}
+                    <span>{rel.category || 'note'}</span>
+                    <ArrowUpRight
+                      size={14}
+                      className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    />
                   </span>
                 </Link>
               ))}
@@ -238,7 +254,7 @@ export function UnifiedDetail({
         {backlinks.length > 0 && (
           <div className="mt-10">
             <CollapsibleSection
-              title={`연결된 사유 보기 (${backlinks.length})`}
+              title={`BACKLINKS • 연결된 사유 (${backlinks.length})`}
               defaultExpanded={false}
             >
               <BacklinksSection backlinks={backlinks} embedded />
@@ -249,7 +265,7 @@ export function UnifiedDetail({
         {!isBlogView && (
           <div className="mt-8">
             <CollapsibleSection
-              title="로컬 지식 지도 보기"
+              title="KNOWLEDGE GRAPH • 로컬 지식 지도"
               defaultExpanded={false}
             >
               <LocalGraph slug={note.slug} />
@@ -263,10 +279,13 @@ export function UnifiedDetail({
             style={{ borderColor: 'var(--mds-color-border-default)' }}
           >
             <h3
-              className="font-mono text-xs uppercase tracking-widest mb-4"
-              style={{ color: 'var(--mds-color-text-muted)' }}
+              className="font-mono text-xs font-bold uppercase mb-4"
+              style={{
+                color: 'var(--mds-color-brand-primary)',
+                letterSpacing: '0.18em',
+              }}
             >
-              SHARE THIS DISPATCH
+              SHARE THIS DISPATCH • 공유하기
             </h3>
             <ShareButtons title={note.title} url={currentUrl} />
           </div>

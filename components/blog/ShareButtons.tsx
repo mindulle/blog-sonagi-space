@@ -38,7 +38,7 @@ export function ShareButtons({ title, url, className }: ShareButtonsProps) {
   };
 
   const iconBtnBase =
-    'flex h-9 w-9 items-center justify-center rounded-lg border transition-colors';
+    'flex h-9 w-9 items-center justify-center rounded-none border transition-colors';
 
   return (
     <div className={cn('flex items-center gap-2', className)}>
