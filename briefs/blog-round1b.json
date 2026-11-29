@@ -1,5 +1,5 @@
 {
-  "brief": "민들레 정원(MINDULLE GARDEN) 블로그 홈과 아티클 지면의 두 번째 방향이다. 이번 라운드의 목표는 연속성이 아니라 차별화다. 현행 홈의 중앙 세리프 마스트헤드, 민들레 홀씨 삽화, 리드 기사+사이드 노트 2단 구성을 그대로 반복하지 않는다. 구조·타이포·모티프 세 축 중 최소 두 축에서 현행과 다른 선택을 한다. 크림 종이 팔레트는 써도 되지만 그것만으로 정체성을 만들지 않는다. 라이트와 다크는 같은 판형의 반전이 아니라 각각 설계된 지면이어야 한다. 편집 지면으로서의 신뢰와 한국어 가독성은 유지한다.",
+  "brief": "민들레 정원(MINDULLE GARDEN) 블로그 홈과 아티클 지면의 두 번째 방향이다. 이번 라운드의 목표는 연속성이 아니라 차별화다. 현행 홈의 중앙 세리프 마스트헤드, 대표 삽화, 리드 기사+사이드 노트 2단 구성을 그대로 반복하지 않는다. 구조·타이포·모티프 세 축 중 최소 두 축에서 현행과 다른 선택을 한다. 크림 종이 팔레트는 써도 되지만 그것만으로 정체성을 만들지 않는다. 라이트와 다크는 같은 판형의 반전이 아니라 각각 설계된 지면이어야 한다. 편집 지면으로서의 신뢰와 한국어 가독성은 유지한다.",
   "content": "/home/ubuntu/blog-sonagi-space/briefs/blog-round1b.content.md",
   "spec": {
     "profile": "web",
@@ -8,12 +8,13 @@
     "variant_cap": 12,
     "tones": ["차분함", "여백", "시인성", "구조"],
     "media": "web",
-    "seed": "bloground1b"
+    "seed": "bloground1b",
+    "styles_per_direction": 2
   },
   "constraints": {
     "hard": [
       "중앙 세리프 마스트헤드 + 부제 + 발행일 3분할을 재사용하지 않는다",
-      "민들레 삽화·홀씨 선화 모티프를 쓰지 않는다",
+      "현행 대표 삽화를 그대로 반복하지 않는다",
       "리드 기사 + 사이드 노트 2단 구성을 첫 화면에 반복하지 않는다",
       "구조·타이포·모티프 중 최소 두 축에서 현행과 다른 선택을 한다",
       "크림 종이 팔레트만으로 정체성을 만들지 않는다",
@@ -30,7 +31,7 @@
     "source": "baseline/2026-11-29-home-light.png",
     "signals": [
       "중앙 MINDULLE GARDEN 세리프 워드마크",
-      "민들레 홀씨 선화와 FIG. 01 캡션",
+      "대표 삽화와 FIG. 01 캡션",
       "LEAD DISPATCH + GARDEN NOTES 2단",
       "연도별 아카이브 표"
     ]
@@ -591,6 +592,8 @@
   "round": {
     "epic": "BLOG-41",
     "supersedes": "briefs/blog-round1.json",
-    "goal": "differentiation"
-  }
+    "goal": "differentiation",
+    "note": "L2 실험: 마스트헤드·삽화·2단 구성은 이 라운드에서만 바꾼다"
+  },
+  "layers": "mindulle-brand/docs/ART_DIRECTION_LAYERS.md"
 }
