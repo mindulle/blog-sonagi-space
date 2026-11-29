@@ -1,0 +1,45 @@
+{
+  "captured_at": "2026-11-29",
+  "base_url": "http://localhost:3000",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "device_scale_factor": 2,
+  "full_page": true,
+  "theme_switch": "localStorage.theme (next-themes, data-theme)",
+  "screenshots": [
+    {
+      "file": "baseline/2026-11-29-home-light.png",
+      "route": "/",
+      "theme": "light",
+      "css_size": [1440, 1824],
+      "pixel_size": [2880, 3648],
+      "rendered_theme": "light"
+    },
+    {
+      "file": "baseline/2026-11-29-home-dark.png",
+      "route": "/",
+      "theme": "dark",
+      "css_size": [1440, 1824],
+      "pixel_size": [2880, 3648],
+      "rendered_theme": "dark"
+    },
+    {
+      "file": "baseline/2026-11-29-blog-list-light.png",
+      "route": "/blog",
+      "theme": "light",
+      "css_size": [1440, 1932],
+      "pixel_size": [2880, 3864],
+      "rendered_theme": "light"
+    },
+    {
+      "file": "baseline/2026-11-29-article-light.png",
+      "route": "/blog/Design-Token-Variables",
+      "theme": "light",
+      "css_size": [1440, 2596],
+      "pixel_size": [2880, 5192],
+      "rendered_theme": "light"
+    }
+  ]
+}
