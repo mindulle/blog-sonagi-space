@@ -10,8 +10,9 @@
 
 ## 적용 범위
 
-- `app/page.tsx`: 중앙 마스트헤드를 걷어내고 좌측 리드 + 우측 도판의 비대칭 2단,
-  번호가 붙은 최근 기록 인덱스, 인용 지면, 아카이브 표로 재구성
+- `app/page.tsx`: 중앙 대형 마스트헤드를 작은 가제트 띠(워드마크·VOL·날짜)로 낮추고,
+  좌측 리드 + 우측 도판의 비대칭 2단, 번호가 붙은 최근 기록 인덱스,
+  인용 지면, DATE/SECTION/TITLE 아카이브 표로 재구성
 - `components/blog/UnifiedDetail.tsx`: 아티클 최대폭 760px, 헤드라인 56px 세리프, 덱 20px
 - `app/globals.css`: `.font-editorial` 유틸 추가(Tailwind `font-serif`가 Pretendard로
   떨어지는 문제 보정)

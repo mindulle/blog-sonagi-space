@@ -107,18 +107,42 @@ export default function Home() {
         <Container>
           <div className="max-w-5xl mx-auto">
             <div
-              className="flex flex-wrap items-center justify-between gap-2 border-y py-2.5 font-mono text-[10px] tracking-[0.22em] uppercase"
-              style={{
-                borderColor: 'var(--mds-color-border-subtle)',
-                color: 'var(--mds-color-text-secondary)',
-              }}
+              className="border-b-2 pb-4"
+              style={{ borderColor: 'var(--mds-color-text-primary)' }}
             >
-              <span>VOL. 01 · FRONT PAGE</span>
-              <span style={{ color: 'var(--mds-color-brand-primary)' }}>
-                MINDULLE GARDEN
-              </span>
-              <span>{leadDate || 'UNDATED'}</span>
+              <div className="flex items-end justify-between gap-6">
+                <div className="flex items-center gap-3">
+                  <DandelionSpotIllustration className="w-10 h-10 shrink-0" />
+                  <div>
+                    <div
+                      className="font-mono text-[10px] uppercase tracking-[0.28em]"
+                      style={{ color: 'var(--mds-color-text-muted)' }}
+                    >
+                      MINDULLE ATELIER
+                    </div>
+                    <div
+                      className="font-editorial text-2xl sm:text-3xl font-bold tracking-[0.08em]"
+                      style={{ color: 'var(--mds-color-text-primary)' }}
+                    >
+                      MINDULLE GARDEN
+                    </div>
+                  </div>
+                </div>
+                <div
+                  className="text-right font-mono text-[10px] uppercase tracking-[0.18em]"
+                  style={{ color: 'var(--mds-color-text-muted)' }}
+                >
+                  <div style={{ color: 'var(--mds-color-brand-primary)' }}>
+                    VOL. 01 · FRONT PAGE
+                  </div>
+                  <div className="mt-1">{leadDate || 'UNDATED'}</div>
+                </div>
+              </div>
             </div>
+            <div
+              className="h-[1px] mt-[3px]"
+              style={{ backgroundColor: 'var(--mds-color-border-default)' }}
+            />
 
             {leadNote ? (
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 pt-10 pb-8 items-start">
@@ -363,9 +387,20 @@ export default function Home() {
 
             {archiveNotes.length > 0 && (
               <div
-                className="border-t"
-                style={{ borderColor: 'var(--mds-color-border-subtle)' }}
+                className="border-t-2"
+                style={{ borderColor: 'var(--mds-color-text-primary)' }}
               >
+                <div
+                  className="hidden md:grid grid-cols-12 gap-6 px-0 py-2 border-b font-mono text-[10px] tracking-[0.18em] uppercase"
+                  style={{
+                    borderColor: 'var(--mds-color-border-default)',
+                    color: 'var(--mds-color-text-muted)',
+                  }}
+                >
+                  <span className="col-span-3">DATE</span>
+                  <span className="col-span-2">SECTION</span>
+                  <span className="col-span-7">TITLE</span>
+                </div>
                 {archiveNotes.map((note) => {
                   const dateLabel = (
                     note.publishedDate ||
@@ -383,25 +418,21 @@ export default function Home() {
                       }}
                     >
                       <div className="grid md:grid-cols-12 gap-2 md:gap-6 items-baseline">
-                        <div className="md:col-span-3 flex items-center gap-3 font-mono text-xs">
-                          <span
-                            style={{ color: 'var(--mds-color-text-secondary)' }}
-                          >
-                            {dateLabel || 'UNDATED'}
-                          </span>
-                          {note.category && (
-                            <span
-                              className="uppercase tracking-wider"
-                              style={{
-                                color: 'var(--mds-color-text-secondary)',
-                              }}
-                            >
-                              {note.category}
-                            </span>
-                          )}
+                        <div
+                          className="md:col-span-3 font-mono text-xs"
+                          style={{ color: 'var(--mds-color-text-secondary)' }}
+                        >
+                          {dateLabel || 'UNDATED'}
                         </div>
 
-                        <div className="md:col-span-8">
+                        <div
+                          className="md:col-span-2 font-mono text-[10px] uppercase tracking-wider"
+                          style={{ color: 'var(--mds-color-text-secondary)' }}
+                        >
+                          {note.category || '—'}
+                        </div>
+
+                        <div className="md:col-span-6">
                           <h3
                             className="font-editorial font-bold tracking-tight keep-all group-hover:underline text-lg sm:text-xl"
                             style={{ color: 'var(--mds-color-text-primary)' }}
