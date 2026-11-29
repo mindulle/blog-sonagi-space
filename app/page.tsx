@@ -101,7 +101,7 @@ export default function Home() {
     <>
       {/* Front page: 마스트헤드 없이 좌측 리드 + 우측 도판의 비대칭 2단 */}
       <section
-        className="pt-4 pb-12 md:pt-6 md:pb-16"
+        className="pt-4 pb-10 md:pt-6 md:pb-16"
         style={{ backgroundColor: 'var(--mds-color-bg-base)' }}
       >
         <Container>
@@ -112,7 +112,7 @@ export default function Home() {
             >
               <div className="flex items-end justify-between gap-6">
                 <div className="flex items-center gap-3">
-                  <DandelionSpotIllustration className="w-10 h-10 shrink-0" />
+                  <DandelionSpotIllustration className="w-8 h-8 sm:w-10 sm:h-10 shrink-0" />
                   <div>
                     <div
                       className="font-mono text-[10px] uppercase tracking-[0.28em]"
@@ -121,7 +121,7 @@ export default function Home() {
                       MINDULLE ATELIER
                     </div>
                     <div
-                      className="font-editorial text-2xl sm:text-3xl font-bold tracking-[0.08em]"
+                      className="font-editorial text-xl sm:text-3xl font-bold tracking-[0.08em] whitespace-nowrap"
                       style={{ color: 'var(--mds-color-text-primary)' }}
                     >
                       MINDULLE GARDEN
@@ -129,7 +129,7 @@ export default function Home() {
                   </div>
                 </div>
                 <div
-                  className="text-right font-mono text-[10px] uppercase tracking-[0.18em]"
+                  className="hidden sm:block text-right font-mono text-[10px] uppercase tracking-[0.18em]"
                   style={{ color: 'var(--mds-color-text-muted)' }}
                 >
                   <div style={{ color: 'var(--mds-color-brand-primary)' }}>
@@ -145,7 +145,7 @@ export default function Home() {
             />
 
             {leadNote ? (
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 pt-10 pb-8 items-start">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 pt-6 md:pt-10 pb-4 md:pb-8 items-start">
                 <div className="lg:col-span-7">
                   <div className="flex flex-wrap items-center gap-3 font-mono text-xs tracking-[0.18em] uppercase mb-4">
                     <span
@@ -207,7 +207,7 @@ export default function Home() {
                   </div>
                 </div>
 
-                <div className="lg:col-span-5">
+                <div className="hidden lg:block lg:col-span-5">
                   <div
                     className="flex items-center justify-center border-2 p-8 md:p-10"
                     style={{
