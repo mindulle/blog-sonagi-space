@@ -1,0 +1,596 @@
+{
+  "brief": "민들레 정원(MINDULLE GARDEN) 블로그 홈과 아티클 지면의 두 번째 방향이다. 이번 라운드의 목표는 연속성이 아니라 차별화다. 현행 홈의 중앙 세리프 마스트헤드, 민들레 홀씨 삽화, 리드 기사+사이드 노트 2단 구성을 그대로 반복하지 않는다. 구조·타이포·모티프 세 축 중 최소 두 축에서 현행과 다른 선택을 한다. 크림 종이 팔레트는 써도 되지만 그것만으로 정체성을 만들지 않는다. 라이트와 다크는 같은 판형의 반전이 아니라 각각 설계된 지면이어야 한다. 편집 지면으로서의 신뢰와 한국어 가독성은 유지한다.",
+  "content": "/home/ubuntu/blog-sonagi-space/briefs/blog-round1b.content.md",
+  "spec": {
+    "profile": "web",
+    "platform": "self",
+    "themes": ["light", "dark"],
+    "variant_cap": 12,
+    "tones": ["차분함", "여백", "시인성", "구조"],
+    "media": "web",
+    "seed": "bloground1b"
+  },
+  "constraints": {
+    "hard": [
+      "중앙 세리프 마스트헤드 + 부제 + 발행일 3분할을 재사용하지 않는다",
+      "민들레 삽화·홀씨 선화 모티프를 쓰지 않는다",
+      "리드 기사 + 사이드 노트 2단 구성을 첫 화면에 반복하지 않는다",
+      "구조·타이포·모티프 중 최소 두 축에서 현행과 다른 선택을 한다",
+      "크림 종이 팔레트만으로 정체성을 만들지 않는다",
+      "다크는 라이트의 단순 반전이 아니라 별도로 설계한다",
+      "색은 --mds-* 토큰만 쓰고, 연락처·외부 CTA를 넣지 않는다"
+    ],
+    "soft": [
+      "2px 괘선은 허용하지만 기본 장식으로 쓰지 않는다",
+      "세리프는 허용하되 중앙 워드마크 조합으로 되돌리지 않는다",
+      "강조색은 한 곳에만 쓰고 면적으로 넓히지 않는다"
+    ]
+  },
+  "reject": {
+    "source": "baseline/2026-11-29-home-light.png",
+    "signals": [
+      "중앙 MINDULLE GARDEN 세리프 워드마크",
+      "민들레 홀씨 선화와 FIG. 01 캡션",
+      "LEAD DISPATCH + GARDEN NOTES 2단",
+      "연도별 아카이브 표"
+    ]
+  },
+  "references": {
+    "taste": {
+      "source": "graph_cli taste (2026-11-29)",
+      "top_tags": ["여백", "차분함", "시인성", "구조"]
+    },
+    "previous_round": {
+      "brief": "briefs/blog-round1.json",
+      "pack": "/home/ubuntu/entry_pack/entry-6f0aaadd/pack",
+      "verdict": "팔레트는 같고 구조만 달라 차별화가 약함"
+    },
+    "routes": ["/", "/blog", "/blog/[slug]"]
+  },
+  "baseline": {
+    "captured_at": "2026-11-29",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "device_scale_factor": 2,
+    "screenshots": [
+      {
+        "file": "baseline/2026-11-29-home-light.png",
+        "route": "/",
+        "theme": "light"
+      },
+      {
+        "file": "baseline/2026-11-29-home-dark.png",
+        "route": "/",
+        "theme": "dark"
+      },
+      {
+        "file": "baseline/2026-11-29-blog-list-light.png",
+        "route": "/blog",
+        "theme": "light"
+      },
+      {
+        "file": "baseline/2026-11-29-article-light.png",
+        "route": "/blog/Design-Token-Variables",
+        "theme": "light"
+      }
+    ]
+  },
+  "tokens": {
+    "source": "app/globals.css + @mindulle/tokens@1.19.0 (브라우저 computed style)",
+    "count": 295,
+    "names": [
+      "--mds-border-base",
+      "--mds-border-none",
+      "--mds-border-thin",
+      "--mds-breakpoint-desktop-gap",
+      "--mds-breakpoint-desktop-margin",
+      "--mds-breakpoint-desktop-max-width",
+      "--mds-breakpoint-mobile-gap",
+      "--mds-breakpoint-mobile-margin",
+      "--mds-breakpoint-mobile-max-width",
+      "--mds-breakpoint-tablet-gap",
+      "--mds-breakpoint-tablet-margin",
+      "--mds-breakpoint-tablet-max-width",
+      "--mds-color-accent-default",
+      "--mds-color-background-base",
+      "--mds-color-background-elevated",
+      "--mds-color-background-hover",
+      "--mds-color-background-pressed",
+      "--mds-color-background-surface",
+      "--mds-color-bg-base",
+      "--mds-color-bg-elevated",
+      "--mds-color-bg-overlay",
+      "--mds-color-bg-surface",
+      "--mds-color-border-default",
+      "--mds-color-border-strong",
+      "--mds-color-border-subtle",
+      "--mds-color-brand-accent",
+      "--mds-color-brand-accent-hover",
+      "--mds-color-brand-cyan",
+      "--mds-color-brand-ink",
+      "--mds-color-brand-logo",
+      "--mds-color-brand-primary",
+      "--mds-color-brand-primary-hover",
+      "--mds-color-cat-design-bg",
+      "--mds-color-cat-design-text",
+      "--mds-color-cat-dev-bg",
+      "--mds-color-cat-dev-text",
+      "--mds-color-cat-essay-bg",
+      "--mds-color-cat-essay-text",
+      "--mds-color-cat-project-bg",
+      "--mds-color-cat-project-text",
+      "--mds-color-state-danger",
+      "--mds-color-state-danger-bg",
+      "--mds-color-state-error",
+      "--mds-color-state-error-bg",
+      "--mds-color-state-info",
+      "--mds-color-state-info-bg",
+      "--mds-color-state-success",
+      "--mds-color-state-success-bg",
+      "--mds-color-state-warning",
+      "--mds-color-state-warning-bg",
+      "--mds-color-syntax-bg",
+      "--mds-color-syntax-class",
+      "--mds-color-syntax-comment",
+      "--mds-color-syntax-function",
+      "--mds-color-syntax-keyword",
+      "--mds-color-syntax-number",
+      "--mds-color-syntax-operator",
+      "--mds-color-syntax-string",
+      "--mds-color-syntax-text",
+      "--mds-color-text-disabled",
+      "--mds-color-text-inverse",
+      "--mds-color-text-muted",
+      "--mds-color-text-primary",
+      "--mds-color-text-secondary",
+      "--mds-component-button-bg-primary",
+      "--mds-component-button-bg-primary-hover",
+      "--mds-component-button-bg-secondary",
+      "--mds-component-button-border-secondary",
+      "--mds-component-button-text-on-primary",
+      "--mds-component-button-text-secondary",
+      "--mds-component-card-bg",
+      "--mds-component-card-border",
+      "--mds-component-focus-ring",
+      "--mds-component-input-bg",
+      "--mds-component-input-border",
+      "--mds-component-input-border-focus",
+      "--mds-duration-base",
+      "--mds-duration-fast",
+      "--mds-duration-slow",
+      "--mds-ease-default",
+      "--mds-ease-golden-snap",
+      "--mds-ease-in",
+      "--mds-ease-out",
+      "--mds-font-cinematic",
+      "--mds-font-cinematic-display",
+      "--mds-font-editorial-humanist",
+      "--mds-font-mono",
+      "--mds-font-sans",
+      "--mds-font-serif",
+      "--mds-font-size-2xl",
+      "--mds-font-size-3xl",
+      "--mds-font-size-4xl",
+      "--mds-font-size-base",
+      "--mds-font-size-lg",
+      "--mds-font-size-sm",
+      "--mds-font-size-xl",
+      "--mds-font-size-xs",
+      "--mds-font-weight-bold",
+      "--mds-font-weight-medium",
+      "--mds-font-weight-regular",
+      "--mds-font-weight-semibold",
+      "--mds-font-wordmark-en",
+      "--mds-font-wordmark-ko",
+      "--mds-layout-grid-baseline",
+      "--mds-layout-grid-gap",
+      "--mds-layout-grid-padding",
+      "--mds-letter-spacing-normal",
+      "--mds-letter-spacing-tight",
+      "--mds-letter-spacing-wide",
+      "--mds-letter-spacing-wider",
+      "--mds-line-height-loose",
+      "--mds-line-height-normal",
+      "--mds-line-height-relaxed",
+      "--mds-line-height-snug",
+      "--mds-line-height-tight",
+      "--mds-opacity-disabled",
+      "--mds-opacity-hover",
+      "--mds-opacity-overlay",
+      "--mds-opacity-pressed",
+      "--mds-primitive-amber-400",
+      "--mds-primitive-amber-50",
+      "--mds-primitive-amber-600",
+      "--mds-primitive-amber-900",
+      "--mds-primitive-azure-300",
+      "--mds-primitive-azure-50",
+      "--mds-primitive-azure-600",
+      "--mds-primitive-azure-900",
+      "--mds-primitive-base-black",
+      "--mds-primitive-base-white",
+      "--mds-primitive-brand-cyan",
+      "--mds-primitive-crimson-400",
+      "--mds-primitive-crimson-50",
+      "--mds-primitive-crimson-600",
+      "--mds-primitive-crimson-900",
+      "--mds-primitive-gold-200",
+      "--mds-primitive-gold-300",
+      "--mds-primitive-gold-400",
+      "--mds-primitive-gold-600",
+      "--mds-primitive-gold-700",
+      "--mds-primitive-gold-800",
+      "--mds-primitive-ink-100",
+      "--mds-primitive-ink-200",
+      "--mds-primitive-ink-300",
+      "--mds-primitive-ink-600",
+      "--mds-primitive-ink-800",
+      "--mds-primitive-ink-900",
+      "--mds-primitive-leaf-400",
+      "--mds-primitive-leaf-50",
+      "--mds-primitive-leaf-600",
+      "--mds-primitive-leaf-900",
+      "--mds-primitive-neutral-100",
+      "--mds-primitive-neutral-200",
+      "--mds-primitive-neutral-400",
+      "--mds-primitive-neutral-50",
+      "--mds-primitive-neutral-500",
+      "--mds-primitive-neutral-600",
+      "--mds-primitive-neutral-900",
+      "--mds-primitive-night-700",
+      "--mds-primitive-night-800",
+      "--mds-primitive-night-850",
+      "--mds-primitive-night-900",
+      "--mds-primitive-night-950",
+      "--mds-primitive-paper-50",
+      "--mds-primitive-paper-950",
+      "--mds-primitive-slate-100",
+      "--mds-primitive-slate-400",
+      "--mds-primitive-slate-500",
+      "--mds-primitive-spot-500",
+      "--mds-primitive-spot-600",
+      "--mds-primitive-spot-700",
+      "--mds-primitive-stone-500",
+      "--mds-primitive-yellow-500",
+      "--mds-primitive-yellow-600",
+      "--mds-radius-2xl",
+      "--mds-radius-base",
+      "--mds-radius-full",
+      "--mds-radius-lg",
+      "--mds-radius-md",
+      "--mds-radius-none",
+      "--mds-radius-sm",
+      "--mds-radius-xl",
+      "--mds-shadow-flat",
+      "--mds-shadow-floating",
+      "--mds-shadow-focus",
+      "--mds-shadow-raised",
+      "--mds-space-container-lg",
+      "--mds-space-container-md",
+      "--mds-space-container-page",
+      "--mds-space-container-sm",
+      "--mds-space-element-px",
+      "--mds-space-element-py",
+      "--mds-space-gap-group",
+      "--mds-space-gap-item",
+      "--mds-space-gap-section",
+      "--mds-space-gap-sm",
+      "--mds-space-gap-xs",
+      "--mds-spacing-0",
+      "--mds-spacing-1",
+      "--mds-spacing-10",
+      "--mds-spacing-12",
+      "--mds-spacing-16",
+      "--mds-spacing-2",
+      "--mds-spacing-20",
+      "--mds-spacing-24",
+      "--mds-spacing-3",
+      "--mds-spacing-4",
+      "--mds-spacing-5",
+      "--mds-spacing-6",
+      "--mds-spacing-8",
+      "--mds-touch-min",
+      "--mds-typography-body-base-fontSize",
+      "--mds-typography-body-base-fontWeight",
+      "--mds-typography-body-base-lineHeight",
+      "--mds-typography-body-large-fontSize",
+      "--mds-typography-body-large-fontWeight",
+      "--mds-typography-body-large-lineHeight",
+      "--mds-typography-body-small-fontSize",
+      "--mds-typography-body-small-fontWeight",
+      "--mds-typography-body-small-lineHeight",
+      "--mds-typography-caption-fontSize",
+      "--mds-typography-caption-fontWeight",
+      "--mds-typography-caption-lineHeight",
+      "--mds-typography-display-editorial-font-family",
+      "--mds-typography-display-editorial-font-size",
+      "--mds-typography-display-editorial-font-weight",
+      "--mds-typography-display-editorial-letter-spacing",
+      "--mds-typography-display-editorial-line-height",
+      "--mds-typography-display-hero-font-family",
+      "--mds-typography-display-hero-font-size",
+      "--mds-typography-display-hero-font-weight",
+      "--mds-typography-display-hero-letter-spacing",
+      "--mds-typography-display-hero-line-height",
+      "--mds-typography-display-quote-font-family",
+      "--mds-typography-display-quote-font-size",
+      "--mds-typography-display-quote-font-weight",
+      "--mds-typography-display-quote-letter-spacing",
+      "--mds-typography-display-quote-line-height",
+      "--mds-typography-display-section-font-family",
+      "--mds-typography-display-section-font-size",
+      "--mds-typography-display-section-font-weight",
+      "--mds-typography-display-section-letter-spacing",
+      "--mds-typography-display-section-line-height",
+      "--mds-typography-h1-fontSize",
+      "--mds-typography-h1-fontWeight",
+      "--mds-typography-h1-lineHeight",
+      "--mds-typography-h2-fontSize",
+      "--mds-typography-h2-fontWeight",
+      "--mds-typography-h2-lineHeight",
+      "--mds-typography-h3-fontSize",
+      "--mds-typography-h3-fontWeight",
+      "--mds-typography-h3-lineHeight",
+      "--mds-typography-h4-fontSize",
+      "--mds-typography-h4-fontWeight",
+      "--mds-typography-h4-lineHeight",
+      "--mds-typography-h5-fontSize",
+      "--mds-typography-h5-fontWeight",
+      "--mds-typography-h5-lineHeight",
+      "--mds-typography-h6-fontSize",
+      "--mds-typography-h6-fontWeight",
+      "--mds-typography-h6-lineHeight",
+      "--mds-typography-ui-body-14-font-family",
+      "--mds-typography-ui-body-14-font-size",
+      "--mds-typography-ui-body-14-font-weight",
+      "--mds-typography-ui-body-14-line-height",
+      "--mds-typography-ui-body-16-font-family",
+      "--mds-typography-ui-body-16-font-size",
+      "--mds-typography-ui-body-16-font-weight",
+      "--mds-typography-ui-body-16-line-height",
+      "--mds-typography-ui-detail-12-font-family",
+      "--mds-typography-ui-detail-12-font-size",
+      "--mds-typography-ui-detail-12-font-weight",
+      "--mds-typography-ui-detail-12-line-height",
+      "--mds-typography-ui-label-12-font-family",
+      "--mds-typography-ui-label-12-font-size",
+      "--mds-typography-ui-label-12-font-weight",
+      "--mds-typography-ui-label-12-line-height",
+      "--mds-typography-ui-label-13-font-family",
+      "--mds-typography-ui-label-13-font-size",
+      "--mds-typography-ui-label-13-font-weight",
+      "--mds-typography-ui-label-13-line-height",
+      "--mds-typography-ui-label-14-font-family",
+      "--mds-typography-ui-label-14-font-size",
+      "--mds-typography-ui-label-14-font-weight",
+      "--mds-typography-ui-label-14-line-height",
+      "--mds-typography-ui-title-18-font-family",
+      "--mds-typography-ui-title-18-font-size",
+      "--mds-typography-ui-title-18-font-weight",
+      "--mds-typography-ui-title-18-line-height",
+      "--mds-z-base",
+      "--mds-z-dropdown",
+      "--mds-z-modal",
+      "--mds-z-raised",
+      "--mds-z-sticky",
+      "--mds-z-toast",
+      "--mds-z-tooltip"
+    ],
+    "color_values": {
+      "--mds-color-accent-default": {
+        "light": "#eab308",
+        "dark": "#ffd166"
+      },
+      "--mds-color-background-base": {
+        "light": "#fbfbfa",
+        "dark": "#12151d"
+      },
+      "--mds-color-background-elevated": {
+        "light": "#ffffff",
+        "dark": "#242b3b"
+      },
+      "--mds-color-background-hover": {
+        "light": "#f4f4f5",
+        "dark": "#242b3b"
+      },
+      "--mds-color-background-pressed": {
+        "light": "#e4e4e7",
+        "dark": "#2c3547"
+      },
+      "--mds-color-background-surface": {
+        "light": "#ffffff",
+        "dark": "#1b202c"
+      },
+      "--mds-color-bg-base": {
+        "light": "#fbfbfa",
+        "dark": "#12151d"
+      },
+      "--mds-color-bg-elevated": {
+        "light": "#ffffff",
+        "dark": "#242b3b"
+      },
+      "--mds-color-bg-overlay": {
+        "light": "#f4f4f5",
+        "dark": "#1f2635"
+      },
+      "--mds-color-bg-surface": {
+        "light": "#ffffff",
+        "dark": "#1b202c"
+      },
+      "--mds-color-border-default": {
+        "light": "#e4e4e7",
+        "dark": "#2c3547"
+      },
+      "--mds-color-border-strong": {
+        "light": "#b86a04",
+        "dark": "#ffc837"
+      },
+      "--mds-color-border-subtle": {
+        "light": "#f4f4f5",
+        "dark": "#1f2635"
+      },
+      "--mds-color-brand-accent": {
+        "light": "#eab308",
+        "dark": "#ffd166"
+      },
+      "--mds-color-brand-accent-hover": {
+        "light": "#ca8a04",
+        "dark": "#ffc837"
+      },
+      "--mds-color-brand-cyan": {
+        "light": "#00ffcc",
+        "dark": "#00ffcc"
+      },
+      "--mds-color-brand-ink": {
+        "light": "#b86a04",
+        "dark": "#ffc837"
+      },
+      "--mds-color-brand-logo": {
+        "light": "",
+        "dark": ""
+      },
+      "--mds-color-brand-primary": {
+        "light": "#b86a04",
+        "dark": "#ffc837"
+      },
+      "--mds-color-brand-primary-hover": {
+        "light": "#9e5a03",
+        "dark": "#e6b432"
+      },
+      "--mds-color-cat-design-bg": {
+        "light": "#ede9fe",
+        "dark": "#3b1f6b"
+      },
+      "--mds-color-cat-design-text": {
+        "light": "#7c3aed",
+        "dark": "#c4b5fd"
+      },
+      "--mds-color-cat-dev-bg": {
+        "light": "#dbeafe",
+        "dark": "#1e3a5f"
+      },
+      "--mds-color-cat-dev-text": {
+        "light": "#1d4ed8",
+        "dark": "#93c5fd"
+      },
+      "--mds-color-cat-essay-bg": {
+        "light": "#dcfce7",
+        "dark": "#14532d"
+      },
+      "--mds-color-cat-essay-text": {
+        "light": "#15803d",
+        "dark": "#86efac"
+      },
+      "--mds-color-cat-project-bg": {
+        "light": "#ffedd5",
+        "dark": "#7c2d12"
+      },
+      "--mds-color-cat-project-text": {
+        "light": "#c2410c",
+        "dark": "#fdba74"
+      },
+      "--mds-color-state-danger": {
+        "light": "#b02a37",
+        "dark": "#b02a37"
+      },
+      "--mds-color-state-danger-bg": {
+        "light": "#fde8e8",
+        "dark": "#421818"
+      },
+      "--mds-color-state-error": {
+        "light": "#b02a37",
+        "dark": "#b02a37"
+      },
+      "--mds-color-state-error-bg": {
+        "light": "#fde8e8",
+        "dark": "#421818"
+      },
+      "--mds-color-state-info": {
+        "light": "#0f659c",
+        "dark": "#79c0ff"
+      },
+      "--mds-color-state-info-bg": {
+        "light": "#e8f1f8",
+        "dark": "#1c2d42"
+      },
+      "--mds-color-state-success": {
+        "light": "#1b7a2e",
+        "dark": "#eaf4eb"
+      },
+      "--mds-color-state-success-bg": {
+        "light": "#eaf4eb",
+        "dark": "#132e19"
+      },
+      "--mds-color-state-warning": {
+        "light": "#855b00",
+        "dark": "#fdf5e5"
+      },
+      "--mds-color-state-warning-bg": {
+        "light": "#fdf5e5",
+        "dark": "#2e2305"
+      },
+      "--mds-color-syntax-bg": {
+        "light": "#fbfbfa",
+        "dark": "#1b202c"
+      },
+      "--mds-color-syntax-class": {
+        "light": "#953800",
+        "dark": "#ffa657"
+      },
+      "--mds-color-syntax-comment": {
+        "light": "#6e7781",
+        "dark": "#8b949e"
+      },
+      "--mds-color-syntax-function": {
+        "light": "#8250df",
+        "dark": "#d2a8ff"
+      },
+      "--mds-color-syntax-keyword": {
+        "light": "#cf222e",
+        "dark": "#ff7b72"
+      },
+      "--mds-color-syntax-number": {
+        "light": "#0550ae",
+        "dark": "#79c0ff"
+      },
+      "--mds-color-syntax-operator": {
+        "light": "#24292f",
+        "dark": "#c9d1d9"
+      },
+      "--mds-color-syntax-string": {
+        "light": "#0a3069",
+        "dark": "#a5d6ff"
+      },
+      "--mds-color-syntax-text": {
+        "light": "#24292f",
+        "dark": "#c9d1d9"
+      },
+      "--mds-color-text-disabled": {
+        "light": "#a1a1aa",
+        "dark": "#475569"
+      },
+      "--mds-color-text-inverse": {
+        "light": "#ffffff",
+        "dark": "#12151d"
+      },
+      "--mds-color-text-muted": {
+        "light": "#71717a",
+        "dark": "#64748b"
+      },
+      "--mds-color-text-primary": {
+        "light": "#18181b",
+        "dark": "#f1f5f9"
+      },
+      "--mds-color-text-secondary": {
+        "light": "#52525b",
+        "dark": "#94a3b8"
+      }
+    }
+  },
+  "round": {
+    "epic": "BLOG-41",
+    "supersedes": "briefs/blog-round1.json",
+    "goal": "differentiation"
+  }
+}
