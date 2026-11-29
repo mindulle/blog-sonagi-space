@@ -52,12 +52,14 @@ export function UnifiedDetail({
   const wordCount = note.rawContent.trim().split(/\s+/).filter(Boolean).length;
   const readingMinutes = Math.max(1, Math.ceil(wordCount / 220));
   const displayDate = note.publishedDate || note.created;
-  const showDeck = Boolean(note.excerpt && note.excerpt.trim() !== note.title.trim());
+  const showDeck = Boolean(
+    note.excerpt && note.excerpt.trim() !== note.title.trim()
+  );
 
   return (
     <>
       {isBlogView && <ReadingProgress />}
-      <main className="max-w-[680px] mx-auto px-4 sm:px-6 py-8 sm:py-12">
+      <main className="max-w-[760px] mx-auto px-4 sm:px-6 py-8 sm:py-12">
         <header className="mb-10">
           {/* 상단 신문 이중선 */}
           <div className="flex flex-col gap-[3px] mb-5" aria-hidden="true">
@@ -128,7 +130,7 @@ export function UnifiedDetail({
 
           {/* 기사 헤드라인 */}
           <h1
-            className="mb-3 text-3xl sm:text-4xl lg:text-[42px] font-bold leading-[1.18] tracking-tight break-keep"
+            className="mb-4 text-4xl sm:text-5xl lg:text-[56px] font-bold leading-[1.12] tracking-tight break-keep"
             style={{
               color: 'var(--mds-color-text-primary)',
               fontFamily: 'var(--font-cinematic, serif)',
@@ -140,7 +142,7 @@ export function UnifiedDetail({
           {/* 리드문(Deck) */}
           {showDeck && (
             <p
-              className="text-base sm:text-lg italic leading-relaxed break-keep"
+              className="text-lg sm:text-xl italic leading-relaxed break-keep max-w-[44ch]"
               style={{
                 color: 'var(--mds-color-text-secondary)',
                 fontFamily: 'var(--font-cinematic, serif)',
@@ -204,7 +206,11 @@ export function UnifiedDetail({
               {relatedNotes.map((rel) => (
                 <Link
                   key={rel.slug}
-                  href={isBlogView && rel.published ? `/blog/${rel.slug}` : `/notes/${rel.slug}`}
+                  href={
+                    isBlogView && rel.published
+                      ? `/blog/${rel.slug}`
+                      : `/notes/${rel.slug}`
+                  }
                   className="group flex items-baseline justify-between gap-4 py-3 transition-colors hover:bg-[var(--mds-color-bg-surface)] px-2 -mx-2"
                   style={{ borderColor: 'var(--mds-color-border-subtle)' }}
                 >

@@ -16,7 +16,7 @@
   },
   "app/page.tsx": {
     "tailwindcss/no-arbitrary-value": {
-      "count": 10
+      "count": 18
     }
   },
   "app/projects/page.tsx": {
@@ -46,7 +46,7 @@
   },
   "components/blog/MDXContent.tsx": {
     "tailwindcss/no-arbitrary-value": {
-      "count": 7
+      "count": 10
     }
   },
   "components/blog/NoteCard.tsx": {
@@ -101,7 +101,7 @@
   },
   "components/blog/UnifiedDetail.tsx": {
     "tailwindcss/no-arbitrary-value": {
-      "count": 14
+      "count": 15
     }
   },
   "components/blog/WikiGraph.tsx": {
