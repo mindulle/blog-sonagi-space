@@ -16,7 +16,7 @@
   },
   "app/page.tsx": {
     "tailwindcss/no-arbitrary-value": {
-      "count": 26
+      "count": 12
     }
   },
   "app/projects/page.tsx": {
