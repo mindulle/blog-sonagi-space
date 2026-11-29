@@ -76,7 +76,7 @@ export function SearchResults({
         style={{ borderColor: 'var(--mds-color-border-subtle)' }}
       >
         <p
-          className="font-mono text-xs uppercase tracking-[0.18em]"
+          className="font-mono text-xs uppercase tracking-widest"
           style={{ color: 'var(--mds-color-brand-primary)' }}
         >
           NO MATCHING DISPATCHES
@@ -94,7 +94,7 @@ export function SearchResults({
   return (
     <div className="space-y-4">
       <div
-        className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs uppercase tracking-[0.16em]"
+        className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs uppercase tracking-widest"
         style={{ color: 'var(--mds-color-text-secondary)' }}
       >
         <span>

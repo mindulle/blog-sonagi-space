@@ -4,16 +4,6 @@
       "count": 44
     }
   },
-  "app/blog/page.tsx": {
-    "tailwindcss/no-arbitrary-value": {
-      "count": 1
-    }
-  },
-  "app/notes/page.tsx": {
-    "tailwindcss/no-arbitrary-value": {
-      "count": 1
-    }
-  },
   "app/page.tsx": {
     "tailwindcss/no-arbitrary-value": {
       "count": 12
@@ -31,7 +21,7 @@
   },
   "app/series/page.tsx": {
     "tailwindcss/no-arbitrary-value": {
-      "count": 16
+      "count": 3
     }
   },
   "components/blog/HerbariumTexture.tsx": {
@@ -81,7 +71,7 @@
   },
   "components/blog/SearchResults/SearchResults.tsx": {
     "tailwindcss/no-arbitrary-value": {
-      "count": 11
+      "count": 1
     }
   },
   "components/blog/SeriesTableOfContents.tsx": {

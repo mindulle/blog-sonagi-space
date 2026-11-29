@@ -21,7 +21,7 @@ export function EditorialPageHeader({
   return (
     <header className={className}>
       <div
-        className="flex flex-wrap items-center justify-between gap-2 py-2.5 mb-8 border-y font-mono text-xs tracking-[0.22em] uppercase"
+        className="flex flex-wrap items-center justify-between gap-2 py-2.5 mb-8 border-y font-mono text-xs tracking-widest uppercase"
         style={{
           borderColor: 'var(--mds-color-border-subtle)',
           color: 'var(--mds-color-text-secondary)',

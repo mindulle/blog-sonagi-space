@@ -104,7 +104,7 @@ export function SearchBar({ className, autoFocus, onClose }: SearchBarProps) {
         )}
       </div>
       <p
-        className="mt-2 font-mono text-xs uppercase tracking-[0.14em]"
+        className="mt-2 font-mono text-xs uppercase tracking-widest"
         style={{ color: 'var(--mds-color-text-muted)' }}
       >
         Press{' '}

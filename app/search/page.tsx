@@ -94,7 +94,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
               style={{ borderColor: 'var(--mds-color-border-subtle)' }}
             >
               <p
-                className="font-mono text-xs uppercase tracking-[0.18em]"
+                className="font-mono text-xs uppercase tracking-widest"
                 style={{ color: 'var(--mds-color-brand-primary)' }}
               >
                 READY TO QUERY
