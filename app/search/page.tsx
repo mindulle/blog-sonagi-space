@@ -5,6 +5,7 @@ import { searchPosts } from '@/lib/search';
 import { SearchBar } from '@/components/blog/SearchBar';
 import { SearchResults } from '@/components/blog/SearchResults';
 import { Container } from '@/components/ui/Container';
+import { EditorialEndRule, EditorialPageHeader } from '@/components/editorial';
 
 type SearchPageProps = {
   searchParams: Promise<{ q?: string }>;
@@ -34,65 +35,82 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
   const { q: query = '' } = await searchParams;
 
   return (
-    <Container className="py-12">
-      <div className="max-w-3xl mx-auto">
-        <h1
-          className="text-4xl font-bold mb-8"
-          style={{ color: 'var(--mds-color-text-primary)' }}
-        >
-          Search
-        </h1>
+    <div className="py-8 sm:py-12">
+      <Container>
+        <div className="max-w-5xl mx-auto">
+          <EditorialPageHeader
+            kicker="ARCHIVE SEARCH • INDEX"
+            metaRight={query ? `QUERY: ${query}` : 'FULL-TEXT INDEX'}
+            title="지면과 정원 검색"
+            description="발행된 아티클과 디지털 정원의 노트를 제목, 본문, 태그로 찾아봅니다."
+            className="mb-8"
+          />
 
-        <SearchBar className="mb-12" />
+          <SearchBar className="mb-10" />
 
-        {query && (
-          <Suspense
-            fallback={
-              <div className="space-y-4">
-                {[...Array(3)].map((_, i) => (
-                  <div
-                    key={i}
-                    className="p-6 border rounded-lg animate-pulse"
-                    style={{ borderColor: 'var(--mds-color-border-default)' }}
-                  >
+          {query && (
+            <Suspense
+              fallback={
+                <div
+                  className="border-t divide-y"
+                  style={{ borderColor: 'var(--mds-color-border-subtle)' }}
+                >
+                  {[...Array(3)].map((_, i) => (
                     <div
-                      className="h-6 rounded w-3/4 mb-3"
-                      style={{
-                        backgroundColor: 'var(--mds-color-border-default)',
-                      }}
-                    ></div>
-                    <div
-                      className="h-4 rounded w-full mb-2"
-                      style={{
-                        backgroundColor: 'var(--mds-color-border-default)',
-                      }}
-                    ></div>
-                    <div
-                      className="h-4 rounded w-2/3"
-                      style={{
-                        backgroundColor: 'var(--mds-color-border-default)',
-                      }}
-                    ></div>
-                  </div>
-                ))}
-              </div>
-            }
-          >
-            <SearchContent query={query} />
-          </Suspense>
-        )}
-
-        {!query && (
-          <div className="text-center py-12">
-            <p
-              className="text-lg"
-              style={{ color: 'var(--mds-color-text-secondary)' }}
+                      key={i}
+                      className="py-6 animate-pulse"
+                      style={{ borderColor: 'var(--mds-color-border-subtle)' }}
+                    >
+                      <div
+                        className="h-5 w-2/3 mb-3"
+                        style={{
+                          backgroundColor: 'var(--mds-color-border-default)',
+                        }}
+                      />
+                      <div
+                        className="h-4 w-full mb-2"
+                        style={{
+                          backgroundColor: 'var(--mds-color-border-default)',
+                        }}
+                      />
+                      <div
+                        className="h-4 w-1/2"
+                        style={{
+                          backgroundColor: 'var(--mds-color-border-default)',
+                        }}
+                      />
+                    </div>
+                  ))}
+                </div>
+              }
             >
-              Enter a search query to find posts
-            </p>
-          </div>
-        )}
-      </div>
-    </Container>
+              <SearchContent query={query} />
+            </Suspense>
+          )}
+
+          {!query && (
+            <div
+              className="border-y py-12 text-center space-y-2"
+              style={{ borderColor: 'var(--mds-color-border-subtle)' }}
+            >
+              <p
+                className="font-mono text-xs uppercase tracking-widest"
+                style={{ color: 'var(--mds-color-brand-primary)' }}
+              >
+                READY TO QUERY
+              </p>
+              <p
+                className="text-base font-serif"
+                style={{ color: 'var(--mds-color-text-secondary)' }}
+              >
+                검색어를 입력해 지면과 정원 기록을 찾아보세요.
+              </p>
+            </div>
+          )}
+
+          <EditorialEndRule />
+        </div>
+      </Container>
+    </div>
   );
 }
