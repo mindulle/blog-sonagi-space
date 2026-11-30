@@ -10,9 +10,8 @@ import { Logo } from '@/components/ui/Logo';
 
 const navigation = [
   { name: '기록', href: '/notes' },
-  { name: 'Series', href: '/series' },
-  { name: 'Projects', href: '/projects' },
-  { name: 'About', href: '/about' },
+  { name: '연재', href: '/series' },
+  { name: '프로젝트', href: '/projects' },
 ];
 
 const translucentSurfaceStyle = {
