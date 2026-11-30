@@ -65,92 +65,94 @@ const MICRO = {
 
 export default function PrivacyPage() {
   return (
-    <main className="py-8 sm:py-12 px-4 sm:px-6 select-text">
-      <Container className="max-w-[1000px] mx-auto">
-        <EditorialPageHeader
-          kicker="PRIVACY — 개인정보처리방침"
-          metaRight={`LAST UPDATED ${LAST_UPDATED}`}
-          title="개인정보처리방침"
-          description="민들레 정원이 어떤 정보를 받고, 무엇에 쓰고, 얼마나 두는지를 조항으로 남깁니다."
-          className="mb-10 sm:mb-14"
-        />
+    <main className="py-8 sm:py-12 select-text">
+      <Container>
+        <div className="max-w-5xl mx-auto">
+          <EditorialPageHeader
+            kicker="PRIVACY — 개인정보처리방침"
+            metaRight={`LAST UPDATED ${LAST_UPDATED}`}
+            title="개인정보처리방침"
+            description="민들레 정원이 어떤 정보를 받고, 무엇에 쓰고, 얼마나 두는지를 조항으로 남깁니다."
+            className="mb-10 sm:mb-14"
+          />
 
-        <ol>
-          {CLAUSES.map((clause) => (
-            <li
-              key={clause.no}
-              className="grid grid-cols-[2.5rem_1fr] sm:grid-cols-[3rem_1fr] gap-x-4 py-6 border-b"
-              style={{ borderColor: 'var(--mds-color-border-subtle)' }}
-            >
-              <span
-                className="font-mono text-xs tabular-nums pt-1"
-                style={{
-                  ...MICRO,
-                  color: 'var(--mds-color-brand-primary-hover)',
-                }}
+          <ol>
+            {CLAUSES.map((clause) => (
+              <li
+                key={clause.no}
+                className="grid grid-cols-[2.5rem_1fr] sm:grid-cols-[3rem_1fr] gap-x-4 py-6 border-b"
+                style={{ borderColor: 'var(--mds-color-border-subtle)' }}
               >
-                {clause.no}
-              </span>
-              <div>
-                <h2
-                  className="font-serif text-xl sm:text-2xl font-bold tracking-tight keep-all"
-                  style={{ color: 'var(--mds-color-text-primary)' }}
+                <span
+                  className="font-mono text-xs tabular-nums pt-1"
+                  style={{
+                    ...MICRO,
+                    color: 'var(--mds-color-brand-primary-hover)',
+                  }}
                 >
-                  {clause.title}
-                </h2>
-                <p
-                  className="mt-2 text-sm sm:text-base leading-relaxed keep-all"
-                  style={{ color: 'var(--mds-color-text-secondary)' }}
-                >
-                  {clause.body}
-                </p>
-                {clause.items.length > 0 && (
-                  <ul className="mt-3 space-y-1">
-                    {clause.items.map((item) => (
-                      <li
-                        key={item}
-                        className="flex gap-2 text-sm leading-relaxed keep-all"
-                        style={{ color: 'var(--mds-color-text-secondary)' }}
-                      >
-                        <span
-                          aria-hidden="true"
-                          style={{ color: 'var(--mds-color-text-muted)' }}
-                        >
-                          —
-                        </span>
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-                {clause.no === '06' && (
-                  <a
-                    href="mailto:mindulle@sonagi.space"
-                    className="mt-3 inline-flex min-h-11 items-center font-mono text-xs underline underline-offset-4"
-                    style={{
-                      ...MICRO,
-                      color: 'var(--mds-color-brand-primary-hover)',
-                    }}
+                  {clause.no}
+                </span>
+                <div>
+                  <h2
+                    className="font-serif text-xl sm:text-2xl font-bold tracking-tight keep-all"
+                    style={{ color: 'var(--mds-color-text-primary)' }}
                   >
-                    mindulle@sonagi.space
-                  </a>
-                )}
-              </div>
-            </li>
-          ))}
-        </ol>
+                    {clause.title}
+                  </h2>
+                  <p
+                    className="mt-2 text-sm sm:text-base leading-relaxed keep-all"
+                    style={{ color: 'var(--mds-color-text-secondary)' }}
+                  >
+                    {clause.body}
+                  </p>
+                  {clause.items.length > 0 && (
+                    <ul className="mt-3 space-y-1">
+                      {clause.items.map((item) => (
+                        <li
+                          key={item}
+                          className="flex gap-2 text-sm leading-relaxed keep-all"
+                          style={{ color: 'var(--mds-color-text-secondary)' }}
+                        >
+                          <span
+                            aria-hidden="true"
+                            style={{ color: 'var(--mds-color-text-muted)' }}
+                          >
+                            —
+                          </span>
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {clause.no === '06' && (
+                    <a
+                      href="mailto:mindulle@sonagi.space"
+                      className="mt-3 inline-flex min-h-11 items-center font-mono text-xs underline underline-offset-4"
+                      style={{
+                        ...MICRO,
+                        color: 'var(--mds-color-brand-primary-hover)',
+                      }}
+                    >
+                      mindulle@sonagi.space
+                    </a>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ol>
 
-        <div className="mt-10 flex flex-wrap items-center justify-between gap-3">
-          <p
-            className="font-mono text-xs uppercase"
-            style={{ ...MICRO, color: 'var(--mds-color-text-secondary)' }}
-          >
-            발행인 · 정원사 (Mindulle)
-          </p>
-        </div>
+          <div className="mt-10 flex flex-wrap items-center justify-between gap-3">
+            <p
+              className="font-mono text-xs uppercase"
+              style={{ ...MICRO, color: 'var(--mds-color-text-secondary)' }}
+            >
+              발행인 · 정원사 (Mindulle)
+            </p>
+          </div>
 
-        <div className="mt-10">
-          <EditorialEndRule />
+          <div className="mt-10">
+            <EditorialEndRule />
+          </div>
         </div>
       </Container>
     </main>

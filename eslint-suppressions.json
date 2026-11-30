@@ -6,7 +6,7 @@
   },
   "app/privacy/page.tsx": {
     "tailwindcss/no-arbitrary-value": {
-      "count": 3
+      "count": 2
     }
   },
   "app/projects/page.tsx": {
@@ -17,11 +17,6 @@
   "app/series/[id]/page.tsx": {
     "tailwindcss/no-arbitrary-value": {
       "count": 15
-    }
-  },
-  "app/series/page.tsx": {
-    "tailwindcss/no-arbitrary-value": {
-      "count": 1
     }
   },
   "components/blog/HerbariumTexture.tsx": {
