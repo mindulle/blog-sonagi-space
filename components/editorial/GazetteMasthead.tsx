@@ -61,6 +61,7 @@ export function GazetteMasthead({
         <div className="flex items-center justify-center gap-3">
           {/* Small 1-color sprout symbol */}
           <svg
+            data-motif="masthead"
             width="20"
             height="20"
             viewBox="0 0 32 32"

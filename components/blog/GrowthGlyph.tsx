@@ -55,6 +55,7 @@ export function GrowthGlyph({
 
   return (
     <svg
+      data-motif="growth"
       xmlns="http://www.w3.org/2000/svg"
       viewBox={viewBox}
       width={numSize}
