@@ -1,10 +1,10 @@
 'use client';
 
 import { useState, useMemo, useEffect } from 'react';
+import Link from 'next/link';
 import { Search } from 'lucide-react';
-import { NoteCard } from './NoteCard';
 import { WikiGraph } from './WikiGraph';
-import { GrowthGlyph, GrowthStage, normalizeStage } from './GrowthGlyph';
+import { GrowthStage, normalizeStage } from './GrowthGlyph';
 import type { Note } from '@/lib/notes';
 
 interface NotesGardenProps {
@@ -85,14 +85,20 @@ const DOMAIN_CATEGORIES: DomainCategory[] = [
 
 const BOTANICAL_STAGES: Array<{
   id: GrowthStage;
-  nameKo: string;
-  nameEn: string;
+  label: string;
 }> = [
-  { id: 'seed', nameKo: '겨울 씨앗', nameEn: 'Seed' },
-  { id: 'sprout', nameKo: '돌 틈 떡잎', nameEn: 'Sprout' },
-  { id: 'rosette', nameKo: '사자이빨 본잎', nameEn: 'Rosette' },
-  { id: 'pappus', nameKo: '비상 홀씨', nameEn: 'Pappus' },
+  { id: 'seed', label: 'SEED' },
+  { id: 'sprout', label: 'SPROUT' },
+  { id: 'rosette', label: 'ROSETTE' },
+  { id: 'pappus', label: 'PAPPUS' },
 ];
+
+const STAGE_LABEL: Record<string, string> = {
+  seed: 'SEED',
+  sprout: 'SPROUT',
+  rosette: 'ROSETTE',
+  pappus: 'PAPPUS',
+};
 
 interface GraphNode {
   id: string;
@@ -123,10 +129,16 @@ function fetchGardenGraph(): Promise<GraphData> {
   return cachedGardenGraphPromise;
 }
 
-export function NotesGarden({ initialNotes, initialTag = null, initialCategory = null }: NotesGardenProps) {
+export function NotesGarden({
+  initialNotes,
+  initialTag = null,
+  initialCategory = null,
+}: NotesGardenProps) {
   const [selectedStage, setSelectedStage] = useState<string | null>(null);
   const [selectedTag, setSelectedTag] = useState<string | null>(initialTag);
-  const [selectedCategory, setSelectedCategory] = useState<string | null>(initialCategory);
+  const [selectedCategory, setSelectedCategory] = useState<string | null>(
+    initialCategory
+  );
   const [selectedDomain, setSelectedDomain] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [showGraph, setShowGraph] = useState(false);
@@ -146,7 +158,6 @@ export function NotesGarden({ initialNotes, initialTag = null, initialCategory =
     };
   }, [showGraph, graphData]);
 
-  // 1. 생장 단계별 표본 수 집계
   const stageCounts = useMemo(() => {
     const counts: Record<string, number> = {
       all: initialNotes ? initialNotes.length : 0,
@@ -165,7 +176,6 @@ export function NotesGarden({ initialNotes, initialTag = null, initialCategory =
     return counts;
   }, [initialNotes]);
 
-  // 2. 도메인별 표본 수 집계
   const domainCounts = useMemo(() => {
     const counts: Record<string, number> = {};
     DOMAIN_CATEGORIES.forEach((d) => (counts[d.id] = 0));
@@ -184,17 +194,18 @@ export function NotesGarden({ initialNotes, initialTag = null, initialCategory =
     return counts;
   }, [initialNotes]);
 
-  // 3. 다층 필터링 로직 (생장 단계 + 도메인 + 검색어)
   const filteredNotes = useMemo(() => {
     if (!initialNotes) return [];
     return initialNotes.filter((note) => {
-      // 생장 단계 필터
       if (selectedCategory) {
         const noteCat = (note as { category?: string }).category;
-        if (!noteCat || noteCat.toLowerCase() !== selectedCategory.toLowerCase()) return false;
+        if (!noteCat || noteCat.toLowerCase() !== selectedCategory.toLowerCase())
+          return false;
       }
       if (selectedTag) {
-        const hasTag = note.tags?.some((t) => t.toLowerCase() === selectedTag.toLowerCase());
+        const hasTag = note.tags?.some(
+          (t) => t.toLowerCase() === selectedTag.toLowerCase()
+        );
         if (!hasTag) return false;
       }
       if (selectedStage) {
@@ -202,7 +213,6 @@ export function NotesGarden({ initialNotes, initialTag = null, initialCategory =
         if (canonical !== selectedStage) return false;
       }
 
-      // 도메인 필터
       if (selectedDomain) {
         const targetDomain = DOMAIN_CATEGORIES.find(
           (d) => d.id === selectedDomain
@@ -216,7 +226,6 @@ export function NotesGarden({ initialNotes, initialTag = null, initialCategory =
         }
       }
 
-      // 검색어 필터
       if (searchQuery.trim()) {
         const q = searchQuery.toLowerCase();
         const matchesTitle = note.title && note.title.toLowerCase().includes(q);
@@ -232,11 +241,24 @@ export function NotesGarden({ initialNotes, initialTag = null, initialCategory =
 
       return true;
     });
-  }, [initialNotes, selectedTag, selectedCategory, selectedStage, selectedDomain, searchQuery]);
+  }, [
+    initialNotes,
+    selectedTag,
+    selectedCategory,
+    selectedStage,
+    selectedDomain,
+    searchQuery,
+  ]);
 
   const filteredGraphData = useMemo(() => {
     if (!graphData) return null;
-    const isFiltered = Boolean(selectedTag || selectedCategory || selectedStage || selectedDomain || searchQuery.trim());
+    const isFiltered = Boolean(
+      selectedTag ||
+        selectedCategory ||
+        selectedStage ||
+        selectedDomain ||
+        searchQuery.trim()
+    );
     if (!isFiltered) return graphData;
 
     const activeSlugs = new Set(filteredNotes.map((n) => n.slug));
@@ -259,13 +281,21 @@ export function NotesGarden({ initialNotes, initialTag = null, initialCategory =
       nodes: graphData.nodes.filter((n) => visibleIds.has(n.id)),
       links,
     };
-  }, [graphData, filteredNotes, selectedTag, selectedCategory, selectedStage, selectedDomain, searchQuery]);
+  }, [
+    graphData,
+    filteredNotes,
+    selectedTag,
+    selectedCategory,
+    selectedStage,
+    selectedDomain,
+    searchQuery,
+  ]);
 
   return (
-    <div className="space-y-8 font-mono">
+    <div className="space-y-4 font-mono">
       {selectedCategory && (
         <div
-          className="mb-4 flex items-center justify-between px-3 py-2 border font-mono text-xs"
+          className="flex items-center justify-between px-3 py-2 border font-mono text-xs"
           style={{
             backgroundColor: 'var(--mds-color-bg-surface)',
             borderColor: 'var(--mds-color-border-default)',
@@ -273,7 +303,10 @@ export function NotesGarden({ initialNotes, initialTag = null, initialCategory =
           }}
         >
           <span>
-            CATEGORY FILTER: <strong style={{ color: 'var(--mds-color-brand-primary)' }}>{selectedCategory.toUpperCase()}</strong>
+            CATEGORY FILTER:{' '}
+            <strong style={{ color: 'var(--mds-color-brand-primary)' }}>
+              {selectedCategory.toUpperCase()}
+            </strong>
           </span>
           <button
             type="button"
@@ -286,7 +319,7 @@ export function NotesGarden({ initialNotes, initialTag = null, initialCategory =
       )}
       {selectedTag && (
         <div
-          className="mb-4 flex items-center justify-between px-3 py-2 border font-mono text-xs"
+          className="flex items-center justify-between px-3 py-2 border font-mono text-xs"
           style={{
             backgroundColor: 'var(--mds-color-bg-surface)',
             borderColor: 'var(--mds-color-border-default)',
@@ -294,7 +327,10 @@ export function NotesGarden({ initialNotes, initialTag = null, initialCategory =
           }}
         >
           <span>
-            TAG FILTER: <strong style={{ color: 'var(--mds-color-brand-primary)' }}>#{selectedTag}</strong>
+            TAG FILTER:{' '}
+            <strong style={{ color: 'var(--mds-color-brand-primary)' }}>
+              #{selectedTag}
+            </strong>
           </span>
           <button
             type="button"
@@ -306,204 +342,145 @@ export function NotesGarden({ initialNotes, initialTag = null, initialCategory =
         </div>
       )}
 
-      {/* ─── TIER 1: 4단계 생장 선화 에칭 필터 (Botanical Stages) ─── */}
-      <section
-        className="p-4 sm:p-5 border select-none"
-        style={{
-          backgroundColor: 'var(--mds-color-bg-surface)',
-          borderColor: 'var(--mds-color-border-default)',
-        }}
-        aria-label="Botanical Growth Stage Filter"
-      >
-        <div className="flex items-center justify-between pb-3 mb-3 border-b border-border-subtle">
-          <span
-            className="text-xs font-bold tracking-wider uppercase"
-            style={{ color: 'var(--mds-color-brand-primary-hover)' }}
-          >
-            STAGE FILTER • 생장 단계별 표본 서랍
-          </span>
-          <div className="flex items-center gap-3">
-            <span
-              className="text-xs tabular-nums"
-              style={{ color: 'var(--mds-color-text-secondary)' }}
+      {/* ─── 표 상단 텍스트 탭 필터 (단계 + 분야 + 검색) ─── */}
+      <section className="space-y-2 select-none" aria-label="Index Filter Tabs">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
+            <button
+              type="button"
+              onClick={() => setSelectedStage(null)}
+              className="inline-flex items-center min-h-11 border-b-2 transition-colors uppercase tracking-wider"
+              style={{
+                borderColor:
+                  selectedStage === null
+                    ? 'var(--mds-color-brand-primary)'
+                    : 'transparent',
+                color:
+                  selectedStage === null
+                    ? 'var(--mds-color-brand-primary-hover)'
+                    : 'var(--mds-color-text-secondary)',
+                fontWeight: selectedStage === null ? 700 : 500,
+              }}
             >
-              {filteredNotes.length} / {initialNotes.length} 표본
+              ALL ({stageCounts.all})
+            </button>
+            {BOTANICAL_STAGES.map((st) => {
+              const isActive = selectedStage === st.id;
+              return (
+                <button
+                  key={st.id}
+                  type="button"
+                  onClick={() => setSelectedStage(isActive ? null : st.id)}
+                  className="inline-flex items-center min-h-11 border-b-2 transition-colors uppercase tracking-wider"
+                  style={{
+                    borderColor: isActive
+                      ? 'var(--mds-color-brand-primary)'
+                      : 'transparent',
+                    color: isActive
+                      ? 'var(--mds-color-brand-primary-hover)'
+                      : 'var(--mds-color-text-secondary)',
+                    fontWeight: isActive ? 700 : 500,
+                  }}
+                >
+                  {st.label} ({stageCounts[st.id] || 0})
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="flex items-center gap-4 text-xs">
+            <span
+              className="tabular-nums"
+              style={{ color: 'var(--mds-color-text-muted)' }}
+            >
+              {filteredNotes.length} / {initialNotes.length} INDEXED
             </span>
             <button
               type="button"
               onClick={() => setShowGraph((v) => !v)}
               aria-expanded={showGraph}
-              className="inline-flex items-center min-h-11 px-3 border text-xs font-medium transition-colors hover:bg-bg-overlay"
+              className="inline-flex items-center min-h-11 border-b-2 transition-colors"
               style={{
-                borderColor: 'var(--mds-color-text-primary)',
+                borderColor: showGraph
+                  ? 'var(--mds-color-text-primary)'
+                  : 'transparent',
                 color: 'var(--mds-color-text-primary)',
-                backgroundColor: showGraph ? 'var(--mds-color-bg-overlay)' : 'transparent',
               }}
             >
-              {showGraph ? '◉ 지식 지도 접기' : '◉ 지식 지도 보기'}
+              {showGraph ? '◉ 지식 지도 접기' : '◉ 지식 지도'}
             </button>
           </div>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 sm:gap-3">
-          {/* 전체 표본 버튼 */}
-          <button
-            onClick={() => setSelectedStage(null)}
-            className="col-span-2 sm:col-span-1 flex items-center justify-between min-h-11 p-2.5 border text-xs transition-all"
-            style={{
-              backgroundColor:
-                selectedStage === null
-                  ? 'var(--mds-color-bg-overlay)'
-                  : 'transparent',
-              borderColor:
-                selectedStage === null
-                  ? 'var(--mds-color-brand-primary)'
-                  : 'var(--mds-color-border-subtle)',
-              color:
-                selectedStage === null
-                  ? 'var(--mds-color-brand-primary-hover)'
-                  : 'var(--mds-color-text-secondary)',
-            }}
-          >
-            <span className="font-semibold">전체 표본</span>
-            <span
-              className="text-xs px-1.5 py-0.5 "
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
+            <button
+              type="button"
+              onClick={() => setSelectedDomain(null)}
+              className="inline-flex items-center min-h-11 transition-colors"
               style={{
-                backgroundColor: 'var(--mds-color-bg-overlay)',
-                color: 'var(--mds-color-text-secondary)',
+                color:
+                  selectedDomain === null
+                    ? 'var(--mds-color-text-primary)'
+                    : 'var(--mds-color-text-muted)',
+                fontWeight: selectedDomain === null ? 700 : 400,
+                textDecoration: selectedDomain === null ? 'underline' : 'none',
+                textUnderlineOffset: '4px',
               }}
             >
-              {stageCounts.all}
-            </span>
-          </button>
-
-          {/* 4단계 글리프 버튼 */}
-          {BOTANICAL_STAGES.map((st) => {
-            const isActive = selectedStage === st.id;
-            return (
-              <button
-                key={st.id}
-                onClick={() => setSelectedStage(isActive ? null : st.id)}
-                className="flex items-center justify-between min-h-11 p-2.5 border text-xs transition-all"
-                style={{
-                  backgroundColor: isActive
-                    ? 'var(--mds-color-bg-overlay)'
-                    : 'transparent',
-                  borderColor: isActive
-                    ? 'var(--mds-color-brand-primary)'
-                    : 'var(--mds-color-border-subtle)',
-                  color: isActive
-                    ? 'var(--mds-color-brand-primary-hover)'
-                    : 'var(--mds-color-text-secondary)',
-                }}
-              >
-                <div className="flex items-center gap-2">
-                  <GrowthGlyph
-                    stage={st.id}
-                    size={16}
-                    strokeColor={
-                      isActive
-                        ? 'var(--mds-color-brand-primary)'
-                        : 'currentColor'
-                    }
-                  />
-                  <span className="font-semibold">{st.nameEn}</span>
-                </div>
-                <span
-                  className="text-xs px-1.5 py-0.5 "
+              All Sections
+            </button>
+            {DOMAIN_CATEGORIES.map((dom) => {
+              const isDomActive = selectedDomain === dom.id;
+              const count = domainCounts[dom.id] || 0;
+              if (count === 0) return null;
+              return (
+                <button
+                  key={dom.id}
+                  type="button"
+                  onClick={() => setSelectedDomain(isDomActive ? null : dom.id)}
+                  className="inline-flex items-center min-h-11 transition-colors"
                   style={{
-                    backgroundColor: 'var(--mds-color-bg-overlay)',
-                    color: 'var(--mds-color-text-secondary)',
+                    color: isDomActive
+                      ? 'var(--mds-color-text-primary)'
+                      : 'var(--mds-color-text-muted)',
+                    fontWeight: isDomActive ? 700 : 400,
+                    textDecoration: isDomActive ? 'underline' : 'none',
+                    textUnderlineOffset: '4px',
                   }}
                 >
-                  {stageCounts[st.id] || 0}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-      </section>
+                  {dom.nameEn} ({count})
+                </button>
+              );
+            })}
+          </div>
 
-      {/* ─── TIER 2: 도메인 분류 탭 & 검색 바 ─── */}
-      <section className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 pb-2 border-b border-border-subtle">
-        {/* 도메인 필터 알약 탭 */}
-        <div className="flex flex-wrap items-center gap-1.5 text-xs">
-          <button
-            onClick={() => setSelectedDomain(null)}
-            className="inline-flex items-center min-h-11 px-3 border transition-colors"
-            style={{
-              backgroundColor:
-                selectedDomain === null
-                  ? 'var(--mds-color-bg-overlay)'
-                  : 'transparent',
-              borderColor:
-                selectedDomain === null
-                  ? 'var(--mds-color-brand-primary)'
-                  : 'var(--mds-color-border-subtle)',
-              color:
-                selectedDomain === null
-                  ? 'var(--mds-color-brand-primary-hover)'
-                  : 'var(--mds-color-text-secondary)',
-            }}
-          >
-            All Fields
-          </button>
-
-          {DOMAIN_CATEGORIES.map((dom) => {
-            const isDomActive = selectedDomain === dom.id;
-            const count = domainCounts[dom.id] || 0;
-            if (count === 0) return null;
-            return (
-              <button
-                key={dom.id}
-                onClick={() => setSelectedDomain(isDomActive ? null : dom.id)}
-                className="inline-flex items-center min-h-11 gap-1.5 px-3 border transition-colors"
-                style={{
-                  backgroundColor: isDomActive
-                    ? 'var(--mds-color-bg-overlay)'
-                    : 'transparent',
-                  borderColor: isDomActive
-                    ? 'var(--mds-color-brand-primary)'
-                    : 'var(--mds-color-border-subtle)',
-                  color: isDomActive
-                    ? 'var(--mds-color-brand-primary-hover)'
-                    : 'var(--mds-color-text-secondary)',
-                }}
-              >
-                <span>{dom.nameEn}</span>
-                <span className="text-xs opacity-60">({count})</span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* 표본 아카이브 검색 인풋 */}
-        <div className="relative w-full md:w-64">
-          <Search
-            size={14}
-            className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
-            style={{ color: 'var(--mds-color-text-muted)' }}
-          />
-          <input
-            type="text"
-            placeholder="Search specimen docket..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full min-h-11 pl-8 pr-3 py-2.5 text-xs border outline-none transition-colors"
-            style={{
-              backgroundColor: 'var(--mds-color-bg-surface)',
-              borderColor: 'var(--mds-color-border-default)',
-              color: 'var(--mds-color-text-primary)',
-            }}
-            onFocus={(e) =>
-              (e.currentTarget.style.borderColor =
-                'var(--mds-color-brand-primary)')
-            }
-            onBlur={(e) =>
-              (e.currentTarget.style.borderColor =
-                'var(--mds-color-border-default)')
-            }
-          />
+          <div className="relative w-full md:w-56">
+            <Search
+              size={13}
+              className="absolute left-0 top-1/2 -translate-y-1/2 pointer-events-none"
+              style={{ color: 'var(--mds-color-text-muted)' }}
+            />
+            <input
+              type="text"
+              placeholder="Search index..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full min-h-11 pl-5 pr-2 py-2 text-xs bg-transparent border-b outline-none transition-colors"
+              style={{
+                borderColor: 'var(--mds-color-border-default)',
+                color: 'var(--mds-color-text-primary)',
+              }}
+              onFocus={(e) =>
+                (e.currentTarget.style.borderColor =
+                  'var(--mds-color-brand-primary)')
+              }
+              onBlur={(e) =>
+                (e.currentTarget.style.borderColor =
+                  'var(--mds-color-border-default)')
+              }
+            />
+          </div>
         </div>
       </section>
 
@@ -524,7 +501,10 @@ export function NotesGarden({ initialNotes, initialTag = null, initialCategory =
               color: 'var(--mds-color-text-muted)',
             }}
           >
-            <span className="font-semibold" style={{ color: 'var(--mds-color-text-secondary)' }}>
+            <span
+              className="font-semibold"
+              style={{ color: 'var(--mds-color-text-secondary)' }}
+            >
               GRAPH PLATE 01 • RHIZOME MESH
             </span>
             <span className="tabular-nums">
@@ -534,7 +514,10 @@ export function NotesGarden({ initialNotes, initialTag = null, initialCategory =
             </span>
           </div>
           {graphLoading || !filteredGraphData ? (
-            <div className="h-[240px] flex items-center justify-center text-xs" style={{ color: 'var(--mds-color-text-muted)' }}>
+            <div
+              className="h-[240px] flex items-center justify-center text-xs"
+              style={{ color: 'var(--mds-color-text-muted)' }}
+            >
               지식 지도를 불러오는 중입니다...
             </div>
           ) : (
@@ -545,12 +528,13 @@ export function NotesGarden({ initialNotes, initialTag = null, initialCategory =
         </section>
       )}
 
-      {/* ─── TIER 3: 채집된 표본 목록 (Specimen Dockets) ─── */}
+      {/* ─── 신문 인덱스형 3단 표 (DATE / SECTION / TITLE) ─── */}
       {filteredNotes.length === 0 ? (
         <div
-          className="p-12 text-center border border-dashed text-xs space-y-2"
+          className="p-12 text-center border-t-2 border-b text-xs space-y-2"
           style={{
-            borderColor: 'var(--mds-color-border-default)',
+            borderTopColor: 'var(--mds-color-text-primary)',
+            borderBottomColor: 'var(--mds-color-border-default)',
             color: 'var(--mds-color-text-muted)',
           }}
         >
@@ -558,18 +542,155 @@ export function NotesGarden({ initialNotes, initialTag = null, initialCategory =
             className="text-sm font-semibold"
             style={{ color: 'var(--mds-color-text-primary)' }}
           >
-            조건에 일치하는 표본이 표본 서랍에 없습니다.
+            조건에 일치하는 색인 항목이 없습니다.
           </div>
-          <p>선택된 생장 단계나 도메인 필터를 해제해 보세요.</p>
+          <p>선택된 단계나 분야 필터를 해제해 보세요.</p>
         </div>
       ) : (
-        <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 list-none p-0 m-0">
-          {filteredNotes.map((note) => (
-            <li key={note.slug}>
-              <NoteCard note={note} />
-            </li>
-          ))}
-        </ul>
+        <section
+          className="border-t-2"
+          style={{ borderTopColor: 'var(--mds-color-text-primary)' }}
+          aria-label="Notes Index Table"
+        >
+          <div
+            className="hidden md:grid md:grid-cols-[148px_140px_1fr] md:gap-4 px-2 py-2.5 border-b text-[11px] font-bold tracking-[0.14em] uppercase"
+            style={{
+              borderBottomColor: 'var(--mds-color-border-default)',
+              color: 'var(--mds-color-text-muted)',
+            }}
+          >
+            <span>DATE</span>
+            <span>SECTION</span>
+            <span>TITLE</span>
+          </div>
+
+          <ul className="list-none p-0 m-0">
+            {filteredNotes.map((note, idx) => {
+              const indexNo = String(idx + 1).padStart(2, '0');
+              const dateStr = (note.publishedDate || note.created || '').slice(
+                0,
+                10
+              );
+              const section = (
+                note.category ||
+                (note.tags && note.tags.length > 0 ? note.tags[0] : 'NOTE')
+              ).toUpperCase();
+              const stage = note.status
+                ? STAGE_LABEL[normalizeStage(note.status)]
+                : null;
+
+              return (
+                <li
+                  key={note.slug}
+                  className="border-b"
+                  style={{
+                    borderBottomColor: 'var(--mds-color-border-subtle)',
+                  }}
+                >
+                  <Link
+                    href={`/notes/${note.slug}`}
+                    className="group block px-2 py-3.5 transition-colors hover:bg-[var(--mds-color-bg-surface)] select-text"
+                    style={{ textDecoration: 'none' }}
+                  >
+                    <div className="hidden md:grid md:grid-cols-[148px_140px_1fr] md:gap-4 md:items-baseline">
+                      <div className="flex items-baseline gap-2.5 text-xs tabular-nums">
+                        <span style={{ color: 'var(--mds-color-text-muted)' }}>
+                          {indexNo}
+                        </span>
+                        <span
+                          style={{ color: 'var(--mds-color-text-secondary)' }}
+                        >
+                          {dateStr || '—'}
+                        </span>
+                      </div>
+
+                      <div
+                        className="text-xs uppercase tracking-wider truncate"
+                        style={{ color: 'var(--mds-color-text-secondary)' }}
+                      >
+                        {section}
+                      </div>
+
+                      <div className="flex items-baseline justify-between gap-4 min-w-0">
+                        <div className="min-w-0 flex-1">
+                          <h2
+                            className="text-base font-bold font-serif tracking-tight truncate group-hover:underline"
+                            style={{ color: 'var(--mds-color-text-primary)' }}
+                          >
+                            {note.title}
+                          </h2>
+                          {note.excerpt && (
+                            <p
+                              className="mt-0.5 text-xs font-sans truncate"
+                              style={{
+                                color: 'var(--mds-color-text-secondary)',
+                              }}
+                            >
+                              {note.excerpt}
+                            </p>
+                          )}
+                        </div>
+                        {stage && (
+                          <span
+                            className="shrink-0 font-mono text-[11px] font-bold tracking-[0.14em] uppercase"
+                            style={{
+                              color: 'var(--mds-color-brand-primary-hover)',
+                            }}
+                          >
+                            {stage}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+
+                    <div className="md:hidden space-y-1">
+                      <div className="flex items-center justify-between gap-2 text-[11px] tabular-nums">
+                        <div
+                          className="flex items-center gap-2 truncate"
+                          style={{ color: 'var(--mds-color-text-secondary)' }}
+                        >
+                          <span
+                            style={{ color: 'var(--mds-color-text-muted)' }}
+                          >
+                            {indexNo}
+                          </span>
+                          <span>·</span>
+                          <span>{dateStr || '—'}</span>
+                          <span>·</span>
+                          <span className="uppercase truncate">{section}</span>
+                        </div>
+                        {stage && (
+                          <span
+                            className="shrink-0 font-mono font-bold tracking-[0.14em] uppercase"
+                            style={{
+                              color: 'var(--mds-color-brand-primary-hover)',
+                            }}
+                          >
+                            {stage}
+                          </span>
+                        )}
+                      </div>
+                      <h2
+                        className="text-base font-bold font-serif tracking-tight group-hover:underline"
+                        style={{ color: 'var(--mds-color-text-primary)' }}
+                      >
+                        {note.title}
+                      </h2>
+                      {note.excerpt && (
+                        <p
+                          className="text-xs font-sans truncate"
+                          style={{ color: 'var(--mds-color-text-secondary)' }}
+                        >
+                          {note.excerpt}
+                        </p>
+                      )}
+                    </div>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
       )}
     </div>
   );
