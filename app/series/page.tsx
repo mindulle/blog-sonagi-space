@@ -29,6 +29,11 @@ export default function SeriesIndexPage() {
             metaRight={`TOTAL ${seriesList.length} SERIES`}
             title="연재 기획 (Series)"
             description="하나의 주제로 깊고 길게 이어지는 연작들을 특집호 표지로 모았습니다."
+            action={
+              <div className="flex justify-end">
+                <GrowthGlyph stage="pappus" size={40} />
+              </div>
+            }
             className="mb-10 sm:mb-14"
           />
 
@@ -73,17 +78,6 @@ export default function SeriesIndexPage() {
                       <span className="tabular-nums">
                         {s.total} {s.total === 1 ? 'PART' : 'PARTS'}
                       </span>
-                      <GrowthGlyph
-                        stage={
-                          s.total <= 1
-                            ? 'seed'
-                            : s.total <= 3
-                              ? 'rosette'
-                              : 'pappus'
-                        }
-                        size={18}
-                        className="shrink-0"
-                      />
                     </div>
 
                     <h2
