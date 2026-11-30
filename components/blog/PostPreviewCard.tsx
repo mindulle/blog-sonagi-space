@@ -50,7 +50,7 @@ export function PostPreviewCard({ post, href }: PostPreviewCardProps) {
               src={post.coverImage}
               alt={post.title}
               fill
-              className="object-cover transition-transform duration-300 group-hover:scale-105"
+              className="object-cover transition-transform group-hover:scale-105"
             />
           </div>
         )}

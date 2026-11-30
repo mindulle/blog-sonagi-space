@@ -46,6 +46,11 @@
 
 포커스와 감속 모션은 전역이다. `:focus-visible`에 2px 아웃라인이 붙고, `prefers-reduced-motion: reduce`에서는 움직임이 꺼지고 색·투명도만 남는다.
 
+## 예외
+
+- **`@mindulle/ui`의 Button**은 패키지 내부에서 `transition-all`과 `transition-transform`을 쓴다. 실제로 바뀌는 것은 색·테두리뿐이라 두고, 패키지를 고칠 때 함께 정리한다.
+- **카드 이미지 확대(`scale`)**는 잘린 상자(`overflow: hidden`) 안에서만 쓴다. 레이아웃을 흔들지 않으므로 허용한다.
+
 ## 금지
 
 - `transition-all` — 무엇이 바뀌는지 알 수 없다

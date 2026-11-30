@@ -429,7 +429,7 @@ export function WikiGraph({
       {/* 툴팁 오버레이 */}
       {hoverNode && hoverNode.group !== 'dummy' && (
         <div
-          className="absolute z-10 p-4 border rounded-[var(--mds-radius-lg)] pointer-events-none transition-opacity duration-200"
+          className="absolute z-10 p-4 border rounded-[var(--mds-radius-lg)] pointer-events-none transition-opacity"
           style={{
             left: 16,
             top: 16,
