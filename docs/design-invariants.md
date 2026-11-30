@@ -34,6 +34,14 @@
 | `/privacy`      | 1 (endmark)                     |
 | `/search`       | 1 (endmark)                     |
 
+## 모션 정본
+
+- 골든스냅 = `cubic-bezier(0.15, 0.85, 0.35, 1)` (`--mds-ease-golden-snap`). 이 값이 유일한 정본이다.
+- 시간 3단: `--mds-duration-fast` 100ms · `base` 150ms · `slow` 250ms
+- 쓰임: 색·투명도는 150ms `--mds-ease-default`, 이동·확대는 250ms 골든스냅, 나타남은 150ms `--mds-ease-out`
+- 포커스는 지연 없이 즉시, 2px 아웃라인
+- `sonagi-graph`의 `visual_consistency` 크리틱도 같은 값을 쓴다 (2026-11-30 정렬)
+
 ## 지면 셸
 
 - 콘텐츠 컬럼 1024px(`max-w-5xl`), 데스크톱 좌 208px · 모바일 좌 16px
