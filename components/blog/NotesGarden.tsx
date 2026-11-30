@@ -553,7 +553,7 @@ export function NotesGarden({
           aria-label="Notes Index Table"
         >
           <div
-            className="hidden md:grid md:grid-cols-[148px_140px_1fr] md:gap-4 px-2 py-2.5 border-b text-[11px] font-bold tracking-[0.14em] uppercase"
+            className="hidden md:grid md:grid-cols-[148px_140px_1fr] md:gap-4 px-2 py-2.5 border-b text-xs font-bold tracking-[0.14em] uppercase"
             style={{
               borderBottomColor: 'var(--mds-color-border-default)',
               color: 'var(--mds-color-text-muted)',
@@ -632,7 +632,7 @@ export function NotesGarden({
                         </div>
                         {stage && (
                           <span
-                            className="shrink-0 font-mono text-[11px] font-bold tracking-[0.14em] uppercase"
+                            className="shrink-0 font-mono text-xs font-bold tracking-[0.14em] uppercase"
                             style={{
                               color: 'var(--mds-color-brand-primary-hover)',
                             }}
@@ -644,7 +644,7 @@ export function NotesGarden({
                     </div>
 
                     <div className="md:hidden space-y-1">
-                      <div className="flex items-center justify-between gap-2 text-[11px] tabular-nums">
+                      <div className="flex items-center justify-between gap-2 text-xs tabular-nums">
                         <div
                           className="flex items-center gap-2 truncate"
                           style={{ color: 'var(--mds-color-text-secondary)' }}
