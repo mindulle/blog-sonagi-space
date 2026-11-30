@@ -6,19 +6,14 @@ const baseUrl = 'https://blog.sonagi.space';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // 1. Static routes
-  const routes = [
-    '',
-    '/notes',
-    '/series',
-    '/projects',
-    '/about',
-    '/search',
-  ].map((route) => ({
-    url: `${baseUrl}${route}`,
-    lastModified: new Date().toISOString().split('T')[0],
-    changeFrequency: 'weekly' as const,
-    priority: route === '' ? 1 : 0.8,
-  }));
+  const routes = ['', '/notes', '/series', '/projects', '/search'].map(
+    (route) => ({
+      url: `${baseUrl}${route}`,
+      lastModified: new Date().toISOString().split('T')[0],
+      changeFrequency: 'weekly' as const,
+      priority: route === '' ? 1 : 0.8,
+    })
+  );
 
   // 2. Blog posts (Wiki notes promoted to blog)
   const posts = getAllNotes()

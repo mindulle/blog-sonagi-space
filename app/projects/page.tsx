@@ -105,14 +105,6 @@ const ELSEWHERE = [
     label: '/notes',
     internal: true,
   },
-  {
-    no: '03',
-    name: 'About',
-    line: 'Who writes this, and why the garden.',
-    href: '/about',
-    label: '/about',
-    internal: true,
-  },
 ];
 
 const STATE_COLOR: Record<string, string> = {

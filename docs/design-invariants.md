@@ -19,7 +19,7 @@
 | WCAG AA 미달 대비 | 0                          | 0         |
 | 가로 오버플로     | 0                          | 0         |
 
-- 정체성 표면: `/`, `/notes`, `/notes/[slug]`, `/series`, `/projects`, `/about`
+- 정체성 표면: `/`, `/notes`, `/notes/[slug]`, `/series`, `/projects`
 - 도구 표면: `/privacy`, `/search`
 
 ## 2026-11-30 기준선
@@ -29,9 +29,8 @@
 | `/`             | 3 (masthead · figure · endmark) |
 | `/notes`        | 2 (growth · endmark)            |
 | `/notes/[slug]` | 2 (growth · endmark)            |
-| `/series`       | 5 (카드 4 + endmark)            |
+| `/series`       | 2 (growth · endmark)            |
 | `/projects`     | 2 (growth · endmark)            |
-| `/about`        | 2 (growth · endmark)            |
 | `/privacy`      | 1 (endmark)                     |
 | `/search`       | 1 (endmark)                     |
 
@@ -44,5 +43,6 @@
 
 ## 측정 이력
 
+- 2026-11-30: `/about`을 폐지하고 홈·푸터로 흡수했다(편집 원칙 → 홈 하단, 연락 → 푸터, `/about` → `/` 308). 정체성 표면에서 제외.
 - 2026-11-30: `/series` 카드별 글리프는 우측 정렬을 깨고 장식이 정보를 이겨 헤더 1개로 줄였다(5 → 2).
 - 2026-11-30: 이 기준을 도입하며 페이지별 모티프 수를 처음 셈. `/about` 0개, `/notes` 1개였고, 앵커 모티프를 추가해 2개로 맞춤.

@@ -1,12 +1,7 @@
 {
-  "app/about/page.tsx": {
-    "tailwindcss/no-arbitrary-value": {
-      "count": 9
-    }
-  },
   "app/page.tsx": {
     "tailwindcss/no-arbitrary-value": {
-      "count": 11
+      "count": 12
     }
   },
   "app/privacy/page.tsx": {

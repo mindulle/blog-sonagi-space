@@ -147,13 +147,6 @@ export default function PrivacyPage() {
           >
             발행인 · 정원사 (Mindulle)
           </p>
-          <Link
-            href="/about"
-            className="inline-flex min-h-11 items-center font-mono text-xs uppercase underline underline-offset-4"
-            style={{ ...MICRO, color: 'var(--mds-color-text-secondary)' }}
-          >
-            발행 정보에서 전체 색인 보기
-          </Link>
         </div>
 
         <div className="mt-10">
