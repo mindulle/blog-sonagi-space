@@ -41,7 +41,7 @@ export function NoteCard({ note }: { note: Note }) {
         <div className="flex items-center justify-between gap-3 pb-3.5 mb-4 border-b border-[var(--mds-color-border-subtle)] font-mono">
           {stage ? (
             <span
-              className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-[0.14em] uppercase"
+              className="inline-flex items-center gap-1.5 text-xs font-bold tracking-[0.14em] uppercase"
               style={{ color: 'var(--mds-color-brand-primary-hover)' }}
             >
               <GrowthGlyph
@@ -56,7 +56,7 @@ export function NoteCard({ note }: { note: Note }) {
           )}
           {dateStr && (
             <span
-              className="text-[11px] tabular-nums"
+              className="text-xs tabular-nums"
               style={{ color: 'var(--mds-color-text-muted)' }}
             >
               {dateStr}
@@ -84,7 +84,7 @@ export function NoteCard({ note }: { note: Note }) {
       </div>
 
       {/* 하단: 태그(보조 메타) + 이동 화살표 */}
-      <div className="flex items-center justify-between gap-3 pt-5 mt-5 border-t border-[var(--mds-color-border-subtle)] font-mono text-[11px]">
+      <div className="flex items-center justify-between gap-3 pt-5 mt-5 border-t border-[var(--mds-color-border-subtle)] font-mono text-xs">
         <div
           className="flex items-center gap-2.5 truncate"
           style={{ color: 'var(--mds-color-text-muted)' }}
