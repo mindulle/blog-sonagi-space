@@ -563,7 +563,7 @@ export function NotesGarden({ initialNotes, initialTag = null, initialCategory =
           <p>선택된 생장 단계나 도메인 필터를 해제해 보세요.</p>
         </div>
       ) : (
-        <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 list-none p-0 m-0">
+        <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 list-none p-0 m-0">
           {filteredNotes.map((note) => (
             <li key={note.slug}>
               <NoteCard note={note} />

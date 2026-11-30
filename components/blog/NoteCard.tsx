@@ -29,7 +29,7 @@ export function NoteCard({ note }: { note: Note }) {
   return (
     <Link
       href={`/notes/${note.slug}`}
-      className="group flex flex-col justify-between h-full p-5 border rounded-none transition-colors hover:bg-[var(--mds-color-bg-surface)] select-text"
+      className="group flex flex-col justify-between h-full p-6 sm:p-7 border rounded-none transition-colors hover:bg-[var(--mds-color-bg-surface)] select-text"
       style={{
         borderColor: 'var(--mds-color-border-default)',
         backgroundColor: 'var(--mds-color-bg-base)',
@@ -37,11 +37,11 @@ export function NoteCard({ note }: { note: Note }) {
       }}
     >
       <div>
-        {/* 상단 메타: 생장 단계 · 날짜 */}
-        <div className="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-[var(--mds-color-border-subtle)] font-mono text-xs">
+        {/* 상단 메타: 생장 단계(강조) · 날짜(보조) */}
+        <div className="flex items-center justify-between gap-3 pb-3.5 mb-4 border-b border-[var(--mds-color-border-subtle)] font-mono">
           {stage ? (
             <span
-              className="inline-flex items-center gap-1.5 font-bold tracking-[0.14em] uppercase"
+              className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-[0.14em] uppercase"
               style={{ color: 'var(--mds-color-brand-primary-hover)' }}
             >
               <GrowthGlyph
@@ -56,24 +56,18 @@ export function NoteCard({ note }: { note: Note }) {
           )}
           {dateStr && (
             <span
-              className="tabular-nums"
-              style={{ color: 'var(--mds-color-text-secondary)' }}
+              className="text-[11px] tabular-nums"
+              style={{ color: 'var(--mds-color-text-muted)' }}
             >
               {dateStr}
             </span>
           )}
         </div>
 
-        {/* 슬러그 + 제목 + 요약 */}
-        <div className="space-y-1.5">
-          <div
-            className="font-mono text-xs truncate"
-            style={{ color: 'var(--mds-color-text-secondary)' }}
-          >
-            [[{note.slug}]]
-          </div>
+        {/* 제목 + 요약 ([[slug]] 라벨 제거) */}
+        <div className="space-y-2.5">
           <h2
-            className="text-base sm:text-lg font-bold font-serif tracking-tight keep-all group-hover:underline"
+            className="text-lg sm:text-xl font-bold font-serif leading-snug tracking-tight keep-all group-hover:underline"
             style={{ color: 'var(--mds-color-text-primary)' }}
           >
             {note.title}
@@ -89,29 +83,27 @@ export function NoteCard({ note }: { note: Note }) {
         </div>
       </div>
 
-      {/* 하단: 태그 + 이동 화살표 */}
-      <div className="flex items-center justify-between gap-2 pt-4 mt-4 border-t border-[var(--mds-color-border-subtle)] font-mono text-xs">
-        <span
-          className="truncate"
+      {/* 하단: 태그(보조 메타) + 이동 화살표 */}
+      <div className="flex items-center justify-between gap-3 pt-5 mt-5 border-t border-[var(--mds-color-border-subtle)] font-mono text-[11px]">
+        <div
+          className="flex items-center gap-2.5 truncate"
+          style={{ color: 'var(--mds-color-text-muted)' }}
+        >
+          {note.tags && note.tags.length > 0 ? (
+            note.tags.slice(0, 2).map((t) => (
+              <span key={t} className="truncate">
+                #{t}
+              </span>
+            ))
+          ) : (
+            <span>NOTE</span>
+          )}
+        </div>
+        <ArrowUpRight
+          size={15}
+          className="shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
           style={{ color: 'var(--mds-color-text-secondary)' }}
-        >
-          {note.tags && note.tags.length > 0
-            ? note.tags
-                .slice(0, 2)
-                .map((t) => `#${t}`)
-                .join(' ')
-            : 'NOTE'}
-        </span>
-        <span
-          className="inline-flex items-center gap-1 shrink-0 font-medium"
-          style={{ color: 'var(--mds-color-text-primary)' }}
-        >
-          <span>EXPLORE</span>
-          <ArrowUpRight
-            size={14}
-            className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-          />
-        </span>
+        />
       </div>
     </Link>
   );
