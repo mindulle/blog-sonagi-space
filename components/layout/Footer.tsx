@@ -26,9 +26,13 @@ export function Footer() {
               >
                 <Logo height={22} />
               </Link>
-              <span className="hidden sm:inline-block h-3.5 w-px bg-border-default" aria-hidden="true" />
+              <span
+                className="hidden sm:inline-block h-3.5 w-px bg-border-default"
+                aria-hidden="true"
+              />
               <p className="text-xs text-text-secondary">
-                민들레 디자인 시스템(MDS)으로 조판한 메이커의 열린 신문 지면입니다.
+                민들레 디자인 시스템(MDS)으로 조판한 메이커의 열린 신문
+                지면입니다.
               </p>
             </div>
 
@@ -52,6 +56,12 @@ export function Footer() {
               >
                 Design System
               </a>
+              <Link
+                href="/about"
+                className="inline-flex items-center min-h-11 transition-colors text-text-secondary hover:text-brand-primary-hover"
+              >
+                발행 정보
+              </Link>
               <Link
                 href="/privacy"
                 className="inline-flex items-center min-h-11 transition-colors text-text-secondary hover:text-brand-primary-hover"
