@@ -87,7 +87,7 @@ export function SeriesNav({
               >
                 <Link
                   href={`/notes/${entry.slug}`}
-                  className={`flex items-center min-h-[44px] gap-3 px-3 py-2.5 rounded-none text-sm transition-colors ${
+                  className={`flex items-center min-h-11 gap-3 px-3 py-2.5 rounded-none text-sm transition-colors ${
                     isActive
                       ? 'font-bold border-l-2'
                       : 'hover:bg-bg-overlay'
@@ -132,7 +132,7 @@ export function SeriesNav({
       >
         <Link
           href={prev ? `/notes/${prev.slug}` : '/series'}
-          className="flex items-center justify-center min-h-[44px] px-4 py-2.5 border rounded-none font-mono text-xs font-medium uppercase transition-colors hover:bg-bg-surface"
+          className="flex items-center justify-center min-h-11 px-4 py-2.5 border rounded-none font-mono text-xs font-medium uppercase transition-colors hover:bg-bg-surface"
           style={{
             borderColor: 'var(--mds-color-border-default)',
             color: 'var(--mds-color-text-primary)',
@@ -144,7 +144,7 @@ export function SeriesNav({
 
         <Link
           href={next ? `/notes/${next.slug}` : '/series'}
-          className="flex items-center justify-center min-h-[44px] px-4 py-2.5 border rounded-none font-mono text-xs font-bold uppercase transition-colors hover:bg-bg-overlay"
+          className="flex items-center justify-center min-h-11 px-4 py-2.5 border rounded-none font-mono text-xs font-bold uppercase transition-colors hover:bg-bg-overlay"
           style={{
             borderColor: 'var(--mds-color-brand-primary)',
             color: 'var(--mds-color-brand-primary-hover)',

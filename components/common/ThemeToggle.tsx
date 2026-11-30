@@ -19,7 +19,7 @@ export function ThemeToggle() {
         variant="primary"
         size="sm"
         aria-label="Toggle theme"
-        className="min-w-[44px] min-h-[44px] w-11 h-11"
+        className="min-w-11 min-h-11 w-11 h-11"
       >
         <div className="w-5 h-5" />
       </Button>
@@ -45,7 +45,7 @@ export function ThemeToggle() {
       onClick={cycleTheme}
       aria-label="Toggle theme"
       title={`Current theme: ${theme || 'system'}`}
-      className="min-w-[44px] min-h-[44px] w-11 h-11 transition-transform hover:scale-110"
+      className="min-w-11 min-h-11 w-11 h-11 transition-transform hover:scale-110"
     >
       {getIcon()}
     </Button>

@@ -26,7 +26,7 @@ export function CategoryFilter({
     <div className={cn('flex flex-wrap items-center gap-2 font-mono', className)}>
       <button
         onClick={() => onSelectCategory(null)}
-        className="inline-flex items-center min-h-[44px] px-3.5 text-xs tracking-wider uppercase border transition-colors"
+        className="inline-flex items-center min-h-11 px-3.5 text-xs tracking-wider uppercase border transition-colors"
         style={{
           backgroundColor:
             selectedCategory === null
@@ -49,7 +49,7 @@ export function CategoryFilter({
         <button
           key={category}
           onClick={() => onSelectCategory(category)}
-          className="inline-flex items-center min-h-[44px] px-3.5 text-xs tracking-wider uppercase border transition-colors"
+          className="inline-flex items-center min-h-11 px-3.5 text-xs tracking-wider uppercase border transition-colors"
           style={{
             backgroundColor:
               selectedCategory === category

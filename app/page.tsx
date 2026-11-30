@@ -163,7 +163,7 @@ export default function Home() {
                     )}
                     <Link
                       href={`/notes/${leadNote.slug}`}
-                      className="group block min-h-[44px]"
+                      className="group block min-h-11"
                     >
                       <h2
                         className="text-3xl sm:text-4xl lg:text-[44px] font-serif font-bold tracking-tight leading-[1.18] keep-all group-hover:underline"
@@ -197,7 +197,7 @@ export default function Home() {
                       </Link>
                       <Link
                         href="/about"
-                        className="inline-flex items-center min-h-[44px] text-xs font-mono uppercase tracking-wider hover:underline"
+                        className="inline-flex items-center min-h-11 text-xs font-mono uppercase tracking-wider hover:underline"
                         style={{ color: 'var(--mds-color-text-secondary)' }}
                       >
                         정원 소개 →
@@ -354,7 +354,7 @@ export default function Home() {
               </div>
               <Link
                 href="/blog"
-                className="inline-flex items-center min-h-[44px] gap-1.5 text-xs font-mono font-semibold tracking-wider uppercase hover:underline"
+                className="inline-flex items-center min-h-11 gap-1.5 text-xs font-mono font-semibold tracking-wider uppercase hover:underline"
                 style={{ color: 'var(--mds-color-text-primary)' }}
               >
                 <span>ALL DISPATCHES</span>

@@ -315,7 +315,7 @@ export function NotesGarden({ initialNotes, initialTag = null, initialCategory =
         }}
         aria-label="Botanical Growth Stage Filter"
       >
-        <div className="flex items-center justify-between pb-3 mb-3 border-b border-[var(--mds-color-border-subtle)]">
+        <div className="flex items-center justify-between pb-3 mb-3 border-b border-border-subtle">
           <span
             className="text-xs font-bold tracking-wider uppercase"
             style={{ color: 'var(--mds-color-brand-primary-hover)' }}
@@ -333,7 +333,7 @@ export function NotesGarden({ initialNotes, initialTag = null, initialCategory =
               type="button"
               onClick={() => setShowGraph((v) => !v)}
               aria-expanded={showGraph}
-              className="inline-flex items-center min-h-[44px] px-3 border text-xs font-medium transition-colors hover:bg-[var(--mds-color-bg-overlay)]"
+              className="inline-flex items-center min-h-11 px-3 border text-xs font-medium transition-colors hover:bg-bg-overlay"
               style={{
                 borderColor: 'var(--mds-color-text-primary)',
                 color: 'var(--mds-color-text-primary)',
@@ -349,7 +349,7 @@ export function NotesGarden({ initialNotes, initialTag = null, initialCategory =
           {/* 전체 표본 버튼 */}
           <button
             onClick={() => setSelectedStage(null)}
-            className="col-span-2 sm:col-span-1 flex items-center justify-between min-h-[44px] p-2.5 border text-xs transition-all"
+            className="col-span-2 sm:col-span-1 flex items-center justify-between min-h-11 p-2.5 border text-xs transition-all"
             style={{
               backgroundColor:
                 selectedStage === null
@@ -384,7 +384,7 @@ export function NotesGarden({ initialNotes, initialTag = null, initialCategory =
               <button
                 key={st.id}
                 onClick={() => setSelectedStage(isActive ? null : st.id)}
-                className="flex items-center justify-between min-h-[44px] p-2.5 border text-xs transition-all"
+                className="flex items-center justify-between min-h-11 p-2.5 border text-xs transition-all"
                 style={{
                   backgroundColor: isActive
                     ? 'var(--mds-color-bg-overlay)'
@@ -425,12 +425,12 @@ export function NotesGarden({ initialNotes, initialTag = null, initialCategory =
       </section>
 
       {/* ─── TIER 2: 도메인 분류 탭 & 검색 바 ─── */}
-      <section className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 pb-2 border-b border-[var(--mds-color-border-subtle)]">
+      <section className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 pb-2 border-b border-border-subtle">
         {/* 도메인 필터 알약 탭 */}
         <div className="flex flex-wrap items-center gap-1.5 text-xs">
           <button
             onClick={() => setSelectedDomain(null)}
-            className="inline-flex items-center min-h-[44px] px-3 border transition-colors"
+            className="inline-flex items-center min-h-11 px-3 border transition-colors"
             style={{
               backgroundColor:
                 selectedDomain === null
@@ -457,7 +457,7 @@ export function NotesGarden({ initialNotes, initialTag = null, initialCategory =
               <button
                 key={dom.id}
                 onClick={() => setSelectedDomain(isDomActive ? null : dom.id)}
-                className="inline-flex items-center min-h-[44px] gap-1.5 px-3 border transition-colors"
+                className="inline-flex items-center min-h-11 gap-1.5 px-3 border transition-colors"
                 style={{
                   backgroundColor: isDomActive
                     ? 'var(--mds-color-bg-overlay)'

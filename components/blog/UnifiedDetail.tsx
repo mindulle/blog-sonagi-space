@@ -75,7 +75,7 @@ export function UnifiedDetail({
           >
             <Link
               href={isBlogView ? '/blog' : '/notes'}
-              className="inline-flex items-center min-h-[44px] gap-1.5 font-semibold transition-colors hover:text-brand-primary"
+              className="inline-flex items-center min-h-11 gap-1.5 font-semibold transition-colors hover:text-brand-primary"
               style={{ color: 'var(--mds-color-text-secondary)' }}
             >
               ← {isBlogView ? 'ALL DISPATCHES' : 'GARDEN'}
@@ -127,7 +127,7 @@ export function UnifiedDetail({
               <Link
                 key={tag}
                 href={`/notes?tag=${encodeURIComponent(tag)}`}
-                className="inline-flex items-center min-h-[44px] tracking-wide hover:underline transition-colors"
+                className="inline-flex items-center min-h-11 tracking-wide hover:underline transition-colors"
                 style={{ color: 'var(--mds-color-text-secondary)' }}
               >
                 #{tag}

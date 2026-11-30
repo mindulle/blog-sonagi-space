@@ -64,7 +64,7 @@ export function Pagination({
   const pageNumbers = getPageNumbers();
 
   const navBtnBase =
-    'flex min-h-[44px] min-w-[44px] items-center justify-center border font-mono text-xs tabular-nums transition-colors';
+    'flex min-h-11 min-w-11 items-center justify-center border font-mono text-xs tabular-nums transition-colors';
 
   return (
     <nav
