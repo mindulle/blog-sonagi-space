@@ -161,7 +161,7 @@
   /* Syntax Highlighting (Light) */
   --mds-color-syntax-bg: var(--mds-color-bg-base);
   --mds-color-syntax-text: #24292f;
-  --mds-color-syntax-comment: #6e7781;
+  --mds-color-syntax-comment: var(--mds-color-text-secondary);
   --mds-color-syntax-keyword: #cf222e;
   --mds-color-syntax-string: #0a3069;
   --mds-color-syntax-function: #8250df;
@@ -306,6 +306,7 @@
 /* ─────────────────────────────────────────────────────────
    Base
 ───────────────────────────────────────────────────────── */
+@layer base {
 body {
   word-break: keep-all;
   overflow-wrap: break-word;
@@ -341,13 +342,14 @@ body::before {
 }
 
 a {
-  color: var(--mds-color-brand-primary);
+  color: var(--mds-color-brand-primary-hover);
   text-decoration: none;
   transition: color var(--mds-duration-base) var(--mds-ease-default);
 }
 
 a:hover {
-  color: var(--mds-color-brand-primary-hover);
+  color: var(--mds-color-brand-primary);
+}
 }
 
 /* ─────────────────────────────────────────────────────────
@@ -489,7 +491,7 @@ a:hover {
 
 .prose code {
   background: var(--mds-color-bg-overlay);
-  color: var(--mds-color-brand-primary);
+  color: var(--mds-color-brand-primary-hover);
   padding: 0.2em 0.4em;
   border-radius: 0;
   font-size: 0.875em;
@@ -665,7 +667,10 @@ a:hover {
 }
 .hljs-title,
 .hljs-section,
-.hljs-name {
+.hljs-name,
+.hljs-selector-pseudo,
+.hljs-selector-class,
+.hljs-selector-id {
   color: var(--mds-color-syntax-function);
   font-weight: 500;
 }
@@ -673,8 +678,21 @@ a:hover {
 .hljs-literal,
 .hljs-type,
 .hljs-built_in,
-.hljs-template-variable {
+.hljs-template-variable,
+.hljs-attr,
+.hljs-property,
+.hljs-variable {
   color: var(--mds-color-syntax-number);
+}
+
+button[aria-label='메뉴 열기'],
+button[aria-label='메뉴 닫기'] {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.sng-collapsible .text-text-muted {
+  color: var(--mds-color-text-secondary);
 }
 .hljs-class .hljs-title,
 .hljs-title.class_ {

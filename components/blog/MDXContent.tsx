@@ -8,7 +8,6 @@ import { getNoteBySlug } from '@/lib/notes';
 import GithubSlugger from 'github-slugger';
 import { visit } from 'unist-util-visit';
 import type { Root, Element, Text } from 'hast';
-import 'highlight.js/styles/github-dark.css';
 
 interface MDXContentProps {
   content: string;

@@ -44,14 +44,14 @@ export function SeriesNav({
         >
           <span
             className="font-bold"
-            style={{ color: 'var(--mds-color-brand-primary)' }}
+            style={{ color: 'var(--mds-color-brand-primary-hover)' }}
           >
             SERIES • 연재 목차
           </span>
           <span
             className="tabular-nums"
             style={{
-              color: 'var(--mds-color-text-muted)',
+              color: 'var(--mds-color-text-secondary)',
               letterSpacing: '0.14em',
             }}
           >
@@ -87,7 +87,7 @@ export function SeriesNav({
               >
                 <Link
                   href={`/notes/${entry.slug}`}
-                  className={`flex items-baseline gap-3 px-3 py-2.5 rounded-none text-sm transition-colors ${
+                  className={`flex items-center min-h-[44px] gap-3 px-3 py-2.5 rounded-none text-sm transition-colors ${
                     isActive
                       ? 'font-bold border-l-2'
                       : 'hover:bg-bg-overlay'
@@ -108,8 +108,8 @@ export function SeriesNav({
                     className="font-mono text-xs font-bold tabular-nums shrink-0"
                     style={{
                       color: isActive
-                        ? 'var(--mds-color-brand-primary)'
-                        : 'var(--mds-color-text-muted)',
+                        ? 'var(--mds-color-brand-primary-hover)'
+                        : 'var(--mds-color-text-secondary)',
                     }}
                   >
                     {String(idx + 1).padStart(2, '0')}
@@ -132,7 +132,7 @@ export function SeriesNav({
       >
         <Link
           href={prev ? `/notes/${prev.slug}` : '/series'}
-          className="flex items-center justify-center px-4 py-2.5 border rounded-none font-mono text-xs font-medium uppercase transition-colors hover:bg-bg-surface"
+          className="flex items-center justify-center min-h-[44px] px-4 py-2.5 border rounded-none font-mono text-xs font-medium uppercase transition-colors hover:bg-bg-surface"
           style={{
             borderColor: 'var(--mds-color-border-default)',
             color: 'var(--mds-color-text-primary)',
@@ -144,10 +144,10 @@ export function SeriesNav({
 
         <Link
           href={next ? `/notes/${next.slug}` : '/series'}
-          className="flex items-center justify-center px-4 py-2.5 border rounded-none font-mono text-xs font-bold uppercase transition-colors hover:bg-bg-overlay"
+          className="flex items-center justify-center min-h-[44px] px-4 py-2.5 border rounded-none font-mono text-xs font-bold uppercase transition-colors hover:bg-bg-overlay"
           style={{
             borderColor: 'var(--mds-color-brand-primary)',
-            color: 'var(--mds-color-brand-primary)',
+            color: 'var(--mds-color-brand-primary-hover)',
             letterSpacing: '0.16em',
           }}
         >

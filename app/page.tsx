@@ -126,7 +126,7 @@ export default function Home() {
           <div className="max-w-5xl mx-auto">
             <GazetteMasthead vol="VOL. 01" issue="FRONT PAGE" />
             <div
-              className="text-center font-mono text-[10px] uppercase tracking-[0.22em] mt-1"
+              className="text-center font-mono text-xs uppercase tracking-[0.22em] mt-1"
               style={{ color: 'var(--mds-color-text-secondary)' }}
             >
               디자인·기술 에세이 아카이브
@@ -140,7 +140,7 @@ export default function Home() {
                     <div className="flex flex-wrap items-center gap-3 font-mono text-xs tracking-[0.18em] uppercase mb-3">
                       <span
                         className="font-bold"
-                        style={{ color: 'var(--mds-color-brand-primary)' }}
+                        style={{ color: 'var(--mds-color-brand-primary-hover)' }}
                       >
                         LEAD DISPATCH
                       </span>
@@ -163,7 +163,7 @@ export default function Home() {
                     )}
                     <Link
                       href={`/notes/${leadNote.slug}`}
-                      className="group block"
+                      className="group block min-h-[44px]"
                     >
                       <h2
                         className="text-3xl sm:text-4xl lg:text-[44px] font-serif font-bold tracking-tight leading-[1.18] keep-all group-hover:underline"
@@ -197,7 +197,7 @@ export default function Home() {
                       </Link>
                       <Link
                         href="/about"
-                        className="text-xs font-mono uppercase tracking-wider hover:underline"
+                        className="inline-flex items-center min-h-[44px] text-xs font-mono uppercase tracking-wider hover:underline"
                         style={{ color: 'var(--mds-color-text-secondary)' }}
                       >
                         정원 소개 →
@@ -256,7 +256,7 @@ export default function Home() {
                     <div
                       className="font-mono text-xs font-bold tracking-[0.18em] uppercase pb-3 border-b"
                       style={{
-                        color: 'var(--mds-color-brand-primary)',
+                        color: 'var(--mds-color-brand-primary-hover)',
                         borderColor: 'var(--mds-color-border-subtle)',
                       }}
                     >
@@ -341,7 +341,7 @@ export default function Home() {
               <div>
                 <span
                   className="text-xs font-mono font-bold tracking-[0.18em] uppercase"
-                  style={{ color: 'var(--mds-color-brand-primary)' }}
+                  style={{ color: 'var(--mds-color-brand-primary-hover)' }}
                 >
                   ARCHIVE &amp; BACK ISSUES
                 </span>
@@ -354,7 +354,7 @@ export default function Home() {
               </div>
               <Link
                 href="/blog"
-                className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold tracking-wider uppercase hover:underline"
+                className="inline-flex items-center min-h-[44px] gap-1.5 text-xs font-mono font-semibold tracking-wider uppercase hover:underline"
                 style={{ color: 'var(--mds-color-text-primary)' }}
               >
                 <span>ALL DISPATCHES</span>

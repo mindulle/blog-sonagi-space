@@ -64,7 +64,7 @@ export function Pagination({
   const pageNumbers = getPageNumbers();
 
   const navBtnBase =
-    'flex h-9 w-9 items-center justify-center border font-mono text-xs tabular-nums transition-colors';
+    'flex min-h-[44px] min-w-[44px] items-center justify-center border font-mono text-xs tabular-nums transition-colors';
 
   return (
     <nav
@@ -120,7 +120,7 @@ export function Pagination({
                 ? {
                     borderColor: 'var(--mds-color-brand-primary)',
                     backgroundColor: 'var(--mds-color-bg-overlay)',
-                    color: 'var(--mds-color-brand-primary)',
+                    color: 'var(--mds-color-brand-primary-hover)',
                   }
                 : {
                     borderColor: 'var(--mds-color-border-default)',

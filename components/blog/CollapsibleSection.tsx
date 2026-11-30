@@ -15,10 +15,12 @@ export function CollapsibleSection({
   children,
 }: CollapsibleSectionProps) {
   return (
-    <Accordion.Container>
-      <Accordion.Item title={title} defaultExpanded={defaultExpanded}>
-        {children}
-      </Accordion.Item>
-    </Accordion.Container>
+    <div className="sng-collapsible">
+      <Accordion.Container>
+        <Accordion.Item title={title} defaultExpanded={defaultExpanded}>
+          {children}
+        </Accordion.Item>
+      </Accordion.Container>
+    </div>
   );
 }

@@ -101,7 +101,7 @@ export function GazetteMasthead({
 
         {/* Philosophy Deck (Serif Italic) */}
         <p
-          className="text-xs sm:text-sm italic tracking-normal text-[var(--mds-color-text-muted)] mt-1 max-w-[540px]"
+          className="text-xs sm:text-sm italic tracking-normal text-[var(--mds-color-text-secondary)] mt-1 max-w-[540px]"
           style={{ fontFamily: 'var(--font-cinematic, serif)' }}
         >
           &ldquo;돌 틈에 단단히 뿌리내리고, 가볍게 사유하는 정원사의 지면&rdquo;

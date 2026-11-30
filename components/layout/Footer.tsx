@@ -22,13 +22,11 @@ export function Footer() {
               <Link
                 href="/"
                 aria-label="MINDULLE GARDEN 홈"
-                className="inline-flex items-center transition-opacity hover:opacity-80 text-[var(--mds-color-text-primary)]"
+                className="inline-flex items-center min-h-[44px] transition-opacity hover:opacity-80 text-[var(--mds-color-text-primary)]"
               >
                 <Logo height={22} />
               </Link>
-              <span className="hidden sm:inline text-[var(--mds-color-border-default)]" aria-hidden="true">
-                |
-              </span>
+              <span className="hidden sm:inline-block h-3.5 w-px bg-[var(--mds-color-border-default)]" aria-hidden="true" />
               <p className="text-xs text-[var(--mds-color-text-secondary)]">
                 민들레 디자인 시스템(MDS)으로 조판한 메이커의 열린 신문 지면입니다.
               </p>
@@ -40,7 +38,7 @@ export function Footer() {
             >
               <a
                 href="/rss.xml"
-                className="inline-flex items-center gap-1.5 transition-colors text-[var(--mds-color-text-secondary)] hover:text-[var(--mds-color-brand-primary)]"
+                className="inline-flex items-center min-h-[44px] gap-1.5 transition-colors text-[var(--mds-color-text-secondary)] hover:text-[var(--mds-color-brand-primary-hover)]"
               >
                 <Rss className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>RSS</span>
@@ -50,13 +48,13 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="민들레 디자인 시스템 (새 창으로 열림)"
-                className="transition-colors text-[var(--mds-color-text-secondary)] hover:text-[var(--mds-color-brand-primary)]"
+                className="inline-flex items-center min-h-[44px] transition-colors text-[var(--mds-color-text-secondary)] hover:text-[var(--mds-color-brand-primary-hover)]"
               >
                 Design System
               </a>
               <Link
                 href="/privacy"
-                className="transition-colors text-[var(--mds-color-text-secondary)] hover:text-[var(--mds-color-brand-primary)]"
+                className="inline-flex items-center min-h-[44px] transition-colors text-[var(--mds-color-text-secondary)] hover:text-[var(--mds-color-brand-primary-hover)]"
               >
                 Privacy
               </Link>
@@ -65,7 +63,7 @@ export function Footer() {
 
           {/* 하단 판권 바 */}
           <div
-            className="pt-4 border-t flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 text-xs text-[var(--mds-color-text-muted)]"
+            className="pt-4 border-t flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 text-xs text-[var(--mds-color-text-secondary)]"
             style={{ borderColor: 'var(--mds-color-border-subtle)' }}
           >
             <p>© {currentYear} MINDULLE GARDEN. All rights reserved.</p>
@@ -85,7 +83,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="민들레 디자인 시스템 (새 창으로 열림)"
-                className="hover:underline text-[var(--mds-color-brand-primary)]"
+                className="hover:underline text-[var(--mds-color-brand-primary-hover)]"
               >
                 MDS v0.1.0
               </a>
