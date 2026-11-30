@@ -92,6 +92,24 @@ function DandelionSpotIllustration() {
   );
 }
 
+const PRINCIPLES = [
+  {
+    no: '01',
+    name: '기록이 먼저',
+    line: '바꾼 것은 남긴다. 바꾸지 않기로 한 것도 이유와 함께 남긴다.',
+  },
+  {
+    no: '02',
+    name: '괘선과 여백',
+    line: '85%의 조판 그리드와 15%의 보태니컬 선화. 장식은 선 한 줄까지 줄인다.',
+  },
+  {
+    no: '03',
+    name: '완결보다 성장',
+    line: '씨앗(Seed)으로 공개하고, 물을 주며 단단한 지식으로 키운다.',
+  },
+];
+
 export default function Home() {
   const allNotes = getAllNotes().filter((n) => n.published);
   const leadNote = allNotes[0];
@@ -197,13 +215,6 @@ export default function Home() {
                       >
                         <span>기사 전문 읽기</span>
                         <ArrowRight size={15} />
-                      </Link>
-                      <Link
-                        href="/about"
-                        className="inline-flex items-center min-h-11 text-xs font-mono uppercase tracking-wider hover:underline"
-                        style={{ color: 'var(--mds-color-text-secondary)' }}
-                      >
-                        정원 소개 →
                       </Link>
                     </div>
                   </div>
@@ -427,6 +438,46 @@ export default function Home() {
                 })}
               </div>
             )}
+
+            <div className="mt-14">
+              <div
+                className="border-t-2 pt-3"
+                style={{ borderColor: 'var(--mds-color-text-primary)' }}
+              >
+                <span
+                  className="font-mono text-xs uppercase tracking-[0.18em]"
+                  style={{ color: 'var(--mds-color-text-secondary)' }}
+                >
+                  EDITORIAL PRINCIPLES — 이 지면의 규칙
+                </span>
+                <ul className="mt-3 grid gap-4 sm:grid-cols-3 sm:gap-8">
+                  {PRINCIPLES.map((row) => (
+                    <li key={row.no}>
+                      <span
+                        className="font-mono text-xs tabular-nums"
+                        style={{
+                          color: 'var(--mds-color-brand-primary-hover)',
+                        }}
+                      >
+                        {row.no}
+                      </span>
+                      <h3
+                        className="mt-1 font-serif text-base font-bold keep-all"
+                        style={{ color: 'var(--mds-color-text-primary)' }}
+                      >
+                        {row.name}
+                      </h3>
+                      <p
+                        className="mt-1 text-sm leading-relaxed keep-all"
+                        style={{ color: 'var(--mds-color-text-secondary)' }}
+                      >
+                        {row.line}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
 
             <div className="mt-12 flex items-center gap-4">
               <HairlineRule className="flex-1 my-0" />

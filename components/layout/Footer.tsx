@@ -48,6 +48,20 @@ export function Footer() {
                 <span>RSS</span>
               </a>
               <a
+                href="mailto:mindulle@sonagi.space"
+                className="inline-flex items-center min-h-11 min-w-11 transition-colors text-text-secondary hover:text-brand-primary-hover"
+              >
+                Mail
+              </a>
+              <a
+                href="https://github.com/mindulle"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center min-h-11 min-w-11 transition-colors text-text-secondary hover:text-brand-primary-hover"
+              >
+                GitHub
+              </a>
+              <a
                 href="https://design.sonagi.space"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -56,12 +70,6 @@ export function Footer() {
               >
                 Design System
               </a>
-              <Link
-                href="/about"
-                className="inline-flex items-center min-h-11 transition-colors text-text-secondary hover:text-brand-primary-hover"
-              >
-                발행 정보
-              </Link>
               <Link
                 href="/privacy"
                 className="inline-flex items-center min-h-11 transition-colors text-text-secondary hover:text-brand-primary-hover"
