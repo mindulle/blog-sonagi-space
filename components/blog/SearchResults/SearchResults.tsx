@@ -85,7 +85,8 @@ export function SearchResults({
           className="text-base font-serif"
           style={{ color: 'var(--mds-color-text-secondary)' }}
         >
-          &quot;{query}&quot;에 대한 검색 결과가 없습니다. 다른 키워드로 찾아보세요.
+          &quot;{query}&quot;에 대한 검색 결과가 없습니다. 다른 키워드로
+          찾아보세요.
         </p>
       </div>
     );
@@ -115,7 +116,7 @@ export function SearchResults({
           const href =
             (post as { published?: boolean }).published === false
               ? `/notes/${post.slug}`
-              : `/blog/${post.slug}`;
+              : `/notes/${post.slug}`;
 
           return (
             <Link

@@ -37,7 +37,7 @@ export function PostList({ posts }: PostListProps) {
         return (
           <Link
             key={post.slug}
-            href={`/blog/${post.slug}`}
+            href={`/notes/${post.slug}`}
             className="group block border-b py-6 transition-colors hover:bg-[var(--mds-color-bg-surface)] px-2 -mx-2 select-text"
             style={{
               borderColor: 'var(--mds-color-border-subtle)',

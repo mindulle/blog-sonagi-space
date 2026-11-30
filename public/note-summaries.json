@@ -156,7 +156,7 @@
     ],
     "created": "2026-09-02",
     "status": "evergreen",
-    "published": false,
+    "published": true,
     "publishedDate": "2026-09-02",
     "category": "Design",
     "coverImage": "",
@@ -194,7 +194,7 @@
     ],
     "created": "2026-08-29T00:00:00.000Z",
     "status": "sapling",
-    "published": false,
+    "published": true,
     "publishedDate": "",
     "category": "",
     "coverImage": "",
@@ -239,23 +239,6 @@
     "series": "소나기 디자인 시스템 만들기",
     "seriesOrder": 1,
     "excerpt": "소나기(Sonagi)는 '소나기처럼 청량한' 디자인 경험을 제공하는 디자인 시스템입니다. 비가 내린 후의 맑고 깨끗한 느낌을 디지털 제품에 담았습니다."
-  },
-  "wikilink-test": {
-    "slug": "wikilink-test",
-    "title": "WikiLink Test",
-    "tags": [
-      "wikilink",
-      "test"
-    ],
-    "created": "",
-    "status": "seed",
-    "published": false,
-    "publishedDate": "",
-    "category": "dev",
-    "coverImage": "",
-    "series": "",
-    "seriesOrder": null,
-    "excerpt": "This note tests the custom wiki link resolution logic."
   },
   "건강한_이별_연민이_거둬지는_순간": {
     "slug": "건강한_이별_연민이_거둬지는_순간",

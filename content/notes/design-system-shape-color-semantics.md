@@ -1,4 +1,5 @@
 ---
+published: true
 title: 디자인 시스템의 형태와 색상 의미론 (Shape and Color Semantics)
 tags: [design-system, ui, ux, blog]
 created: 2026-08-29

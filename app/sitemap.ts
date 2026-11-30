@@ -6,7 +6,14 @@ const baseUrl = 'https://blog.sonagi.space';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // 1. Static routes
-  const routes = ['', '/blog', '/series', '/about', '/search'].map((route) => ({
+  const routes = [
+    '',
+    '/notes',
+    '/series',
+    '/projects',
+    '/about',
+    '/search',
+  ].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date().toISOString().split('T')[0],
     changeFrequency: 'weekly' as const,
@@ -17,7 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const posts = getAllNotes()
     .filter((note) => note.published)
     .map((note) => ({
-      url: `${baseUrl}/blog/${note.slug}`,
+      url: `${baseUrl}/notes/${note.slug}`,
       lastModified: note.publishedDate
         ? new Date(note.publishedDate).toISOString().split('T')[0]
         : note.created
