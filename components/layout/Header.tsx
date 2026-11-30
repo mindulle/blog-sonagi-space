@@ -84,7 +84,7 @@ export function Header() {
         brand={brand}
         nav={desktopNav}
         actions={actions}
-        className="!hidden md:!flex z-50 transition-colors duration-200"
+        className="!hidden md:!flex z-50 transition-colors"
         style={translucentSurfaceStyle}
       />
 
@@ -95,7 +95,7 @@ export function Header() {
           menuLabel={menuLabel}
           menuExpanded={isMobileMenuOpen}
           actions={actions}
-          className="backdrop-blur-md transition-colors duration-200"
+          className="backdrop-blur-md transition-colors"
           style={translucentSurfaceStyle}
         />
 
