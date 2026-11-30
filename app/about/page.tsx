@@ -158,7 +158,10 @@ export default function AboutPage() {
           <HairlineRule thick className="my-10" />
 
           {/* 3. 생태계 & 작업 연감 (Works & Ecosystem Index) */}
-          <section className="space-y-4" aria-label="소나기 공방 주요 작업 연감">
+          <section
+            className="space-y-4"
+            aria-label="소나기 공방 주요 작업 연감"
+          >
             <div className="flex flex-col gap-1">
               <span className="text-xs font-bold tracking-widest uppercase text-[var(--mds-color-brand-primary)] font-mono">
                 WORKS &amp; ECOSYSTEM INDEX
@@ -245,7 +248,7 @@ export default function AboutPage() {
             <div className="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
               <a
                 href="mailto:mindulle@sonagi.space"
-                className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs border border-[var(--mds-color-border-default)] bg-[var(--mds-color-bg-base)] text-[var(--mds-color-text-primary)] hover:border-[var(--mds-color-brand-primary)] transition-colors"
+                className="inline-flex min-h-11 items-center justify-center gap-1.5 px-3 py-1.5 text-xs border border-[var(--mds-color-border-default)] bg-[var(--mds-color-bg-base)] text-[var(--mds-color-text-primary)] hover:border-[var(--mds-color-brand-primary)] transition-colors"
               >
                 <Mail size={13} />
                 <span>메일 보내기</span>
@@ -255,7 +258,7 @@ export default function AboutPage() {
                 href="https://github.com/mindulle"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs border border-[var(--mds-color-border-default)] bg-[var(--mds-color-bg-base)] text-[var(--mds-color-text-primary)] hover:border-[var(--mds-color-brand-primary)] transition-colors"
+                className="inline-flex min-h-11 items-center justify-center gap-1.5 px-3 py-1.5 text-xs border border-[var(--mds-color-border-default)] bg-[var(--mds-color-bg-base)] text-[var(--mds-color-text-primary)] hover:border-[var(--mds-color-brand-primary)] transition-colors"
               >
                 <Github size={13} />
                 <span>GitHub</span>
@@ -263,7 +266,7 @@ export default function AboutPage() {
 
               <Link
                 href="/rss.xml"
-                className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs border border-[var(--mds-color-border-default)] bg-[var(--mds-color-bg-base)] text-[var(--mds-color-text-primary)] hover:border-[var(--mds-color-brand-primary)] transition-colors"
+                className="inline-flex min-h-11 items-center justify-center gap-1.5 px-3 py-1.5 text-xs border border-[var(--mds-color-border-default)] bg-[var(--mds-color-bg-base)] text-[var(--mds-color-text-primary)] hover:border-[var(--mds-color-brand-primary)] transition-colors"
               >
                 <Rss size={13} />
                 <span>RSS 구독</span>

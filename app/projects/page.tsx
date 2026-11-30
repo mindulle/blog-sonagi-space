@@ -147,8 +147,9 @@ export default function ProjectsPage() {
           className="text-base sm:text-lg leading-relaxed max-w-2xl"
           style={{ color: 'var(--color-text-secondary)' }}
         >
-          결함을 찾는 일보다 중요한 건, 찾은 결함을 검증 가능한 형태로 남기는 일입니다.
-          아래 세 건은 모두 재현 절차와 수정 diff, 통과 기록을 함께 공개합니다. 증거 원본은{' '}
+          결함을 찾는 일보다 중요한 건, 찾은 결함을 검증 가능한 형태로 남기는
+          일입니다. 아래 세 건은 모두 재현 절차와 수정 diff, 통과 기록을 함께
+          공개합니다. 증거 원본은{' '}
           <a
             href="https://github.com/mindulle/engineering-audits"
             className="underline underline-offset-4"
@@ -357,7 +358,7 @@ export default function ProjectsPage() {
               {item.internal ? (
                 <Link
                   href={item.href}
-                  className="font-mono text-xs underline underline-offset-4"
+                  className="inline-flex min-h-11 min-w-11 items-center justify-center font-mono text-xs underline underline-offset-4"
                   style={{ color: 'var(--color-brand-primary)' }}
                 >
                   {item.label}
@@ -367,7 +368,7 @@ export default function ProjectsPage() {
                   href={item.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="font-mono text-xs underline underline-offset-4"
+                  className="inline-flex min-h-11 min-w-11 items-center justify-center font-mono text-xs underline underline-offset-4"
                   style={{ color: 'var(--color-brand-primary)' }}
                 >
                   {item.label}
