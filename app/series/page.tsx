@@ -65,7 +65,7 @@ export default function SeriesIndexPage() {
                           className="tabular-nums"
                           style={{ color: 'var(--mds-color-text-secondary)' }}
                         >
-                          • {s.total} PARTS
+                          • {s.total} {s.total === 1 ? 'PART' : 'PARTS'}
                         </span>
                       </div>
 
@@ -80,8 +80,8 @@ export default function SeriesIndexPage() {
                           className="mt-1.5 text-sm font-sans leading-relaxed line-clamp-2 keep-all"
                           style={{ color: 'var(--mds-color-text-secondary)' }}
                         >
-                          총 {s.total}개의 파트로 구성된 연재 기획입니다. 1편부터
-                          차례대로 읽어보세요.
+                          총 {s.total}개의 파트로 구성된 연재 기획입니다.
+                          1편부터 차례대로 읽어보세요.
                         </p>
                       </div>
 
