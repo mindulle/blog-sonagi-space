@@ -66,7 +66,7 @@ export function Header() {
             key={item.href}
             href={item.href}
             aria-current={isActive ? 'page' : undefined}
-            className="inline-flex items-center min-h-11 px-1 text-[15px] font-medium transition-colors hover:opacity-80"
+            className="inline-flex items-center justify-center min-h-11 min-w-11 px-2 text-[15px] font-medium transition-colors hover:opacity-80"
             style={{
               color: isActive
                 ? 'var(--mds-color-text-primary)'

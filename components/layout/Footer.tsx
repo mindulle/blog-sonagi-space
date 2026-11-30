@@ -38,7 +38,7 @@ export function Footer() {
             >
               <a
                 href="/rss.xml"
-                className="inline-flex items-center min-h-11 gap-1.5 transition-colors text-text-secondary hover:text-brand-primary-hover"
+                className="inline-flex items-center min-h-11 min-w-11 px-2 gap-1.5 transition-colors text-text-secondary hover:text-brand-primary-hover"
               >
                 <Rss className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>RSS</span>
@@ -73,7 +73,7 @@ export function Footer() {
                 href="https://nextjs.org"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:underline text-text-secondary"
+                className="inline-flex items-center justify-center min-h-11 min-w-11 px-1 hover:underline text-text-secondary"
               >
                 Next.js
               </a>{' '}
@@ -83,7 +83,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="민들레 디자인 시스템 (새 창으로 열림)"
-                className="hover:underline text-brand-primary-hover"
+                className="inline-flex items-center min-h-11 px-1 hover:underline text-brand-primary-hover"
               >
                 MDS v0.1.0
               </a>

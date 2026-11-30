@@ -127,7 +127,7 @@ export function UnifiedDetail({
               <Link
                 key={tag}
                 href={`/notes?tag=${encodeURIComponent(tag)}`}
-                className="inline-flex items-center min-h-11 tracking-wide hover:underline transition-colors"
+                className="inline-flex items-center justify-center min-h-11 min-w-11 px-1 tracking-wide hover:underline transition-colors"
                 style={{ color: 'var(--mds-color-text-secondary)' }}
               >
                 #{tag}
