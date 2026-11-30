@@ -9,90 +9,109 @@ export const metadata = {
   description: '하나의 주제로 깊고 길게 이어지는 사유의 연작들을 모아봅니다.',
 };
 
+const MICRO = {
+  fontFamily: 'var(--mds-font-mono, monospace)',
+  letterSpacing: '0.18em',
+};
+
 export default function SeriesIndexPage() {
   const seriesList = getAllSeries();
 
   return (
-    <div className="py-8 sm:py-12">
-      <Container>
-        <div className="max-w-5xl mx-auto">
+    <div className="py-8 sm:py-12 px-4 sm:px-6">
+      <Container className="max-w-[1000px] mx-auto">
+        <div className="max-w-5xl">
           <EditorialPageHeader
             kicker="SPECIAL ISSUES • INDEX"
             metaRight={`TOTAL ${seriesList.length} SERIES`}
             title="연재 기획 (Series)"
-            description="하나의 주제로 깊고 길게 이어지는 사유와 엔지니어링의 연작들을 신문 특집호 색인처럼 모아봅니다."
-            className="mb-8"
+            description="하나의 주제로 깊고 길게 이어지는 연작들을 특집호 표지로 모았습니다."
+            className="mb-10 sm:mb-14"
           />
 
           {seriesList.length === 0 ? (
             <div
-              className="border-y py-12 text-center font-mono text-xs uppercase tracking-[0.16em]"
+              className="border-y py-12 text-center font-mono text-xs uppercase"
               style={{
                 borderColor: 'var(--mds-color-border-subtle)',
                 color: 'var(--mds-color-text-muted)',
+                ...MICRO,
               }}
             >
               등록된 연재 기획이 없습니다.
             </div>
           ) : (
-            <div
-              className="border-t"
-              style={{ borderColor: 'var(--mds-color-border-subtle)' }}
-            >
+            <div className="grid gap-6 sm:grid-cols-2">
               {seriesList.map((s, idx) => {
                 const seriesUrl = `/series/${encodeURIComponent(s.series)}`;
                 const issueNo = String(idx + 1).padStart(2, '0');
-
                 return (
                   <Link
-                    href={seriesUrl}
                     key={s.series}
-                    className="group block border-b py-6 transition-colors hover:bg-[var(--mds-color-bg-surface)] px-2 -mx-2 select-text"
-                    style={{
-                      borderColor: 'var(--mds-color-border-subtle)',
-                      textDecoration: 'none',
-                    }}
+                    href={seriesUrl}
+                    className="group block border-t-2 pt-4 pb-5"
+                    style={{ borderColor: 'var(--mds-color-text-primary)' }}
                   >
-                    <article className="grid md:grid-cols-12 gap-3 md:gap-6 items-baseline">
-                      <div className="md:col-span-3 flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.16em]">
-                        <span
-                          className="font-bold tabular-nums"
-                          style={{ color: 'var(--mds-color-brand-primary)' }}
-                        >
-                          ISSUE {issueNo}
-                        </span>
-                        <span
-                          className="tabular-nums"
-                          style={{ color: 'var(--mds-color-text-secondary)' }}
-                        >
-                          • {s.total} {s.total === 1 ? 'PART' : 'PARTS'}
-                        </span>
-                      </div>
+                    <div
+                      className="flex items-baseline justify-between font-mono text-xs uppercase"
+                      style={{
+                        ...MICRO,
+                        color: 'var(--mds-color-text-secondary)',
+                      }}
+                    >
+                      <span
+                        className="tabular-nums"
+                        style={{
+                          color: 'var(--mds-color-brand-primary-hover)',
+                        }}
+                      >
+                        ISSUE {issueNo}
+                      </span>
+                      <span className="tabular-nums">
+                        {s.total} {s.total === 1 ? 'PART' : 'PARTS'}
+                      </span>
+                    </div>
 
-                      <div className="md:col-span-8">
-                        <h2
-                          className="text-lg sm:text-xl font-bold font-serif tracking-tight keep-all group-hover:underline"
-                          style={{ color: 'var(--mds-color-text-primary)' }}
-                        >
-                          {s.series}
-                        </h2>
-                        <p
-                          className="mt-1.5 text-sm font-sans leading-relaxed line-clamp-2 keep-all"
-                          style={{ color: 'var(--mds-color-text-secondary)' }}
-                        >
-                          총 {s.total}개의 파트로 구성된 연재 기획입니다.
-                          1편부터 차례대로 읽어보세요.
-                        </p>
-                      </div>
+                    <h2
+                      className="mt-3 font-serif text-2xl font-bold leading-snug tracking-tight keep-all group-hover:underline"
+                      style={{ color: 'var(--mds-color-text-primary)' }}
+                    >
+                      {s.series}
+                    </h2>
 
-                      <div className="hidden md:flex md:col-span-1 justify-end pr-2">
-                        <ArrowUpRight
-                          size={16}
-                          className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    <ul className="mt-3 space-y-1">
+                      {s.entries.slice(0, 3).map((entry, i) => (
+                        <li
+                          key={entry.slug}
+                          className="flex gap-2 text-sm leading-relaxed keep-all"
                           style={{ color: 'var(--mds-color-text-secondary)' }}
-                        />
-                      </div>
-                    </article>
+                        >
+                          <span
+                            className="font-mono text-xs tabular-nums shrink-0 pt-0.5"
+                            style={{
+                              ...MICRO,
+                              color: 'var(--mds-color-text-muted)',
+                            }}
+                          >
+                            {String(i + 1).padStart(2, '0')}
+                          </span>
+                          <span>{entry.title}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <span
+                      className="mt-3 inline-flex min-h-11 items-center gap-1 font-mono text-xs uppercase"
+                      style={{
+                        ...MICRO,
+                        color: 'var(--mds-color-brand-primary-hover)',
+                      }}
+                    >
+                      {s.entries.length > 3
+                        ? `${s.entries.length - 3}편 더 보기`
+                        : '호 전체 보기'}
+                      <ArrowUpRight size={12} aria-hidden />
+                    </span>
                   </Link>
                 );
               })}
