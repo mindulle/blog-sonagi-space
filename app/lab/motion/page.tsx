@@ -1,3 +1,4 @@
+import { notFound } from 'next/navigation';
 import { Container } from '@/components/ui/Container';
 import { EditorialPageHeader, HairlineRule } from '@/components/editorial';
 import { MotionLab } from '@/components/lab/MotionLab';
@@ -15,6 +16,9 @@ const MICRO = {
 };
 
 export default function MotionLabPage() {
+  // 프로덕션에서는 404. 프리뷰·로컬에서만 연다.
+  if (process.env.VERCEL_ENV === 'production') notFound();
+
   return (
     <main className="py-8 sm:py-12 select-text">
       <Container>
