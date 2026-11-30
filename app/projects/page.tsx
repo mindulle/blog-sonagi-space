@@ -116,13 +116,19 @@ const ELSEWHERE = [
 ];
 
 const STATE_COLOR: Record<string, string> = {
-  warning: 'var(--color-state-warning)',
-  success: 'var(--color-state-success)',
+  warning: 'var(--mds-color-state-warning)',
+  success: 'var(--mds-color-state-success)',
 };
 
 const MICRO = {
-  fontFamily: 'var(--font-mono, monospace)',
+  fontFamily: 'var(--mds-font-mono, monospace)',
   letterSpacing: '0.18em',
+};
+
+const SECTION_RULE = {
+  borderColor: 'var(--mds-color-text-primary)',
+  color: 'var(--mds-color-text-secondary)',
+  ...MICRO,
 };
 
 export default function ProjectsPage() {
@@ -131,139 +137,122 @@ export default function ProjectsPage() {
       className="relative overflow-hidden py-8 sm:py-12 px-4 sm:px-6 select-text"
       style={{ maxWidth: '1080px', margin: '0 auto' }}
     >
-      <div className="mb-2 flex justify-end">
-        <GrowthGlyph stage="rosette" size={30} />
-      </div>
-
       <EditorialPageHeader
         kicker="ENGINEERING AUDIT ARCHIVE"
         metaRight={`TOTAL ${AUDITS.length} AUDITS`}
         title="감사는 기록으로 남는다"
-        description="결함을 찾는 일보다 중요한 건, 찾은 결함을 검증 가능한 형태로 남기는 일입니다. 아래 세 건은 모두 재현 절차와 수정 diff, 통과 기록을 함께 공개합니다."
-        className="mb-10 sm:mb-14"
+        description="다섯 개의 게이트를 통과한 기록만 공개합니다. 세 건 모두 재현 절차와 수정 diff, 통과 기록을 함께 남겼습니다."
+        action={
+          <div className="flex justify-end">
+            <GrowthGlyph stage="rosette" size={34} />
+          </div>
+        }
+        className="mb-8 sm:mb-10"
       />
 
-      <p
-        className="-mt-4 mb-10 font-serif text-base sm:text-lg italic leading-relaxed keep-all"
-        style={{ color: 'var(--mds-color-text-secondary)' }}
-      >
-        Three defects · reproduced, fixed, verified. 증거 원본은{' '}
-        <a
-          href="https://github.com/mindulle/engineering-audits"
-          className="underline underline-offset-4"
-          style={{ color: 'var(--mds-color-brand-primary-hover)' }}
-          target="_blank"
-          rel="noreferrer"
-        >
-          engineering-audits
-        </a>
-        에 있습니다.
-      </p>
-
-      {/* 게이트 */}
-      <section className="mb-12 sm:mb-16">
+      {/* 게이트 — 5열 띠 */}
+      <section className="mb-10 sm:mb-12">
         <div
-          className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 py-2 border-t-2 font-mono text-xs uppercase"
-          style={{
-            borderColor: 'var(--mds-color-text-primary)',
-            color: 'var(--mds-color-text-secondary)',
-            ...MICRO,
-          }}
+          className="border-y-2"
+          style={{ borderColor: 'var(--mds-color-text-primary)' }}
         >
-          <h2>THE GATE — 무엇을 통과해야 공개하는가</h2>
-          <span className="tabular-nums">{GATES.length} RULES</span>
-        </div>
+          <div
+            className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 py-2 font-mono text-xs uppercase"
+            style={{ ...MICRO, color: 'var(--mds-color-text-secondary)' }}
+          >
+            <h2>THE GATE — 공개 전에 통과하는 다섯 규칙</h2>
+            <span className="tabular-nums">{GATES.length} RULES</span>
+          </div>
 
-        <div>
-          {GATES.map((gate) => (
-            <div
-              key={gate.no}
-              className="grid grid-cols-[2.5rem_1fr] sm:grid-cols-[2.5rem_10rem_1fr] items-baseline gap-x-4 gap-y-1 py-3 border-b"
-              style={{ borderColor: 'var(--mds-color-border-subtle)' }}
-            >
-              <span
-                className="font-mono text-xs tabular-nums"
-                style={{ color: 'var(--mds-color-brand-primary-hover)' }}
+          <ol className="grid grid-cols-2 sm:grid-cols-5">
+            {GATES.map((gate) => (
+              <li
+                key={gate.no}
+                className="py-3 border-t sm:border-t-0 sm:border-l sm:pl-4 sm:first:border-l-0 sm:first:pl-0 pr-4"
+                style={{
+                  borderColor: 'var(--mds-color-border-subtle)',
+                }}
               >
-                {gate.no}
-              </span>
-              <span
-                className="font-serif text-base font-bold keep-all"
-                style={{ color: 'var(--mds-color-text-primary)' }}
-              >
-                {gate.name}
-              </span>
-              <span
-                className="text-sm leading-relaxed col-start-2 sm:col-start-3 keep-all"
-                style={{ color: 'var(--mds-color-text-secondary)' }}
-              >
-                {gate.rule}
-              </span>
-            </div>
-          ))}
+                <span
+                  className="font-mono text-xs tabular-nums"
+                  style={{ color: 'var(--mds-color-brand-primary-hover)' }}
+                >
+                  {gate.no}
+                </span>
+                <span
+                  className="mt-1 block font-serif text-base font-bold keep-all"
+                  style={{ color: 'var(--mds-color-text-primary)' }}
+                >
+                  {gate.name}
+                </span>
+                <span
+                  className="mt-1 block text-xs leading-relaxed keep-all"
+                  style={{ color: 'var(--mds-color-text-secondary)' }}
+                >
+                  {gate.rule}
+                </span>
+              </li>
+            ))}
+          </ol>
         </div>
-
-        <p
-          className="mt-5 font-serif text-sm italic leading-relaxed keep-all"
-          style={{ color: 'var(--mds-color-text-secondary)' }}
-        >
-          The agent writes; the gates decide. Nothing reaches a client without a
-          failing test that now passes.
-        </p>
       </section>
 
-      {/* 감사 3건 */}
-      <section className="mb-12 sm:mb-16">
+      {/* 감사 3건 — 3단 지면 */}
+      <section className="mb-12 sm:mb-14">
         <div
           className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 py-2 border-t-2 font-mono text-xs uppercase"
-          style={{
-            borderColor: 'var(--mds-color-text-primary)',
-            color: 'var(--mds-color-text-secondary)',
-            ...MICRO,
-          }}
+          style={SECTION_RULE}
         >
           <h2>AUDITS — 서로 다른 세 가지 결함 클래스</h2>
           <span className="tabular-nums">INDEX</span>
         </div>
 
-        <ul>
+        <ul className="grid gap-y-8 sm:grid-cols-3 sm:gap-x-8">
           {AUDITS.map((audit) => (
             <li
               key={audit.no}
-              className="py-6 border-b"
+              className="border-b pb-5 sm:border-b-0 sm:pb-0"
               style={{ borderColor: 'var(--mds-color-border-subtle)' }}
             >
               <div
-                className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs uppercase"
+                className="flex flex-wrap items-baseline justify-between gap-x-3 font-mono text-xs uppercase"
                 style={{ ...MICRO, color: 'var(--mds-color-text-secondary)' }}
               >
-                <span className="tabular-nums">{audit.no}</span>
-                <span aria-hidden="true">·</span>
-                <span style={{ color: 'var(--mds-color-brand-primary-hover)' }}>
-                  {audit.className}
+                <span
+                  className="tabular-nums"
+                  style={{ color: 'var(--mds-color-brand-primary-hover)' }}
+                >
+                  NO.{audit.no}
                 </span>
-                <span className="inline-flex items-center gap-1.5 sm:ml-auto">
-                  <span
-                    aria-hidden="true"
-                    className="inline-block h-[7px] w-[7px]"
-                    style={{
-                      backgroundColor: STATE_COLOR[audit.state],
-                      borderRadius: '9999px',
-                    }}
-                  />
-                  {audit.status}
+                <span style={{ color: 'var(--mds-color-text-muted)' }}>
+                  {audit.className}
                 </span>
               </div>
 
+              <p
+                className="mt-1.5 inline-flex items-center gap-1.5 font-mono text-xs uppercase"
+                style={{ ...MICRO, color: 'var(--mds-color-text-secondary)' }}
+              >
+                <span
+                  aria-hidden="true"
+                  className="inline-block h-[7px] w-[7px] shrink-0"
+                  style={{
+                    backgroundColor: STATE_COLOR[audit.state],
+                    borderRadius: '9999px',
+                  }}
+                />
+                {audit.status}
+              </p>
+
               <h3
-                className="mt-2 font-serif text-xl sm:text-2xl font-bold leading-snug tracking-tight keep-all"
+                className="mt-2 font-serif text-lg sm:text-xl font-bold leading-snug tracking-tight keep-all"
                 style={{ color: 'var(--mds-color-text-primary)' }}
               >
                 <a
                   href={audit.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex min-h-11 items-center hover:underline"
+                  className="hover:underline"
                   style={{ color: 'var(--mds-color-text-primary)' }}
                 >
                   {audit.title}
@@ -271,7 +260,7 @@ export default function ProjectsPage() {
               </h3>
 
               <p
-                className="mt-2 max-w-3xl text-sm leading-relaxed"
+                className="mt-2 text-sm leading-relaxed"
                 style={{ color: 'var(--mds-color-text-secondary)' }}
               >
                 {audit.line}
@@ -281,7 +270,7 @@ export default function ProjectsPage() {
                 href={audit.href}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-2 inline-flex min-h-11 items-center gap-1.5 font-mono text-xs uppercase"
+                className="mt-1 inline-flex min-h-11 items-center gap-1.5 font-mono text-xs uppercase"
                 style={{
                   ...MICRO,
                   color: 'var(--mds-color-brand-primary-hover)',
@@ -295,15 +284,13 @@ export default function ProjectsPage() {
         </ul>
       </section>
 
+      <HairlineRule />
+
       {/* 시스템 */}
-      <section className="mb-12 sm:mb-16">
+      <section className="mt-8 mb-4">
         <div
-          className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 py-2 border-t-2 font-mono text-xs uppercase"
-          style={{
-            borderColor: 'var(--mds-color-text-primary)',
-            color: 'var(--mds-color-text-secondary)',
-            ...MICRO,
-          }}
+          className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 py-2 font-mono text-xs uppercase"
+          style={{ ...MICRO, color: 'var(--mds-color-text-secondary)' }}
         >
           <h2>SYSTEMS — 같은 방식으로 만든 것들</h2>
           <span className="tabular-nums">{SYSTEMS.length}</span>
@@ -314,7 +301,7 @@ export default function ProjectsPage() {
             <div
               key={system.no}
               className={
-                'py-6 border-b' +
+                'py-5 border-b' +
                 (index === 0 ? ' sm:border-r sm:pr-6' : ' sm:pl-6')
               }
               style={{ borderColor: 'var(--mds-color-border-subtle)' }}
@@ -329,7 +316,7 @@ export default function ProjectsPage() {
                 {system.no}
               </span>
               <h3
-                className="mt-2 font-serif text-lg sm:text-xl font-bold keep-all"
+                className="mt-1.5 font-serif text-lg sm:text-xl font-bold keep-all"
                 style={{ color: 'var(--mds-color-text-primary)' }}
               >
                 <a
@@ -343,7 +330,7 @@ export default function ProjectsPage() {
                 </a>
               </h3>
               <p
-                className="mt-2 text-sm leading-relaxed"
+                className="mt-1 text-sm leading-relaxed"
                 style={{ color: 'var(--mds-color-text-secondary)' }}
               >
                 {system.line}
@@ -352,7 +339,7 @@ export default function ProjectsPage() {
                 href={system.href}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-2 inline-flex min-h-11 items-center gap-1.5 font-mono text-xs"
+                className="mt-1 inline-flex min-h-11 items-center gap-1.5 font-mono text-xs"
                 style={{
                   ...MICRO,
                   color: 'var(--mds-color-brand-primary-hover)',
@@ -366,10 +353,8 @@ export default function ProjectsPage() {
         </div>
       </section>
 
-      <HairlineRule />
-
       {/* 그 밖 */}
-      <section className="mt-8">
+      <section className="mt-6">
         <div
           className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 py-2 font-mono text-xs uppercase"
           style={{ ...MICRO, color: 'var(--mds-color-text-secondary)' }}
