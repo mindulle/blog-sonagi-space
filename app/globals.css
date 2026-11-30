@@ -39,11 +39,11 @@
 :root,
 [data-theme='light'] {
   /* Brand Tokens (Light: Bronze Gold) */
-  --mds-color-brand-primary: #b86a04;
-  --mds-color-brand-primary-hover: #9e5a03;
+  --mds-color-brand-primary: #9c5a03;
+  --mds-color-brand-primary-hover: #8a4f02;
   --mds-color-brand-accent: #eab308;
   --mds-color-brand-accent-hover: #ca8a04;
-  --mds-color-brand-ink: #b86a04;
+  --mds-color-brand-ink: #9c5a03;
 
   /* Background Tokens (Light: Weathered Paper & Pure Surface) */
   --mds-color-background-base: #fbfbfa;
@@ -87,7 +87,7 @@
   /* Text & Border Tokens */
   --mds-color-text-primary: #f1f5f9;
   --mds-color-text-secondary: #94a3b8;
-  --mds-color-text-muted: #64748b;
+  --mds-color-text-muted: #8b9ab0;
   --mds-color-text-disabled: #475569;
   --mds-color-text-inverse: #12151d;
   --mds-color-border-default: #2c3547;
@@ -120,7 +120,7 @@
     /* Text & Border Tokens */
     --mds-color-text-primary: #f1f5f9;
     --mds-color-text-secondary: #94a3b8;
-    --mds-color-text-muted: #64748b;
+    --mds-color-text-muted: #8b9ab0;
     --mds-color-text-disabled: #475569;
     --mds-color-text-inverse: #12151d;
     --mds-color-border-default: #2c3547;
@@ -307,49 +307,49 @@
    Base
 ───────────────────────────────────────────────────────── */
 @layer base {
-body {
-  word-break: keep-all;
-  overflow-wrap: break-word;
-  background-color: var(--mds-color-bg-base);
-  color: var(--mds-color-text-primary);
-  font-family: var(--mds-font-sans);
-  font-size: var(--mds-font-size-base);
-  line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
-  position: relative;
-}
+  body {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    background-color: var(--mds-color-bg-base);
+    color: var(--mds-color-text-primary);
+    font-family: var(--mds-font-sans);
+    font-size: var(--mds-font-size-base);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    position: relative;
+  }
 
-/* 은은한 신문용지 미세 그레인 오버레이 (가독성을 100% 보장하는 2% 초미세 물성) */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  background-image: url('/textures/hanji-mulberry-seamless-256.webp');
-  background-repeat: repeat;
-  opacity: 0.02;
-}
+  /* 은은한 신문용지 미세 그레인 오버레이 (가독성을 100% 보장하는 2% 초미세 물성) */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image: url('/textures/hanji-mulberry-seamless-256.webp');
+    background-repeat: repeat;
+    opacity: 0.02;
+  }
 
-[data-theme='dark'] body::before,
-.dark body::before {
-  background-image: url('/textures/greystone-slate-seamless-256.webp');
-  opacity: 0.025;
-}
+  [data-theme='dark'] body::before,
+  .dark body::before {
+    background-image: url('/textures/greystone-slate-seamless-256.webp');
+    opacity: 0.025;
+  }
 
-* {
-  box-sizing: border-box;
-}
+  * {
+    box-sizing: border-box;
+  }
 
-a {
-  color: var(--mds-color-brand-primary-hover);
-  text-decoration: none;
-  transition: color var(--mds-duration-base) var(--mds-ease-default);
-}
+  a {
+    color: var(--mds-color-brand-primary-hover);
+    text-decoration: none;
+    transition: color var(--mds-duration-base) var(--mds-ease-default);
+  }
 
-a:hover {
-  color: var(--mds-color-brand-primary);
-}
+  a:hover {
+    color: var(--mds-color-brand-primary);
+  }
 }
 
 /* ─────────────────────────────────────────────────────────
