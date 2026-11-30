@@ -22,6 +22,14 @@ export const metadata: Metadata = {
     '포트폴리오',
   ],
   authors: [{ name: 'Sonagi Developer', url: 'https://blog.sonagi.space' }],
+  icons: {
+    icon: [
+      { url: '/favicon.ico?v=2', sizes: '16x16 32x32 48x48 64x64' },
+      { url: '/favicon.svg?v=2', type: 'image/svg+xml' },
+      { url: '/icon', type: 'image/png', sizes: '32x32' },
+    ],
+    apple: [{ url: '/apple-icon.png?v=2', sizes: '180x180' }],
+  },
   openGraph: {
     type: 'website',
     locale: 'ko_KR',
@@ -63,9 +71,7 @@ export default function RootLayout({
 
   return (
     <html lang="ko" suppressHydrationWarning>
-      <body
-        className="antialiased"
-      >
+      <body className="antialiased">
         <ThemeProvider
           attribute="data-theme"
           defaultTheme="system"
