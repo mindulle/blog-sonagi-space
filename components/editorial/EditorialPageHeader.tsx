@@ -41,7 +41,7 @@ export function EditorialPageHeader({
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div>
           <h1
-            className="mb-3 text-3xl sm:text-4xl md:text-5xl font-serif font-bold tracking-tight keep-all"
+            className="mb-3 text-3xl sm:text-4xl md:text-5xl leading-tight font-serif font-bold tracking-tight keep-all"
             style={{ color: 'var(--mds-color-text-primary)' }}
           >
             {title}

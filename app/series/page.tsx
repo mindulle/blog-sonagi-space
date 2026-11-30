@@ -21,9 +21,9 @@ export default function SeriesIndexPage() {
   const compact = seriesList.length > 6;
 
   return (
-    <div className="py-8 sm:py-12 px-4 sm:px-6">
-      <Container className="max-w-[1000px] mx-auto">
-        <div className="max-w-5xl">
+    <div className="py-8 sm:py-12">
+      <Container>
+        <div className="max-w-5xl mx-auto">
           <EditorialPageHeader
             kicker="SPECIAL ISSUES • INDEX"
             metaRight={`TOTAL ${seriesList.length} SERIES`}

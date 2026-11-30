@@ -127,7 +127,8 @@ export default function ProjectsPage() {
   return (
     <main
       className="relative overflow-hidden py-8 sm:py-12 px-4 sm:px-6 select-text"
-      style={{ maxWidth: '1080px', margin: '0 auto' }}
+      // 콘텐츠 1024px + 좌우 패딩 48px. 다른 지면과 같은 컬럼을 쓴다.
+      style={{ maxWidth: '1072px', margin: '0 auto' }}
     >
       <EditorialPageHeader
         kicker="ENGINEERING AUDIT ARCHIVE"
