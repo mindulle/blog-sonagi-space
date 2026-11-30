@@ -489,7 +489,7 @@ export function NotesGarden({ initialNotes, initialTag = null, initialCategory =
             placeholder="Search specimen docket..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-8 pr-3 py-1.5 text-xs border outline-none transition-colors"
+            className="w-full min-h-11 pl-8 pr-3 py-2.5 text-xs border outline-none transition-colors"
             style={{
               backgroundColor: 'var(--mds-color-bg-surface)',
               borderColor: 'var(--mds-color-border-default)',
