@@ -36,7 +36,7 @@ export function Header() {
     <Link
       href="/"
       onClick={() => setIsMobileMenuOpen(false)}
-      className="flex items-center transition-opacity hover:opacity-80 text-[var(--mds-color-text-primary)]"
+      className="flex items-center min-h-11 transition-opacity hover:opacity-80 text-text-primary"
     >
       <Logo height={28} />
     </Link>
@@ -48,7 +48,7 @@ export function Header() {
         <Button
           variant="secondary"
           aria-label="Search"
-          className="!p-2 text-[var(--mds-color-icon-muted)] hover:text-[var(--mds-color-text-primary)] bg-transparent border-transparent"
+          className="!p-2 min-w-11 min-h-11 flex items-center justify-center text-text-secondary hover:text-text-primary bg-transparent border-transparent"
         >
           <Search size={20} />
         </Button>
@@ -66,11 +66,11 @@ export function Header() {
             key={item.href}
             href={item.href}
             aria-current={isActive ? 'page' : undefined}
-            className="text-[15px] font-medium transition-colors hover:opacity-80"
+            className="inline-flex items-center min-h-11 px-1 text-[15px] font-medium transition-colors hover:opacity-80"
             style={{
               color: isActive
                 ? 'var(--mds-color-text-primary)'
-                : 'var(--mds-color-text-muted)',
+                : 'var(--mds-color-text-secondary)',
             }}
           >
             {item.name}

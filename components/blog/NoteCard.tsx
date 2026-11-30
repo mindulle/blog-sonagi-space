@@ -42,12 +42,12 @@ export function NoteCard({ note }: { note: Note }) {
           {stage ? (
             <span
               className="inline-flex items-center gap-1.5 font-bold tracking-[0.14em] uppercase"
-              style={{ color: 'var(--mds-color-brand-primary)' }}
+              style={{ color: 'var(--mds-color-brand-primary-hover)' }}
             >
               <GrowthGlyph
                 stage={stage}
                 size={12}
-                strokeColor="var(--mds-color-brand-primary)"
+                strokeColor="var(--mds-color-brand-primary-hover)"
               />
               <span>{STAGE_LABEL[stage]}</span>
             </span>
@@ -57,7 +57,7 @@ export function NoteCard({ note }: { note: Note }) {
           {dateStr && (
             <span
               className="tabular-nums"
-              style={{ color: 'var(--mds-color-text-muted)' }}
+              style={{ color: 'var(--mds-color-text-secondary)' }}
             >
               {dateStr}
             </span>
@@ -68,7 +68,7 @@ export function NoteCard({ note }: { note: Note }) {
         <div className="space-y-1.5">
           <div
             className="font-mono text-xs truncate"
-            style={{ color: 'var(--mds-color-text-muted)' }}
+            style={{ color: 'var(--mds-color-text-secondary)' }}
           >
             [[{note.slug}]]
           </div>
@@ -93,7 +93,7 @@ export function NoteCard({ note }: { note: Note }) {
       <div className="flex items-center justify-between gap-2 pt-4 mt-4 border-t border-[var(--mds-color-border-subtle)] font-mono text-xs">
         <span
           className="truncate"
-          style={{ color: 'var(--mds-color-text-muted)' }}
+          style={{ color: 'var(--mds-color-text-secondary)' }}
         >
           {note.tags && note.tags.length > 0
             ? note.tags

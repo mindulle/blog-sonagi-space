@@ -31,7 +31,7 @@ export function EditorialPageHeader({
         {metaRight ? (
           <span
             className="tabular-nums"
-            style={{ color: 'var(--mds-color-brand-primary)' }}
+            style={{ color: 'var(--mds-color-brand-primary-hover)' }}
           >
             {metaRight}
           </span>

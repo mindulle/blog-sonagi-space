@@ -57,12 +57,12 @@ export function PostList({ posts }: PostListProps) {
                 {stage && (
                   <span
                     className="inline-flex items-center gap-1 text-xs font-bold tracking-[0.16em] uppercase"
-                    style={{ color: 'var(--mds-color-brand-primary)' }}
+                    style={{ color: 'var(--mds-color-brand-primary-hover)' }}
                   >
                     <GrowthGlyph
                       stage={stage}
                       size={12}
-                      strokeColor="var(--mds-color-brand-primary)"
+                      strokeColor="var(--mds-color-brand-primary-hover)"
                     />
                     <span>{stage}</span>
                   </span>
@@ -70,7 +70,7 @@ export function PostList({ posts }: PostListProps) {
                 {post.category && (
                   <span
                     className="uppercase tracking-wider"
-                    style={{ color: 'var(--mds-color-text-muted)' }}
+                    style={{ color: 'var(--mds-color-text-secondary)' }}
                   >
                     · {post.category}
                   </span>

@@ -75,7 +75,7 @@ export function UnifiedDetail({
           >
             <Link
               href={isBlogView ? '/blog' : '/notes'}
-              className="inline-flex items-center gap-1.5 font-semibold transition-colors hover:text-brand-primary"
+              className="inline-flex items-center min-h-11 gap-1.5 font-semibold transition-colors hover:text-brand-primary"
               style={{ color: 'var(--mds-color-text-secondary)' }}
             >
               ← {isBlogView ? 'ALL DISPATCHES' : 'GARDEN'}
@@ -83,7 +83,7 @@ export function UnifiedDetail({
             <div
               className="flex items-center gap-2 tabular-nums"
               style={{
-                color: 'var(--mds-color-text-muted)',
+                color: 'var(--mds-color-text-secondary)',
                 letterSpacing: '0.14em',
               }}
             >
@@ -99,14 +99,14 @@ export function UnifiedDetail({
               <span
                 className="inline-flex items-center gap-1.5 font-bold uppercase"
                 style={{
-                  color: 'var(--mds-color-brand-primary)',
+                  color: 'var(--mds-color-brand-primary-hover)',
                   letterSpacing: '0.18em',
                 }}
               >
                 <GrowthGlyph
                   stage={normalizeStage(note.status)}
                   size={13}
-                  strokeColor="var(--mds-color-brand-primary)"
+                  strokeColor="var(--mds-color-brand-primary-hover)"
                 />
                 <span>{normalizeStage(note.status)}</span>
               </span>
@@ -127,8 +127,8 @@ export function UnifiedDetail({
               <Link
                 key={tag}
                 href={`/notes?tag=${encodeURIComponent(tag)}`}
-                className="tracking-wide hover:underline transition-colors"
-                style={{ color: 'var(--mds-color-text-muted)' }}
+                className="inline-flex items-center min-h-11 tracking-wide hover:underline transition-colors"
+                style={{ color: 'var(--mds-color-text-secondary)' }}
               >
                 #{tag}
               </Link>
@@ -202,7 +202,7 @@ export function UnifiedDetail({
             <h3
               className="font-mono text-xs font-bold uppercase mb-4"
               style={{
-                color: 'var(--mds-color-brand-primary)',
+                color: 'var(--mds-color-brand-primary-hover)',
                 letterSpacing: '0.18em',
               }}
             >
@@ -235,7 +235,7 @@ export function UnifiedDetail({
                   <span
                     className="inline-flex items-center gap-1.5 font-mono text-xs shrink-0 uppercase"
                     style={{
-                      color: 'var(--mds-color-text-muted)',
+                      color: 'var(--mds-color-text-secondary)',
                       letterSpacing: '0.14em',
                     }}
                   >
@@ -281,7 +281,7 @@ export function UnifiedDetail({
             <h3
               className="font-mono text-xs font-bold uppercase mb-4"
               style={{
-                color: 'var(--mds-color-brand-primary)',
+                color: 'var(--mds-color-brand-primary-hover)',
                 letterSpacing: '0.18em',
               }}
             >

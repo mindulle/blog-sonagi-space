@@ -6,7 +6,7 @@
   },
   "app/page.tsx": {
     "tailwindcss/no-arbitrary-value": {
-      "count": 12
+      "count": 11
     }
   },
   "app/projects/page.tsx": {
@@ -46,7 +46,7 @@
   },
   "components/blog/NotesGarden.tsx": {
     "tailwindcss/no-arbitrary-value": {
-      "count": 6
+      "count": 3
     }
   },
   "components/blog/PostHeader.tsx": {
@@ -119,14 +119,9 @@
       "count": 6
     }
   },
-  "components/layout/Footer.tsx": {
-    "tailwindcss/no-arbitrary-value": {
-      "count": 12
-    }
-  },
   "components/layout/Header.tsx": {
     "tailwindcss/no-arbitrary-value": {
-      "count": 4
+      "count": 1
     }
   },
   "components/ui/Logo.tsx": {

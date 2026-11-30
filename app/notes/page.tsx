@@ -32,8 +32,8 @@ export default async function NotesPage({
             action={
               <Link
                 href="/notes/The-Gardener"
-                className="text-xs font-mono font-semibold hover:underline inline-flex items-center gap-1.5 transition-colors"
-                style={{ color: 'var(--mds-color-brand-primary)' }}
+                className="text-xs font-mono font-semibold hover:underline inline-flex items-center min-h-11 gap-1.5 transition-colors"
+                style={{ color: 'var(--mds-color-brand-primary-hover)' }}
               >
                 <span>[[The Gardener]]: 정원사의 사유</span>
                 <span>→</span>
