@@ -967,3 +967,88 @@ code {
   text-decoration: none;
   margin-left: 0.25rem;
 }
+
+/* ─────────────────────────────────────────────────────────────
+   인터랙션 프리미티브
+   명세 양식과 쓰임은 docs/interaction.md 참조.
+   페이지는 transition-*을 직접 쓰지 않고 아래 클래스를 쓴다.
+   ───────────────────────────────────────────────────────────── */
+
+@layer utilities {
+  /* 링크 밑줄 — 좌에서 그어지고, 빠질 때는 즉시 사라진다 */
+  .mds-link {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 1px;
+    transition: background-size var(--mds-duration-base) var(--mds-ease-default);
+  }
+  .mds-link:hover,
+  .mds-link:focus-visible {
+    background-size: 100% 1px;
+  }
+
+  /* 카드 부상 — 누르면 조금 내려앉는다 */
+  .mds-lift {
+    transition: transform var(--mds-duration-slow) var(--mds-ease-golden-snap);
+  }
+  .mds-lift:hover {
+    transform: translateY(-4px);
+  }
+  .mds-lift:active {
+    transform: translateY(-1px);
+  }
+
+  /* 패널 페이드 — 보임/숨김을 data-state로 바꾼다 */
+  .mds-fade {
+    transition:
+      opacity var(--mds-duration-base) var(--mds-ease-out),
+      transform var(--mds-duration-base) var(--mds-ease-out);
+  }
+  .mds-fade[data-state='out'] {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  /* 스크롤 진입 — 화면에 들어올 때 한 번 올라온다 */
+  .mds-reveal {
+    opacity: 0;
+    transform: translateY(8px);
+    transition:
+      opacity var(--mds-duration-slow) var(--mds-ease-out),
+      transform var(--mds-duration-slow) var(--mds-ease-out);
+  }
+  .mds-reveal[data-visible='true'] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* 키보드 포커스 — 어디에 있는지 항상 보이게 */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--mds-color-brand-primary-hover);
+  outline-color: var(--mds-color-brand-primary-hover);
+  outline-offset: 2px;
+}
+
+/* 모션 감수성 — 움직임은 끄고 색·투명도 변화만 남긴다 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .mds-reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
