@@ -1,11 +1,7 @@
 import Link from 'next/link';
 import { ArrowUpRight, Mail, Rss, Github } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
-import {
-  EditorialEndRule,
-  EditorialPageHeader,
-  HairlineRule,
-} from '@/components/editorial';
+import { EditorialEndRule, EditorialPageHeader } from '@/components/editorial';
 import { GrowthGlyph } from '@/components/blog/GrowthGlyph';
 import type { Metadata } from 'next';
 
@@ -103,6 +99,18 @@ const MICRO = {
   letterSpacing: '0.18em',
 };
 
+const SECTION_RULE = {
+  borderColor: 'var(--mds-color-text-primary)',
+  color: 'var(--mds-color-text-secondary)',
+  ...MICRO,
+};
+
+const CONTACT_LINK = {
+  borderColor: 'var(--mds-color-border-default)',
+  backgroundColor: 'var(--mds-color-bg-base)',
+  color: 'var(--mds-color-text-primary)',
+};
+
 export default function AboutPage() {
   return (
     <main className="py-8 sm:py-12 px-4 sm:px-6 select-text">
@@ -111,123 +119,105 @@ export default function AboutPage() {
           kicker="COLOPHON"
           metaRight="LAST UPDATED 2026-11-30"
           title="발행 정보"
-          description="이 지면을 만드는 사람과 규칙. 누가 쓰고, 무엇으로 조판하고, 어디로 이어지는지를 한 자리에 적어 둡니다."
-          className="mb-10 sm:mb-14"
+          description="누가 쓰고, 무엇으로 조판하고, 어디로 이어지는지. 이 지면의 조건을 표로 적어 둡니다."
+          action={
+            <div className="flex justify-end">
+              <GrowthGlyph stage="pappus" size={34} />
+            </div>
+          }
+          className="mb-10 sm:mb-12"
         />
 
-        {/* 발행 정보 + 발행인 */}
-        <section className="grid md:grid-cols-[1fr_20rem] gap-8 md:gap-10 mb-12 sm:mb-16">
-          <div className="space-y-5 text-sm sm:text-base leading-relaxed font-sans keep-all">
-            <p style={{ color: 'var(--mds-color-text-secondary)' }}>
-              민들레 정원은 완성을 목표로 하지 않는 지면입니다. 글을 쓰고 지식을
-              쌓는 일이 시간순 피드와 완결주의에 묶여 있던 자리에서, 거친 생각의
-              씨앗(Seed)부터 세상과 나누고 비판과 검증을 거쳐 단단한 지식으로
-              키워 갑니다.
-            </p>
-            <p style={{ color: 'var(--mds-color-text-secondary)' }}>
-              정원사는 지식의 권위자가 아닙니다. 불완전함을 인정하고 매일 물을
-              주고 가지를 치며 사유의 연결망을 가꾸는 메이커입니다. 이 지면에
-              실린 모든 글은 그 과정의 기록입니다.
-            </p>
-            <div className="pt-4">
-              <h2
-                className="py-2 border-t-2 font-mono text-xs uppercase"
-                style={{
-                  borderColor: 'var(--mds-color-text-primary)',
-                  color: 'var(--mds-color-text-secondary)',
-                  ...MICRO,
-                }}
-              >
-                PRINCIPLES — 편집 원칙
-              </h2>
-              <dl>
-                {PRINCIPLES.map((row) => (
-                  <div
-                    key={row.no}
-                    className="grid grid-cols-[2rem_1fr] gap-x-3 py-2 border-b"
-                    style={{ borderColor: 'var(--mds-color-border-subtle)' }}
-                  >
-                    <dt
-                      className="font-mono text-xs tabular-nums"
-                      style={{ color: 'var(--mds-color-brand-primary-hover)' }}
-                    >
-                      {row.no}
-                    </dt>
-                    <dd className="keep-all">
-                      <span
-                        className="font-serif text-sm font-bold"
-                        style={{ color: 'var(--mds-color-text-primary)' }}
-                      >
-                        {row.name}
-                      </span>
-                      <span
-                        className="mt-0.5 block text-xs leading-relaxed"
-                        style={{ color: 'var(--mds-color-text-secondary)' }}
-                      >
-                        {row.line}
-                      </span>
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          </div>
-
-          <aside>
-            <div
-              className="flex items-baseline justify-between gap-2 border-t-2 py-2"
-              style={{ borderColor: 'var(--mds-color-text-primary)' }}
-            >
-              <h2
-                className="font-mono text-xs uppercase"
-                style={{
-                  color: 'var(--mds-color-text-secondary)',
-                  ...MICRO,
-                }}
-              >
-                IMPRINT
-              </h2>
-              <GrowthGlyph stage="pappus" size={26} className="shrink-0" />
-            </div>
-            <dl className="text-xs font-mono">
-              {IMPRINT.map((row) => (
-                <div
-                  key={row.label}
-                  className="flex flex-col gap-0.5 py-2 border-b"
-                  style={{ borderColor: 'var(--mds-color-border-subtle)' }}
-                >
-                  <dt
-                    className="uppercase"
-                    style={{
-                      color: 'var(--mds-color-text-muted)',
-                      letterSpacing: '0.14em',
-                    }}
-                  >
-                    {row.label}
-                  </dt>
-                  <dd
-                    className="leading-relaxed"
-                    style={{ color: 'var(--mds-color-text-primary)' }}
-                  >
-                    {row.value}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </aside>
-        </section>
-
-        <HairlineRule thick className="my-10" />
-
-        {/* 공방이 만드는 것 */}
-        <section className="mb-12 sm:mb-16">
+        {/* IMPRINT — 지면 명세 */}
+        <section className="mb-12 sm:mb-14">
           <div
             className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 py-2 border-t-2 font-mono text-xs uppercase"
-            style={{
-              borderColor: 'var(--mds-color-text-primary)',
-              color: 'var(--mds-color-text-secondary)',
-              ...MICRO,
-            }}
+            style={SECTION_RULE}
+          >
+            <h2>IMPRINT — 이 지면을 만드는 조건</h2>
+            <span className="tabular-nums">{IMPRINT.length} ITEMS</span>
+          </div>
+
+          <dl className="grid sm:grid-cols-2 sm:gap-x-10">
+            {IMPRINT.map((row) => (
+              <div
+                key={row.label}
+                className="grid grid-cols-[5.5rem_1fr] items-baseline gap-x-4 py-2.5 border-b"
+                style={{ borderColor: 'var(--mds-color-border-subtle)' }}
+              >
+                <dt
+                  className="font-mono text-xs uppercase"
+                  style={{
+                    color: 'var(--mds-color-text-muted)',
+                    letterSpacing: '0.14em',
+                  }}
+                >
+                  {row.label}
+                </dt>
+                <dd
+                  className="text-sm leading-relaxed keep-all"
+                  style={{ color: 'var(--mds-color-text-primary)' }}
+                >
+                  {row.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+
+          <p
+            className="mt-5 font-serif text-sm italic leading-relaxed keep-all"
+            style={{ color: 'var(--mds-color-text-secondary)' }}
+          >
+            완성을 목표로 하지 않는 지면입니다. 씨앗으로 공개하고, 검증을 거쳐
+            단단한 지식으로 키웁니다.
+          </p>
+        </section>
+
+        {/* PRINCIPLES */}
+        <section className="mb-12 sm:mb-14">
+          <div
+            className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 py-2 border-t-2 font-mono text-xs uppercase"
+            style={SECTION_RULE}
+          >
+            <h2>PRINCIPLES — 편집 원칙</h2>
+            <span className="tabular-nums">{PRINCIPLES.length} RULES</span>
+          </div>
+
+          <ol>
+            {PRINCIPLES.map((row) => (
+              <li
+                key={row.no}
+                className="grid grid-cols-[2.5rem_1fr] sm:grid-cols-[2.5rem_9rem_1fr] items-baseline gap-x-4 gap-y-1 py-3 border-b"
+                style={{ borderColor: 'var(--mds-color-border-subtle)' }}
+              >
+                <span
+                  className="font-mono text-xs tabular-nums"
+                  style={{ color: 'var(--mds-color-brand-primary-hover)' }}
+                >
+                  {row.no}
+                </span>
+                <span
+                  className="font-serif text-base font-bold keep-all"
+                  style={{ color: 'var(--mds-color-text-primary)' }}
+                >
+                  {row.name}
+                </span>
+                <span
+                  className="col-start-2 sm:col-start-3 text-sm leading-relaxed keep-all"
+                  style={{ color: 'var(--mds-color-text-secondary)' }}
+                >
+                  {row.line}
+                </span>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        {/* ATELIER */}
+        <section className="mb-12 sm:mb-14">
+          <div
+            className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 py-2 border-t-2 font-mono text-xs uppercase"
+            style={SECTION_RULE}
           >
             <h2>IN THE ATELIER — 공방에서 짓는 것</h2>
             <span className="tabular-nums">{ECOSYSTEM_WORKS.length} WORKS</span>
@@ -237,14 +227,12 @@ export default function AboutPage() {
             {ECOSYSTEM_WORKS.map((work) => (
               <li
                 key={work.no}
-                className="grid grid-cols-[2.5rem_1fr_auto] items-center gap-x-4 py-1 border-b"
+                className="grid grid-cols-[2.5rem_1fr] sm:grid-cols-[2.5rem_1fr_auto] items-center gap-x-4 py-1 border-b"
                 style={{ borderColor: 'var(--mds-color-border-subtle)' }}
               >
                 <span
                   className="font-mono text-xs tabular-nums"
-                  style={{
-                    color: 'var(--mds-color-brand-primary-hover)',
-                  }}
+                  style={{ color: 'var(--mds-color-brand-primary-hover)' }}
                 >
                   {work.no}
                 </span>
@@ -267,7 +255,7 @@ export default function AboutPage() {
                     href={work.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1 font-mono text-xs"
+                    className="col-start-2 sm:col-start-3 inline-flex min-h-11 items-center gap-1 font-mono text-xs"
                     style={{
                       ...MICRO,
                       color: 'var(--mds-color-brand-primary-hover)',
@@ -279,7 +267,7 @@ export default function AboutPage() {
                 ) : (
                   <Link
                     href={work.href}
-                    className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1 font-mono text-xs"
+                    className="col-start-2 sm:col-start-3 inline-flex min-h-11 items-center gap-1 font-mono text-xs"
                     style={{
                       ...MICRO,
                       color: 'var(--mds-color-brand-primary-hover)',
@@ -294,25 +282,21 @@ export default function AboutPage() {
           </ul>
         </section>
 
-        {/* 지면 색인 */}
-        <section className="mb-12 sm:mb-16">
+        {/* INDEX */}
+        <section className="mb-12 sm:mb-14">
           <div
             className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 py-2 border-t-2 font-mono text-xs uppercase"
-            style={{
-              borderColor: 'var(--mds-color-text-primary)',
-              color: 'var(--mds-color-text-secondary)',
-              ...MICRO,
-            }}
+            style={SECTION_RULE}
           >
             <h2>INDEX — 이 지면의 갈래</h2>
             <span className="tabular-nums">{INDEX.length} ROUTES</span>
           </div>
 
-          <ul>
+          <ul className="grid sm:grid-cols-2 sm:gap-x-10">
             {INDEX.map((entry) => (
               <li
                 key={entry.href}
-                className="grid grid-cols-1 sm:grid-cols-[1fr_auto] items-center gap-x-4 py-1 border-b"
+                className="grid grid-cols-[1fr_auto] items-baseline gap-x-3 py-2 border-b"
                 style={{ borderColor: 'var(--mds-color-border-subtle)' }}
               >
                 <span className="keep-all">
@@ -332,7 +316,7 @@ export default function AboutPage() {
                 </span>
                 <span
                   aria-hidden="true"
-                  className="inline-flex min-h-11 items-center justify-start font-mono text-xs sm:justify-end"
+                  className="inline-flex min-h-11 items-center font-mono text-xs"
                   style={{
                     ...MICRO,
                     color: 'var(--mds-color-text-muted)',
@@ -345,15 +329,11 @@ export default function AboutPage() {
           </ul>
         </section>
 
-        {/* 연락 */}
-        <section>
+        {/* CONTACT */}
+        <section className="mb-4">
           <div
             className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 py-2 border-t-2 font-mono text-xs uppercase"
-            style={{
-              borderColor: 'var(--mds-color-text-primary)',
-              color: 'var(--mds-color-text-secondary)',
-              ...MICRO,
-            }}
+            style={SECTION_RULE}
           >
             <h2>CONTACT — 대화는 열려 있습니다</h2>
             <span
@@ -364,7 +344,7 @@ export default function AboutPage() {
                 aria-hidden="true"
                 className="inline-block h-[7px] w-[7px]"
                 style={{
-                  backgroundColor: 'var(--color-state-success)',
+                  backgroundColor: 'var(--mds-color-state-success)',
                   borderRadius: '9999px',
                 }}
               />
@@ -384,11 +364,7 @@ export default function AboutPage() {
               <a
                 href="mailto:mindulle@sonagi.space"
                 className="inline-flex min-h-11 items-center justify-center gap-1.5 px-3 py-1.5 text-xs border transition-colors"
-                style={{
-                  borderColor: 'var(--mds-color-border-default)',
-                  backgroundColor: 'var(--mds-color-bg-base)',
-                  color: 'var(--mds-color-text-primary)',
-                }}
+                style={CONTACT_LINK}
               >
                 <Mail size={13} aria-hidden />
                 <span>메일 보내기</span>
@@ -399,11 +375,7 @@ export default function AboutPage() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex min-h-11 items-center justify-center gap-1.5 px-3 py-1.5 text-xs border transition-colors"
-                style={{
-                  borderColor: 'var(--mds-color-border-default)',
-                  backgroundColor: 'var(--mds-color-bg-base)',
-                  color: 'var(--mds-color-text-primary)',
-                }}
+                style={CONTACT_LINK}
               >
                 <Github size={13} aria-hidden />
                 <span>GitHub</span>
@@ -412,11 +384,7 @@ export default function AboutPage() {
               <Link
                 href="/rss.xml"
                 className="inline-flex min-h-11 items-center justify-center gap-1.5 px-3 py-1.5 text-xs border transition-colors"
-                style={{
-                  borderColor: 'var(--mds-color-border-default)',
-                  backgroundColor: 'var(--mds-color-bg-base)',
-                  color: 'var(--mds-color-text-primary)',
-                }}
+                style={CONTACT_LINK}
               >
                 <Rss size={13} aria-hidden />
                 <span>RSS 구독</span>
