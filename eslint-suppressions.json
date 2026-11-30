@@ -9,6 +9,11 @@
       "count": 11
     }
   },
+  "app/privacy/page.tsx": {
+    "tailwindcss/no-arbitrary-value": {
+      "count": 3
+    }
+  },
   "app/projects/page.tsx": {
     "tailwindcss/no-arbitrary-value": {
       "count": 5
