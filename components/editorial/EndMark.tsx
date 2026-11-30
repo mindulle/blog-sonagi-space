@@ -16,7 +16,13 @@ export function EndMark({ className = '', size = 18 }: EndMarkProps) {
       className={`inline-flex items-center justify-center align-middle ml-2 text-[var(--mds-color-brand-primary)] select-none ${className}`}
       aria-hidden="true"
     >
-      <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor">
+      <svg
+        data-motif="endmark"
+        width={size}
+        height={size}
+        viewBox="0 0 24 24"
+        fill="currentColor"
+      >
         <circle cx="12" cy="11" r="2.5" />
         <path d="M 10 11 C 6 10, 4 14, 8 16 C 10 17, 11 14, 10 11 Z" />
         <path d="M 14 11 C 18 10, 20 14, 16 16 C 14 17, 13 14, 14 11 Z" />
