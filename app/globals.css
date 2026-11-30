@@ -981,7 +981,8 @@ code {
     background-repeat: no-repeat;
     background-position: 0 100%;
     background-size: 0% 1px;
-    transition: background-size var(--mds-duration-base) var(--mds-ease-default);
+    transition: background-size var(--motion-duration, var(--mds-duration-base))
+      var(--motion-ease, var(--mds-ease-default));
   }
   .mds-link:hover,
   .mds-link:focus-visible {
@@ -990,7 +991,8 @@ code {
 
   /* 카드 부상 — 누르면 조금 내려앉는다 */
   .mds-lift {
-    transition: transform var(--mds-duration-slow) var(--mds-ease-golden-snap);
+    transition: transform var(--motion-duration, var(--mds-duration-slow))
+      var(--motion-ease, var(--mds-ease-golden-snap));
   }
   .mds-lift:hover {
     transform: translateY(-4px);
@@ -1002,8 +1004,10 @@ code {
   /* 패널 페이드 — 보임/숨김을 data-state로 바꾼다 */
   .mds-fade {
     transition:
-      opacity var(--mds-duration-base) var(--mds-ease-out),
-      transform var(--mds-duration-base) var(--mds-ease-out);
+      opacity var(--motion-duration, var(--mds-duration-base))
+        var(--motion-ease, var(--mds-ease-out)),
+      transform var(--motion-duration, var(--mds-duration-base))
+        var(--motion-ease, var(--mds-ease-out));
   }
   .mds-fade[data-state='out'] {
     opacity: 0;
@@ -1015,8 +1019,10 @@ code {
     opacity: 0;
     transform: translateY(8px);
     transition:
-      opacity var(--mds-duration-slow) var(--mds-ease-out),
-      transform var(--mds-duration-slow) var(--mds-ease-out);
+      opacity var(--motion-duration, var(--mds-duration-slow))
+        var(--motion-ease, var(--mds-ease-out)),
+      transform var(--motion-duration, var(--mds-duration-slow))
+        var(--motion-ease, var(--mds-ease-out));
   }
   .mds-reveal[data-visible='true'] {
     opacity: 1;
