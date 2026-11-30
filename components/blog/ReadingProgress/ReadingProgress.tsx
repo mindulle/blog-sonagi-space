@@ -41,9 +41,12 @@ export function ReadingProgress({ className }: ReadingProgressProps) {
       aria-valuemax={100}
     >
       <div
-        className="h-full transition-all duration-150 ease-out"
+        className="h-full"
         style={{
           width: `${progress}%`,
+          transitionProperty: 'width',
+          transitionDuration: 'var(--mds-duration-base)',
+          transitionTimingFunction: 'var(--mds-ease-out)',
           background:
             'linear-gradient(to right, var(--mds-color-brand-primary), var(--mds-color-brand-primary-hover))',
         }}

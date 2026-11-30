@@ -71,7 +71,7 @@ export function CodeBlock({ children, language, className }: CodeBlockProps) {
           size="sm"
           onClick={handleCopy}
           className={cn(
-            'absolute top-2 right-2 transition-all opacity-0 group-hover:opacity-100',
+            'absolute top-2 right-2 transition-opacity opacity-0 group-hover:opacity-100',
             copied && 'opacity-100'
           )}
           style={{
