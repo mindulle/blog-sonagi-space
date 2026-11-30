@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Props) {
     title: note.title,
     description: note.excerpt,
     alternates: {
-      canonical: `${siteUrl}/blog/${note.slug}`, // SEO 중복 방지: blog 경로를 원본으로 지정
+      canonical: `${siteUrl}/notes/${note.slug}`,
     },
     openGraph: {
       title: note.title,
@@ -71,5 +71,11 @@ export default async function NotePage({ params }: Props) {
   const backlinks: Backlink[] =
     (backlinksData as Record<string, Backlink[]>)[decodedSlug] || [];
 
-  return <UnifiedDetail note={note} backlinks={backlinks} />;
+  return (
+    <UnifiedDetail
+      note={note}
+      backlinks={backlinks}
+      isBlogView={note.published}
+    />
+  );
 }

@@ -61,7 +61,7 @@ export function RelatedPosts({
         {relatedPosts.map((post) => (
           <PostPreviewCard
             key={post.slug}
-            href={`/blog/${post.slug}`}
+            href={`/notes/${post.slug}`}
             post={{
               slug: post.slug,
               title: post.title,

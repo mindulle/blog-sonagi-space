@@ -170843,7 +170843,7 @@
     {
       "id": "design-system-shape-color-semantics",
       "title": "디자인 시스템의 형태와 색상 의미론 (Shape and Color Semantics)",
-      "visibility": "private",
+      "visibility": "public",
       "val": 1,
       "group": "design"
     },
@@ -170927,7 +170927,7 @@
     {
       "id": "UXUI Portfolio Structure",
       "title": "UXUI Portfolio Structure",
-      "visibility": "private",
+      "visibility": "public",
       "val": 1,
       "group": "etc"
     },

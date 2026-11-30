@@ -21,7 +21,7 @@ export async function GET() {
     feed.item({
       title: note.title,
       description: note.excerpt || '',
-      url: `${baseUrl}/blog/${note.slug}`,
+      url: `${baseUrl}/notes/${note.slug}`,
       date: note.publishedDate || note.created || new Date(),
       author: 'Sonagi',
       categories: [note.category, ...(note.tags || [])].filter(

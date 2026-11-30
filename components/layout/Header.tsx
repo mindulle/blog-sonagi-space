@@ -9,8 +9,7 @@ import { ThemeToggle } from '@/components/common/ThemeToggle';
 import { Logo } from '@/components/ui/Logo';
 
 const navigation = [
-  { name: 'Blog', href: '/blog' },
-  { name: 'Garden', href: '/notes' },
+  { name: '기록', href: '/notes' },
   { name: 'Series', href: '/series' },
   { name: 'Projects', href: '/projects' },
   { name: 'About', href: '/about' },
@@ -19,8 +18,7 @@ const navigation = [
 const translucentSurfaceStyle = {
   backgroundColor:
     'color-mix(in srgb, var(--mds-color-bg-surface) 96%, transparent)',
-  borderBottom:
-    'var(--mds-border-thin) solid var(--mds-color-border-default)',
+  borderBottom: 'var(--mds-border-thin) solid var(--mds-color-border-default)',
 };
 
 export function Header() {
@@ -113,7 +111,10 @@ export function Header() {
               boxShadow: 'var(--mds-shadow-sm)',
             }}
           >
-            <nav className="flex flex-col py-4 px-6 gap-2" aria-label="모바일 메뉴">
+            <nav
+              className="flex flex-col py-4 px-6 gap-2"
+              aria-label="모바일 메뉴"
+            >
               {navigation.map((item) => {
                 const isActive = isRouteActive(item.href);
                 return (

@@ -18,6 +18,9 @@ const nextConfig: NextConfig = {
 
   async redirects() {
     return [
+      // 블로그 목록과 아티클을 정원(/notes)으로 통합한다 (라운드 4 IA)
+      { source: '/blog', destination: '/notes', permanent: true },
+      { source: '/blog/:slug', destination: '/notes/:slug', permanent: true },
       {
         source: '/design-system',
         destination: 'https://design.sonagi.space',

@@ -140,7 +140,9 @@ export default function Home() {
                     <div className="flex flex-wrap items-center gap-3 font-mono text-xs tracking-[0.18em] uppercase mb-3">
                       <span
                         className="font-bold"
-                        style={{ color: 'var(--mds-color-brand-primary-hover)' }}
+                        style={{
+                          color: 'var(--mds-color-brand-primary-hover)',
+                        }}
                       >
                         LEAD DISPATCH
                       </span>
@@ -353,7 +355,7 @@ export default function Home() {
                 </h2>
               </div>
               <Link
-                href="/blog"
+                href="/notes"
                 className="inline-flex items-center min-h-11 gap-1.5 text-xs font-mono font-semibold tracking-wider uppercase hover:underline"
                 style={{ color: 'var(--mds-color-text-primary)' }}
               >

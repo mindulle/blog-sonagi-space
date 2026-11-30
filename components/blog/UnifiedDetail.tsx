@@ -48,7 +48,7 @@ export function UnifiedDetail({
         .map((x) => x.n)
     : [];
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
-  const currentUrl = `${siteUrl}/${isBlogView ? 'blog' : 'notes'}/${note.slug}`;
+  const currentUrl = `${siteUrl}/notes/${note.slug}`;
 
   const wordCount = note.rawContent.trim().split(/\s+/).filter(Boolean).length;
   const readingMinutes = Math.max(1, Math.ceil(wordCount / 220));
@@ -74,11 +74,11 @@ export function UnifiedDetail({
             style={{ letterSpacing: '0.18em' }}
           >
             <Link
-              href={isBlogView ? '/blog' : '/notes'}
+              href="/notes"
               className="inline-flex items-center min-h-11 gap-1.5 font-semibold transition-colors hover:text-brand-primary"
               style={{ color: 'var(--mds-color-text-secondary)' }}
             >
-              ← {isBlogView ? 'ALL DISPATCHES' : 'GARDEN'}
+              ← {isBlogView ? 'ALL NOTES' : 'GARDEN'}
             </Link>
             <div
               className="flex items-center gap-2 tabular-nums"
@@ -165,7 +165,10 @@ export function UnifiedDetail({
 
         {showCollapsibleToc && (
           <div className="mb-8">
-            <CollapsibleSection title="CONTENTS • 목차 보기" defaultExpanded={false}>
+            <CollapsibleSection
+              title="CONTENTS • 목차 보기"
+              defaultExpanded={false}
+            >
               <TableOfContents headings={headings} />
             </CollapsibleSection>
           </div>
@@ -217,7 +220,7 @@ export function UnifiedDetail({
                   key={rel.slug}
                   href={
                     isBlogView && rel.published
-                      ? `/blog/${rel.slug}`
+                      ? `/notes/${rel.slug}`
                       : `/notes/${rel.slug}`
                   }
                   className="group flex items-baseline justify-between gap-4 py-3.5 transition-colors hover:bg-bg-surface px-2 -mx-2"
