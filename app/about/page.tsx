@@ -149,8 +149,11 @@ export default function AboutPage() {
                   정원사는 지식의 권위자가 아닙니다. 지식의 불완전함을 겸허히
                   인정하고, 매일 물을 주고 가지를 치며 사유의 연결망을 가꾸는
                   고요한 메이커입니다.
-                  <EndMark />
                 </p>
+
+                <div className="mt-5" aria-hidden="true">
+                  <EndMark className="ml-0" />
+                </div>
               </div>
             </EditorialColumn>
           </section>
