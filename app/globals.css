@@ -142,11 +142,12 @@
   --mds-font-sans:
     'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont,
     system-ui, Roboto, sans-serif;
-  --mds-font-mono:
-    var(--mds-font-mono), 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+  /* 자기 참조 금지: --mds-font-* 를 자기 이름으로 다시 부르면 계산값이 비어
+     Tailwind font-serif/mono가 Pretendard로 떨어진다. 정본 이름을 가리킨다. */
+  --mds-font-mono: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
   --mds-font-cinematic:
-    var(--mds-font-cinematic), var(--mds-font-serif-kr), 'Cormorant Garamond',
-    'Noto Serif KR', Georgia, serif;
+    var(--mds-font-cinematic-display), 'Cormorant Garamond', 'Noto Serif KR',
+    Georgia, serif;
 
   /* Category (라이트모드) */
   --mds-color-cat-dev-bg: #dbeafe;
