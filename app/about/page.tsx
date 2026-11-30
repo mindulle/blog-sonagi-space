@@ -1,7 +1,12 @@
 import Link from 'next/link';
 import { ArrowUpRight, Mail, Rss, Github } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
-import { EditorialPageHeader, HairlineRule } from '@/components/editorial';
+import {
+  EditorialEndRule,
+  EditorialPageHeader,
+  HairlineRule,
+} from '@/components/editorial';
+import { GrowthGlyph } from '@/components/blog/GrowthGlyph';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
@@ -169,16 +174,21 @@ export default function AboutPage() {
           </div>
 
           <aside>
-            <h2
-              className="py-2 border-t-2 font-mono text-xs uppercase"
-              style={{
-                borderColor: 'var(--mds-color-text-primary)',
-                color: 'var(--mds-color-text-secondary)',
-                ...MICRO,
-              }}
+            <div
+              className="flex items-baseline justify-between gap-2 border-t-2 py-2"
+              style={{ borderColor: 'var(--mds-color-text-primary)' }}
             >
-              IMPRINT
-            </h2>
+              <h2
+                className="font-mono text-xs uppercase"
+                style={{
+                  color: 'var(--mds-color-text-secondary)',
+                  ...MICRO,
+                }}
+              >
+                IMPRINT
+              </h2>
+              <GrowthGlyph stage="pappus" size={26} className="shrink-0" />
+            </div>
             <dl className="text-xs font-mono">
               {IMPRINT.map((row) => (
                 <div
@@ -414,6 +424,8 @@ export default function AboutPage() {
             </div>
           </div>
         </section>
+
+        <EditorialEndRule />
       </Container>
     </main>
   );

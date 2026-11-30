@@ -1,6 +1,7 @@
 import { getAllSeries } from '@/lib/series';
 import { Container } from '@/components/ui/Container';
 import { EditorialEndRule, EditorialPageHeader } from '@/components/editorial';
+import { GrowthGlyph } from '@/components/blog/GrowthGlyph';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 
@@ -72,6 +73,17 @@ export default function SeriesIndexPage() {
                       <span className="tabular-nums">
                         {s.total} {s.total === 1 ? 'PART' : 'PARTS'}
                       </span>
+                      <GrowthGlyph
+                        stage={
+                          s.total <= 1
+                            ? 'seed'
+                            : s.total <= 3
+                              ? 'rosette'
+                              : 'pappus'
+                        }
+                        size={18}
+                        className="shrink-0"
+                      />
                     </div>
 
                     <h2

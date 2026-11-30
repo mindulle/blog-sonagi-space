@@ -5,6 +5,7 @@ import {
   EditorialPageHeader,
   HairlineRule,
 } from '@/components/editorial';
+import { GrowthGlyph } from '@/components/blog/GrowthGlyph';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
@@ -130,6 +131,10 @@ export default function ProjectsPage() {
       className="relative overflow-hidden py-8 sm:py-12 px-4 sm:px-6 select-text"
       style={{ maxWidth: '1080px', margin: '0 auto' }}
     >
+      <div className="mb-2 flex justify-end">
+        <GrowthGlyph stage="rosette" size={30} />
+      </div>
+
       <EditorialPageHeader
         kicker="ENGINEERING AUDIT ARCHIVE"
         metaRight={`TOTAL ${AUDITS.length} AUDITS`}
