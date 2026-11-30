@@ -5,7 +5,7 @@ import { EditorialPageHeader, HairlineRule } from '@/components/editorial';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: '판권면 • 민들레 정원',
+  title: '발행 정보 • 민들레 정원',
   description:
     '민들레 정원을 만드는 사람과 규칙. 발행 정보, 편집 원칙, 공방이 만드는 것, 지면 색인과 연락 채널을 한 자리에 모았습니다.',
 };
@@ -105,7 +105,7 @@ export default function AboutPage() {
         <EditorialPageHeader
           kicker="COLOPHON"
           metaRight="LAST UPDATED 2026-11-30"
-          title="판권면"
+          title="발행 정보"
           description="이 지면을 만드는 사람과 규칙. 누가 쓰고, 무엇으로 조판하고, 어디로 이어지는지를 한 자리에 적어 둡니다."
           className="mb-10 sm:mb-14"
         />
