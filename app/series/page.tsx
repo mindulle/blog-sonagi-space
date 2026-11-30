@@ -16,6 +16,8 @@ const MICRO = {
 
 export default function SeriesIndexPage() {
   const seriesList = getAllSeries();
+  // 7호를 넘으면 파트 미리보기를 한 줄로 접어 리듬을 유지한다.
+  const compact = seriesList.length > 6;
 
   return (
     <div className="py-8 sm:py-12 px-4 sm:px-6">
@@ -79,26 +81,35 @@ export default function SeriesIndexPage() {
                       {s.series}
                     </h2>
 
-                    <ul className="mt-3 space-y-1">
-                      {s.entries.slice(0, 3).map((entry, i) => (
-                        <li
-                          key={entry.slug}
-                          className="flex gap-2 text-sm leading-relaxed keep-all"
-                          style={{ color: 'var(--mds-color-text-secondary)' }}
-                        >
-                          <span
-                            className="font-mono text-xs tabular-nums shrink-0 pt-0.5"
-                            style={{
-                              ...MICRO,
-                              color: 'var(--mds-color-text-muted)',
-                            }}
+                    {compact ? (
+                      <p
+                        className="mt-3 text-sm leading-relaxed keep-all"
+                        style={{ color: 'var(--mds-color-text-secondary)' }}
+                      >
+                        {s.entries.length}편 · 최근: {s.entries[0]?.title}
+                      </p>
+                    ) : (
+                      <ul className="mt-3 space-y-1">
+                        {s.entries.slice(0, 3).map((entry, i) => (
+                          <li
+                            key={entry.slug}
+                            className="flex gap-2 text-sm leading-relaxed keep-all"
+                            style={{ color: 'var(--mds-color-text-secondary)' }}
                           >
-                            {String(i + 1).padStart(2, '0')}
-                          </span>
-                          <span>{entry.title}</span>
-                        </li>
-                      ))}
-                    </ul>
+                            <span
+                              className="font-mono text-xs tabular-nums shrink-0 pt-0.5"
+                              style={{
+                                ...MICRO,
+                                color: 'var(--mds-color-text-muted)',
+                              }}
+                            >
+                              {String(i + 1).padStart(2, '0')}
+                            </span>
+                            <span>{entry.title}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
 
                     <span
                       className="mt-3 inline-flex min-h-11 items-center gap-1 font-mono text-xs uppercase"
