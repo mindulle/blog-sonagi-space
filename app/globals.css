@@ -981,7 +981,8 @@ code {
   }
 }
 
-.editorial-article :target {
+.editorial-article :target,
+.editorial-article .mds-target-flash {
   scroll-margin-top: 5rem;
   animation: mds-target-flash 900ms var(--mds-ease-out) forwards;
 }
