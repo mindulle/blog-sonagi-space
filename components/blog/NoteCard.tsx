@@ -29,7 +29,7 @@ export function NoteCard({ note }: { note: Note }) {
   return (
     <Link
       href={`/notes/${note.slug}`}
-      className="group flex flex-col justify-between h-full p-5 border rounded-none transition-colors hover:bg-[var(--mds-color-bg-surface)] select-text"
+      className="group flex flex-col justify-between h-full p-5 border rounded-none mds-lift hover:bg-[var(--mds-color-bg-surface)] select-text"
       style={{
         borderColor: 'var(--mds-color-border-default)',
         backgroundColor: 'var(--mds-color-bg-base)',
@@ -73,7 +73,7 @@ export function NoteCard({ note }: { note: Note }) {
             [[{note.slug}]]
           </div>
           <h2
-            className="text-base sm:text-lg font-bold font-serif tracking-tight keep-all mds-link"
+            className="text-base sm:text-lg font-bold font-serif tracking-tight keep-all"
             style={{ color: 'var(--mds-color-text-primary)' }}
           >
             {note.title}

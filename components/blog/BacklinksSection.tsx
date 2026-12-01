@@ -22,11 +22,11 @@ function BacklinkRow({ link }: { link: Backlink }) {
   return (
     <Link
       href={`/notes/${link.sourceSlug}`}
-      className="group block py-3.5 px-2 -mx-2 transition-colors hover:bg-bg-surface"
+      className="group block py-3.5 px-2 -mx-2 transition-colors hover:bg-bg-surface mds-link"
     >
       <div className="flex items-baseline justify-between gap-3">
         <span
-          className="font-bold text-base leading-snug mds-link group-hover:text-brand-primary transition-colors"
+          className="font-bold text-base leading-snug group-hover:text-brand-primary transition-colors"
           style={{
             color: 'var(--mds-color-text-primary)',
             fontFamily: 'var(--font-cinematic, serif)',

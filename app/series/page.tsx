@@ -57,7 +57,7 @@ export default function SeriesIndexPage() {
                   <Link
                     key={s.series}
                     href={seriesUrl}
-                    className="group block border-t-2 pt-4 pb-5"
+                    className="group block border-t-2 pt-4 pb-5 mds-lift"
                     style={{ borderColor: 'var(--mds-color-text-primary)' }}
                   >
                     <div
@@ -81,7 +81,7 @@ export default function SeriesIndexPage() {
                     </div>
 
                     <h2
-                      className="mt-3 font-serif text-2xl font-bold leading-snug tracking-tight keep-all mds-link"
+                      className="mt-3 font-serif text-2xl font-bold leading-snug tracking-tight keep-all"
                       style={{ color: 'var(--mds-color-text-primary)' }}
                     >
                       {s.series}

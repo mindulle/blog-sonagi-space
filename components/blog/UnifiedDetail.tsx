@@ -223,11 +223,11 @@ export function UnifiedDetail({
                       ? `/notes/${rel.slug}`
                       : `/notes/${rel.slug}`
                   }
-                  className="group flex items-baseline justify-between gap-4 py-3.5 transition-colors hover:bg-bg-surface px-2 -mx-2"
+                  className="group flex items-baseline justify-between gap-4 py-3.5 transition-colors hover:bg-bg-surface px-2 -mx-2 mds-link"
                   style={{ borderColor: 'var(--mds-color-border-subtle)' }}
                 >
                   <span
-                    className="font-bold text-base mds-link group-hover:text-brand-primary transition-colors"
+                    className="font-bold text-base group-hover:text-brand-primary transition-colors"
                     style={{
                       color: 'var(--mds-color-text-primary)',
                       fontFamily: 'var(--font-cinematic, serif)',

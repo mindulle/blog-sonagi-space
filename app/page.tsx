@@ -187,10 +187,10 @@ export default function Home() {
                       className="group block min-h-11"
                     >
                       <h2
-                        className="text-3xl sm:text-4xl lg:text-[44px] font-serif font-bold tracking-tight leading-[1.18] keep-all mds-link"
+                        className="text-3xl sm:text-4xl lg:text-[44px] font-serif font-bold tracking-tight leading-[1.18] keep-all"
                         style={{ color: 'var(--mds-color-text-primary)' }}
                       >
-                        {leadDisplayTitle}
+                        <span className="mds-link">{leadDisplayTitle}</span>
                       </h2>
                     </Link>
 
@@ -247,12 +247,12 @@ export default function Home() {
                               {note.status ? ` • ${note.status}` : ''}
                             </div>
                             <h3
-                              className="text-lg font-serif font-bold leading-snug keep-all mds-link"
+                              className="text-lg font-serif font-bold leading-snug keep-all"
                               style={{
                                 color: 'var(--mds-color-text-primary)',
                               }}
                             >
-                              {note.title}
+                              <span className="mds-link">{note.title}</span>
                             </h3>
                           </Link>
                         );
@@ -306,12 +306,12 @@ export default function Home() {
                               {note.status ? ` • ${note.status}` : ''}
                             </div>
                             <h3
-                              className="text-base font-serif font-bold leading-snug keep-all mds-link"
+                              className="text-base font-serif font-bold leading-snug keep-all"
                               style={{
                                 color: 'var(--mds-color-text-primary)',
                               }}
                             >
-                              {note.title}
+                              <span className="mds-link">{note.title}</span>
                             </h3>
                           </Link>
                         );
@@ -392,7 +392,7 @@ export default function Home() {
                     <Link
                       key={note.slug}
                       href={`/notes/${note.slug}`}
-                      className="group block border-b py-5 transition-colors"
+                      className="group block border-b py-5 transition-colors hover:bg-bg-surface px-2 -mx-2 mds-link"
                       style={{
                         borderColor: 'var(--mds-color-border-subtle)',
                       }}
@@ -418,7 +418,7 @@ export default function Home() {
 
                         <div className="md:col-span-8">
                           <h3
-                            className="font-serif font-bold tracking-tight keep-all mds-link text-lg sm:text-xl"
+                            className="font-serif font-bold tracking-tight keep-all text-lg sm:text-xl"
                             style={{ color: 'var(--mds-color-text-primary)' }}
                           >
                             {note.title}

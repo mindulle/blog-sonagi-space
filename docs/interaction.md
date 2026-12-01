@@ -69,9 +69,9 @@
 | 라우트 / 표면 | 트리거 | 역할 | 적용 프리미티브 | 예외·비고 |
 | --- | --- | --- | --- | --- |
 | `/` 리드·서브·최근 글 행 | hover · focus | 탐색 | `.mds-link` · `.mds-nudge` · `transition-colors` | 행 제목 밑줄은 `.group:hover .mds-link`로 작동 |
-| `/notes` 목록 행 · 카드 · 필터 | hover · focus · click | 탐색 · 피드백 | `.mds-link` · `.mds-nudge` · `transition-colors` | 목록 행 배경 전환은 `li`에서 처리(BLOG-58) |
+| `/notes` 목록 행 · 카드 · 필터 | hover · focus · click | 탐색 · 피드백 | `.mds-link`(행) · `.mds-lift`(카드) · `.mds-nudge` | 목록 행 배경 전환은 `li`에서 처리(BLOG-58) |
 | `/notes/[slug]` 메타 · 관련글 · 백링크 | hover · focus · open | 탐색 · 피드백 · 전환 | `.mds-link` · `.mds-nudge` · `.mds-state` | `WikiLinkPreview`·`CodeBlock`은 `transition-opacity` 유지 |
-| `/series` 시리즈 카드 | hover · focus | 탐색 | `.mds-link` | 파일럿 비교(`lift` vs `link`) 후 지면 리듬 유지를 위해 밑줄 채택 |
+| `/series` 시리즈 카드 | hover · active | 탐색 | `.mds-lift` | 파일럿 비교(`lift` vs `link`) 후 카드 그리드에는 부상 채택 |
 | `/series/[id]` 에피소드 행 · CTA | hover · focus | 탐색 | `.mds-nudge` · `transition-colors` · `transition-opacity` | — |
 | `/projects` 프로젝트 링크 | hover · focus | 탐색 | `.mds-link` | — |
 | `/search` 검색바 · 필터 · 결과 행 | hover · focus · input | 탐색 · 피드백 | `.mds-link` · `.mds-nudge` · `transition-colors` | — |
