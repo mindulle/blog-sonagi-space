@@ -427,18 +427,21 @@ export function WikiGraph({
       )}
 
       {/* 툴팁 오버레이 */}
-      {hoverNode && hoverNode.group !== 'dummy' && (
-        <div
-          className="absolute z-10 p-4 border rounded-[var(--mds-radius-lg)] pointer-events-none transition-opacity"
-          style={{
-            left: 16,
-            top: 16,
-            maxWidth: '300px',
-            backgroundColor: 'var(--mds-color-bg-elevated)',
-            borderColor: 'var(--mds-color-border-subtle)',
-            boxShadow: 'var(--mds-shadow-raised)',
-          }}
-        >
+      <div
+        data-state={hoverNode && hoverNode.group !== 'dummy' ? 'in' : 'out'}
+        aria-hidden={!(hoverNode && hoverNode.group !== 'dummy')}
+        className="absolute z-10 p-4 border rounded-[var(--mds-radius-lg)] pointer-events-none mds-fade"
+        style={{
+          left: 16,
+          top: 16,
+          maxWidth: '300px',
+          backgroundColor: 'var(--mds-color-bg-elevated)',
+          borderColor: 'var(--mds-color-border-subtle)',
+          boxShadow: 'var(--mds-shadow-raised)',
+        }}
+      >
+        {hoverNode && hoverNode.group !== 'dummy' && (
+          <>
           <div className="flex items-center gap-2 mb-2">
             <span
               className="px-2 py-0.5 text-xs font-semibold rounded-full"
@@ -474,8 +477,9 @@ export function WikiGraph({
           >
             {hoverNode.summary || 'Summary not available.'}
           </p>
-        </div>
-      )}
+          </>
+        )}
+      </div>
     </div>
   );
 }
