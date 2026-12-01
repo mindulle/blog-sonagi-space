@@ -1127,3 +1127,22 @@ summary:focus-visible,
 .mds-dandelion-figure:active .mds-dandelion-seed {
   animation: mds-seed-flutter 1800ms ease-in-out infinite;
 }
+
+@keyframes mds-seed-fly {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(42px, -48px) rotate(24deg);
+  }
+}
+
+.mds-dandelion-attached {
+  transition: opacity var(--mds-duration-base) var(--mds-ease-out);
+}
+
+.mds-dandelion-seed-away {
+  animation: mds-seed-fly 550ms var(--mds-ease-out) forwards;
+}
