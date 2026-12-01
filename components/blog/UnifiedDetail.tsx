@@ -59,7 +59,7 @@ export function UnifiedDetail({
 
   return (
     <>
-      {isBlogView && <ReadingProgress />}
+      <ReadingProgress />
       <main
         className="mx-auto px-4 sm:px-6 py-8 sm:py-12"
         style={{ maxWidth: '720px' }}
