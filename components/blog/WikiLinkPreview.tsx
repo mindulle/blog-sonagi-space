@@ -112,10 +112,14 @@ export function WikiLinkPreview({ children, slug, href, fetchNote }: Props) {
         {children}
       </a>
 
-      {visible && (
+      <span
+        role="tooltip"
+        aria-hidden={!visible}
+        className="absolute z-[500] bottom-full mb-2 left-1/2 -translate-x-1/2 w-80 pointer-events-none"
+      >
         <span
-          role="tooltip"
-          className="absolute z-[500] bottom-full mb-2 left-1/2 -translate-x-1/2 w-80 p-4 flex flex-col gap-2 rounded-none pointer-events-none transition-opacity"
+          data-state={visible ? 'in' : 'out'}
+          className="mds-fade p-4 flex flex-col gap-2 rounded-none"
           style={{
             backgroundColor: 'var(--mds-color-bg-surface)',
             border: '1px solid var(--mds-color-border-default)',
@@ -153,7 +157,7 @@ export function WikiLinkPreview({ children, slug, href, fetchNote }: Props) {
             </>
           ) : null}
         </span>
-      )}
+      </span>
     </span>
   );
 }

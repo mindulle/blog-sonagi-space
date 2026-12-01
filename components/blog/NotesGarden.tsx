@@ -402,7 +402,7 @@ export function NotesGarden({
               type="button"
               onClick={() => setShowGraph((v) => !v)}
               aria-expanded={showGraph}
-              className="inline-flex items-center min-h-11 border-b-2 transition-colors"
+              className="inline-flex items-center gap-1.5 min-h-11 border-b-2 transition-colors"
               style={{
                 borderColor: showGraph
                   ? 'var(--mds-color-text-primary)'
@@ -410,7 +410,13 @@ export function NotesGarden({
                 color: 'var(--mds-color-text-primary)',
               }}
             >
-              {showGraph ? '◉ 지식 지도 접기' : '◉ 지식 지도'}
+              <span
+                className={`inline-block text-xs mds-state ${showGraph ? 'rotate-90' : ''}`}
+                aria-hidden="true"
+              >
+                ▶
+              </span>
+              <span>{showGraph ? '지식 지도 접기' : '지식 지도'}</span>
             </button>
           </div>
         </div>
