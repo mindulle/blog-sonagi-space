@@ -65,7 +65,7 @@ export function GrowthGlyph({
       strokeWidth={2}
       strokeLinecap="round"
       strokeLinejoin="round"
-      className={`inline-block shrink-0 transition-transform ${className}`}
+      className={`inline-block shrink-0 ${className}`}
       style={{
         ...animationStyle,
         ...style,

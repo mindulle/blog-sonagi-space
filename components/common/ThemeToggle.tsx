@@ -45,7 +45,7 @@ export function ThemeToggle() {
       onClick={cycleTheme}
       aria-label="Toggle theme"
       title={`Current theme: ${theme || 'system'}`}
-      className="min-w-11 min-h-11 w-11 h-11 transition-transform hover:scale-110"
+      className="min-w-11 min-h-11 w-11 h-11 mds-nudge hover:-translate-y-0.5"
     >
       {getIcon()}
     </Button>

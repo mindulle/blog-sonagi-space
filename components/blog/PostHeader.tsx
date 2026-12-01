@@ -43,7 +43,7 @@ export function PostHeader({ post, showCoverImage = true }: PostHeaderProps) {
           className="inline-flex items-center gap-2 text-sm font-medium cursor-pointer"
           style={{ color: 'var(--mds-color-text-secondary)' }}
         >
-          <span className="transition-transform group-open:rotate-90">▶</span>
+          <span className="mds-state group-open:rotate-90">▶</span>
           포스트 정보 보기
         </summary>
 

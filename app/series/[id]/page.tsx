@@ -86,7 +86,8 @@ export default async function SeriesDetailPage({ params }: Props) {
             {series}
           </h1>
           <p className="text-sm sm:text-base max-w-2xl leading-relaxed text-[var(--mds-color-text-secondary)] mb-6">
-            총 {total}편으로 이루어진 연재물입니다. 아래 목록에서 1편부터 차례대로 정주행할 수 있습니다.
+            총 {total}편으로 이루어진 연재물입니다. 아래 목록에서 1편부터
+            차례대로 정주행할 수 있습니다.
           </p>
 
           <Link
@@ -137,7 +138,7 @@ export default async function SeriesDetailPage({ params }: Props) {
                   <span>READ</span>
                   <ArrowRight
                     size={14}
-                    className="transition-transform group-hover:translate-x-0.5"
+                    className="mds-nudge group-hover:translate-x-0.5"
                   />
                 </span>
               </Link>

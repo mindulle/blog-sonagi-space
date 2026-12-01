@@ -989,6 +989,18 @@ code {
     background-size: 100% 1px;
   }
 
+  /* 아이콘 너지 — hover에서 2px 이동, 레이아웃은 그대로 */
+  .mds-nudge {
+    transition: translate var(--motion-duration, var(--mds-duration-slow))
+      var(--motion-ease, var(--mds-ease-golden-snap));
+  }
+
+  /* 상태 변화 — 열림/닫힘 회전은 ease-out, 지연 없이 */
+  .mds-state {
+    transition: rotate var(--motion-duration, var(--mds-duration-base))
+      var(--motion-ease, var(--mds-ease-out));
+  }
+
   /* 카드 부상 — 누르면 조금 내려앉는다 */
   .mds-lift {
     transition: transform var(--motion-duration, var(--mds-duration-slow))
