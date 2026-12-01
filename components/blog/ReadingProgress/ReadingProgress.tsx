@@ -15,6 +15,10 @@ export function ReadingProgress({ className }: ReadingProgressProps) {
       const scrollTop = window.scrollY;
       const docHeight =
         document.documentElement.scrollHeight - window.innerHeight;
+      if (docHeight <= 0) {
+        setProgress(0);
+        return;
+      }
       const scrollPercent = (scrollTop / docHeight) * 100;
       setProgress(Math.min(Math.max(scrollPercent, 0), 100));
     };
@@ -32,23 +36,21 @@ export function ReadingProgress({ className }: ReadingProgressProps) {
 
   return (
     <div
-      className={cn('fixed top-0 left-0 right-0 h-1 z-50', className)}
-      style={{ backgroundColor: 'var(--mds-color-bg-overlay)' }}
+      className={cn(
+        'fixed top-0 left-0 right-0 h-px z-50 pointer-events-none',
+        className
+      )}
       role="progressbar"
       aria-label="Reading progress"
-      aria-valuenow={progress}
+      aria-valuenow={Math.round(progress)}
       aria-valuemin={0}
       aria-valuemax={100}
     >
       <div
-        className="h-full"
+        className="h-full w-full origin-left will-change-transform"
         style={{
-          width: `${progress}%`,
-          transitionProperty: 'width',
-          transitionDuration: 'var(--mds-duration-base)',
-          transitionTimingFunction: 'var(--mds-ease-out)',
-          background:
-            'linear-gradient(to right, var(--mds-color-brand-primary), var(--mds-color-brand-primary-hover))',
+          transform: `scaleX(${progress / 100})`,
+          backgroundColor: 'var(--mds-color-brand-primary)',
         }}
       />
     </div>

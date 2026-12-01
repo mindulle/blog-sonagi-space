@@ -968,6 +968,28 @@ code {
   margin-left: 0.25rem;
 }
 
+@keyframes mds-target-flash {
+  0% {
+    background-color: transparent;
+  }
+  25% {
+    background-color: color-mix(
+      in srgb,
+      var(--mds-color-brand-primary) 26%,
+      transparent
+    );
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+.editorial-article :target,
+.editorial-article .mds-target-flash {
+  scroll-margin-top: 5rem;
+  animation: mds-target-flash 1400ms var(--mds-ease-out) forwards;
+}
+
 /* ─────────────────────────────────────────────────────────────
    인터랙션 프리미티브
    명세 양식과 쓰임은 docs/interaction.md 참조.

@@ -31,6 +31,9 @@ export function TableOfContents({
       const offsetPosition =
         element.getBoundingClientRect().top + window.pageYOffset - 80;
       window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+      element.classList.remove('mds-target-flash');
+      void element.offsetWidth;
+      element.classList.add('mds-target-flash');
     }
     onSelect?.(id);
   };
