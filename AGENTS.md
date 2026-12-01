@@ -151,3 +151,19 @@ className="text-neutral-900 dark:text-neutral-100"
 | `dark:` prefix        | CSS 변수가 처리함     |
 | `components/ui/` 우회 | 디자인 시스템 무력화  |
 | 임의 `z-index` 숫자   | `--z-*` 변수 사용     |
+
+---
+
+## 7. 생태계 표면
+
+이 저장소는 **정원 / garden**이다. 공개 주소는 `blog.sonagi.space`, Plane은 `BLOG`.
+
+| 표면 | 도메인 | 저장소 |
+| --- | --- | --- |
+| 쇼룸 / atelier | atelier.sonagi.space | sonagi-portfolio |
+| 실험 / demo | demo.sonagi.space | sonagi-demo |
+| 코드 / code | code.sonagi.space | sonagi-playgrounds |
+| 정원 / blog | blog.sonagi.space | blog-sonagi-space |
+| MDS / design | design.sonagi.space | mindulle-design-system |
+
+`lab.sonagi.space`는 내부 서비스용 이름이다. 공개 표면에 쓰지 않는다.
