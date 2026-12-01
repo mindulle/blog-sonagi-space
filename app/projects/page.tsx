@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { RevealSection } from '@/components/common';
 import { ArrowUpRight } from 'lucide-react';
 import {
   EditorialEndRule,
@@ -347,7 +348,8 @@ export default function ProjectsPage() {
       </section>
 
       {/* 그 밖 */}
-      <section className="mt-6">
+      <RevealSection className="mt-6">
+      <section>
         <div
           className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 py-2 font-mono text-xs uppercase"
           style={{ ...MICRO, color: 'var(--mds-color-text-secondary)' }}
@@ -412,6 +414,7 @@ export default function ProjectsPage() {
           ))}
         </ul>
       </section>
+      </RevealSection>
 
       <div className="mt-12">
         <EditorialEndRule />

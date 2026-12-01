@@ -11,6 +11,7 @@ import { GrowthGlyph, normalizeStage } from './GrowthGlyph';
 import { SeriesNav } from './SeriesNav';
 import { LocalGraph } from './LocalGraph';
 import { HairlineRule, EndMark } from '@/components/editorial';
+import { RevealSection } from '@/components/common';
 
 import { extractHeadings } from '@/lib/headings';
 import { getSeriesContext } from '@/lib/series';
@@ -198,6 +199,7 @@ export function UnifiedDetail({
         )}
 
         {relatedNotes.length > 0 && (
+          <RevealSection>
           <section
             className="mt-12 pt-6 border-t-2"
             style={{ borderColor: 'var(--mds-color-text-primary)' }}
@@ -252,17 +254,18 @@ export function UnifiedDetail({
               ))}
             </div>
           </section>
+          </RevealSection>
         )}
 
         {backlinks.length > 0 && (
-          <div className="mt-10">
+          <RevealSection className="mt-10">
             <CollapsibleSection
               title={`BACKLINKS • 연결된 사유 (${backlinks.length})`}
               defaultExpanded={false}
             >
               <BacklinksSection backlinks={backlinks} embedded />
             </CollapsibleSection>
-          </div>
+          </RevealSection>
         )}
 
         {!isBlogView && (

@@ -69,11 +69,11 @@
 | 라우트 / 표면 | 트리거 | 역할 | 적용 프리미티브 | 예외·비고 |
 | --- | --- | --- | --- | --- |
 | `/` 리드·서브·최근 글 행 | hover · focus | 탐색 | `.mds-link` · `.mds-nudge` · `transition-colors` | 행 제목 밑줄은 `.group:hover .mds-link`로 작동 |
-| `/notes` 목록 행 · 카드 · 필터 | hover · focus · click | 탐색 · 피드백 | `.mds-link`(행) · `.mds-lift`(카드) · `.mds-nudge` | 목록 행 배경 전환은 `li`에서 처리(BLOG-58) |
-| `/notes/[slug]` 메타 · 관련글 · 백링크 | hover · focus · open | 탐색 · 피드백 · 전환 | `.mds-link` · `.mds-nudge` · `.mds-state` | `WikiLinkPreview`·`CodeBlock`은 `transition-opacity` 유지 |
+| `/notes` 목록 행 · 카드 · 지도 | hover · focus · click | 탐색 · 피드백 · 전환 | `.mds-link`(행) · `.mds-lift`(카드) · `.mds-nudge` · `.mds-state` · `.mds-fade` | 목록 행 배경은 `li` 처리(BLOG-58), 지식 지도 토글·툴팁(BLOG-60) |
+| `/notes/[slug]` 본문 · 보조 패널 | hover · scroll · click | 탐색 · 피드백 · 전환 | `.mds-link` · `.mds-nudge` · `.mds-state` · `.mds-fade` · `.mds-reveal` | `1px` 진행선(`scaleX`), `:target` 하이라이트, 하단 보조 섹션 1회 등장(BLOG-60) |
 | `/series` 시리즈 카드 | hover · active | 탐색 | `.mds-lift` | 파일럿 비교(`lift` vs `link`) 후 카드 그리드에는 부상 채택 |
 | `/series/[id]` 에피소드 행 · CTA | hover · focus | 탐색 | `.mds-nudge` · `transition-colors` · `transition-opacity` | — |
-| `/projects` 프로젝트 링크 | hover · focus | 탐색 | `.mds-link` | — |
+| `/projects` 프로젝트 링크 · 아카이브 | hover · focus · scroll | 탐색 · 전환 | `.mds-link` · `.mds-reveal` | 하단 `ELSEWHERE` 섹션에만 1회 등장 적용(BLOG-60) |
 | `/search` 검색바 · 필터 · 결과 행 | hover · focus · input | 탐색 · 피드백 | `.mds-link` · `.mds-nudge` · `transition-colors` | — |
 | `/privacy` 약관 본문 | — | 정적 지면 | 없음 | 의도적 무모션 예외(헤더·푸터만 적용) |
 | 공통 `Header` · `Footer` · `ThemeToggle` | hover · focus · click | 탐색 · 피드백 | `.mds-link` · `.mds-nudge` · `transition-colors` | — |
