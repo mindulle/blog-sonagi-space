@@ -970,9 +970,12 @@ code {
 
 @keyframes mds-target-flash {
   0% {
+    background-color: transparent;
+  }
+  25% {
     background-color: color-mix(
       in srgb,
-      var(--mds-color-brand-primary) 18%,
+      var(--mds-color-brand-primary) 26%,
       transparent
     );
   }
@@ -984,7 +987,7 @@ code {
 .editorial-article :target,
 .editorial-article .mds-target-flash {
   scroll-margin-top: 5rem;
-  animation: mds-target-flash 900ms var(--mds-ease-out) forwards;
+  animation: mds-target-flash 1400ms var(--mds-ease-out) forwards;
 }
 
 /* ─────────────────────────────────────────────────────────────
