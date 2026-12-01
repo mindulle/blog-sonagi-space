@@ -44,6 +44,19 @@
 | `.mds-fade`   | `data-state="out"`일 때 불투명도 0, 아래로 6px |
 | `.mds-reveal` | `data-visible="true"`가 되면 한 번 올라온다    |
 
+### 변수로 덮어쓰기
+
+프리미티브는 두 변수를 읽는다. 값이 없으면 토큰 기본값을 쓴다.
+
+```css
+.scope {
+  --motion-ease: cubic-bezier(0.2, 0.9, 0.3, 1);
+  --motion-duration: 250ms;
+}
+```
+
+`demo.sonagi.space/motion/`에서 고른 값이 이 블록으로 나온다. 페이지 전체가 아니라 섹션 단위로 다르게 줄 때만 쓴다. 남용하면 지면마다 모션이 달라진다.
+
 포커스와 감속 모션은 전역이다. `:focus-visible`에 2px 아웃라인이 붙고, `prefers-reduced-motion: reduce`에서는 움직임이 꺼지고 색·투명도만 남는다.
 
 ## 예외
