@@ -71,6 +71,16 @@
 - 등속(`linear`) — 이동에는 쓰지 않는다
 - hover에서 크기 변경(`scale`) — 레이아웃이 흔들린다. 위치 이동으로 대신한다
 
+## 비교
+
+인터랙션은 정지 화면으로 판단할 수 없다. 변주를 나란히 두고 시간축으로 비교한다.
+
+- 페이지: `demo.sonagi.space/compare/` (변주 정의는 `public/compare/variants.json`)
+- 도구: MCP `compare_motion(url, variants, frames)` 또는 `compare_motion.py`
+- 출력: 행=변주, 열=시각인 프레임 보드 PNG URL
+
+페이지가 WAAPI로 애니메이션을 멈춘 채 `window.__seek(ms)`로 이동하므로, 언제 돌려도 같은 프레임이 나온다. 변주를 추가하려면 JSON에 항목을 넣고 배포하면 된다.
+
 ## 검증
 
 - `probe_page(url, as_json=True)`로 대비·탭 타깃·글자 크기를 수치로 확인
