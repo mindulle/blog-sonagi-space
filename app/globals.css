@@ -1115,7 +1115,6 @@ summary:focus-visible,
 }
 
 .mds-dandelion-figure:hover .mds-dandelion-head,
-.mds-dandelion-figure:focus-visible .mds-dandelion-head,
 .mds-dandelion-figure:active .mds-dandelion-head {
   transform: rotate(-2deg);
 }
@@ -1125,7 +1124,6 @@ summary:focus-visible,
 }
 
 .mds-dandelion-figure:hover .mds-dandelion-seed,
-.mds-dandelion-figure:focus-visible .mds-dandelion-seed,
 .mds-dandelion-figure:active .mds-dandelion-seed {
   animation: mds-seed-flutter 1800ms ease-in-out infinite;
 }

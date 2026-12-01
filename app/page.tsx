@@ -17,7 +17,6 @@ function DandelionSpotIllustration() {
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       aria-label="민들레 홀씨 1도 펜 선화 스팟 삽화"
-      tabIndex={0}
       className="mds-dandelion-figure w-32 h-32 md:w-36 md:h-36 mx-auto select-none cursor-pointer"
     >
       <g className="mds-dandelion-head">
