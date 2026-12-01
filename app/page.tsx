@@ -17,8 +17,10 @@ function DandelionSpotIllustration() {
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       aria-label="민들레 홀씨 1도 펜 선화 스팟 삽화"
-      className="w-32 h-32 md:w-36 md:h-36 mx-auto select-none"
+      tabIndex={0}
+      className="mds-dandelion-figure w-32 h-32 md:w-36 md:h-36 mx-auto select-none cursor-pointer"
     >
+      <g className="mds-dandelion-head">
       <path
         d="M112 222 C112 184, 114 152, 118 118"
         stroke="var(--mds-color-text-primary)"
@@ -63,7 +65,9 @@ function DandelionSpotIllustration() {
           />
         </g>
       ))}
+      </g>
       <g transform="translate(178, 42) rotate(22)">
+        <g className="mds-dandelion-seed">
         <line
           x1="0"
           y1="0"
@@ -87,6 +91,7 @@ function DandelionSpotIllustration() {
           ry="4.5"
           fill="var(--mds-color-brand-primary)"
         />
+        </g>
       </g>
     </svg>
   );

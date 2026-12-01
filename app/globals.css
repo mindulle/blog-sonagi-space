@@ -1094,3 +1094,38 @@ summary:focus-visible,
     transform: none;
   }
 }
+
+/* 1면 민들레 홀씨 삽화 — 호버·탭 시 가볍게 살랑임 */
+@keyframes mds-seed-flutter {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  30% {
+    transform: translate(4px, -6px) rotate(-10deg);
+  }
+  65% {
+    transform: translate(-2px, -3px) rotate(7deg);
+  }
+}
+
+.mds-dandelion-head {
+  transform-origin: 112px 222px;
+  transition: transform var(--mds-duration-slow) var(--mds-ease-golden-snap);
+}
+
+.mds-dandelion-figure:hover .mds-dandelion-head,
+.mds-dandelion-figure:focus-visible .mds-dandelion-head,
+.mds-dandelion-figure:active .mds-dandelion-head {
+  transform: rotate(-2deg);
+}
+
+.mds-dandelion-seed {
+  transform-origin: 0px 20px;
+}
+
+.mds-dandelion-figure:hover .mds-dandelion-seed,
+.mds-dandelion-figure:focus-visible .mds-dandelion-seed,
+.mds-dandelion-figure:active .mds-dandelion-seed {
+  animation: mds-seed-flutter 1800ms ease-in-out infinite;
+}
