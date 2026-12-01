@@ -41,7 +41,7 @@
   },
   "components/blog/NotesGarden.tsx": {
     "tailwindcss/no-arbitrary-value": {
-      "count": 9
+      "count": 8
     }
   },
   "components/blog/PostHeader.tsx": {

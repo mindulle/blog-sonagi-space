@@ -199,7 +199,10 @@ export function NotesGarden({
     return initialNotes.filter((note) => {
       if (selectedCategory) {
         const noteCat = (note as { category?: string }).category;
-        if (!noteCat || noteCat.toLowerCase() !== selectedCategory.toLowerCase())
+        if (
+          !noteCat ||
+          noteCat.toLowerCase() !== selectedCategory.toLowerCase()
+        )
           return false;
       }
       if (selectedTag) {
@@ -254,10 +257,10 @@ export function NotesGarden({
     if (!graphData) return null;
     const isFiltered = Boolean(
       selectedTag ||
-        selectedCategory ||
-        selectedStage ||
-        selectedDomain ||
-        searchQuery.trim()
+      selectedCategory ||
+      selectedStage ||
+      selectedDomain ||
+      searchQuery.trim()
     );
     if (!isFiltered) return graphData;
 
@@ -582,14 +585,14 @@ export function NotesGarden({
               return (
                 <li
                   key={note.slug}
-                  className="border-b"
+                  className="border-b transition-colors hover:bg-bg-surface focus-within:bg-bg-surface"
                   style={{
                     borderBottomColor: 'var(--mds-color-border-subtle)',
                   }}
                 >
                   <Link
                     href={`/notes/${note.slug}`}
-                    className="group block px-2 py-3.5 transition-colors hover:bg-[var(--mds-color-bg-surface)] select-text"
+                    className="mds-link block px-2 py-3.5 select-text"
                     style={{ textDecoration: 'none' }}
                   >
                     <div className="hidden md:grid md:grid-cols-[148px_140px_1fr] md:gap-4 md:items-baseline">
@@ -614,7 +617,7 @@ export function NotesGarden({
                       <div className="flex items-baseline justify-between gap-4 min-w-0">
                         <div className="min-w-0 flex-1">
                           <h2
-                            className="text-base font-bold font-serif tracking-tight truncate group-hover:underline"
+                            className="text-base font-bold font-serif tracking-tight truncate"
                             style={{ color: 'var(--mds-color-text-primary)' }}
                           >
                             {note.title}
@@ -671,7 +674,7 @@ export function NotesGarden({
                         )}
                       </div>
                       <h2
-                        className="text-base font-bold font-serif tracking-tight group-hover:underline"
+                        className="text-base font-bold font-serif tracking-tight"
                         style={{ color: 'var(--mds-color-text-primary)' }}
                       >
                         {note.title}
