@@ -26,7 +26,7 @@ function BacklinkRow({ link }: { link: Backlink }) {
     >
       <div className="flex items-baseline justify-between gap-3">
         <span
-          className="font-bold text-base leading-snug group-hover:underline group-hover:text-brand-primary transition-colors"
+          className="font-bold text-base leading-snug mds-link group-hover:text-brand-primary transition-colors"
           style={{
             color: 'var(--mds-color-text-primary)',
             fontFamily: 'var(--font-cinematic, serif)',

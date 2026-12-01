@@ -81,7 +81,7 @@ export default function SeriesIndexPage() {
                     </div>
 
                     <h2
-                      className="mt-3 font-serif text-2xl font-bold leading-snug tracking-tight keep-all group-hover:underline"
+                      className="mt-3 font-serif text-2xl font-bold leading-snug tracking-tight keep-all mds-link"
                       style={{ color: 'var(--mds-color-text-primary)' }}
                     >
                       {s.series}

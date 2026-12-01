@@ -114,7 +114,7 @@ export function UnifiedDetail({
             {note.category && (
               <Link
                 href={`/notes?category=${note.category}`}
-                className="uppercase hover:underline"
+                className="uppercase mds-link"
                 style={{
                   color: 'var(--mds-color-text-secondary)',
                   letterSpacing: '0.16em',
@@ -127,7 +127,7 @@ export function UnifiedDetail({
               <Link
                 key={tag}
                 href={`/notes?tag=${encodeURIComponent(tag)}`}
-                className="inline-flex items-center justify-center min-h-11 min-w-11 px-1 tracking-wide hover:underline transition-colors"
+                className="inline-flex items-center justify-center min-h-11 min-w-11 px-1 tracking-wide mds-link transition-colors"
                 style={{ color: 'var(--mds-color-text-secondary)' }}
               >
                 #{tag}
@@ -227,7 +227,7 @@ export function UnifiedDetail({
                   style={{ borderColor: 'var(--mds-color-border-subtle)' }}
                 >
                   <span
-                    className="font-bold text-base group-hover:underline group-hover:text-brand-primary transition-colors"
+                    className="font-bold text-base mds-link group-hover:text-brand-primary transition-colors"
                     style={{
                       color: 'var(--mds-color-text-primary)',
                       fontFamily: 'var(--font-cinematic, serif)',

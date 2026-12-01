@@ -79,7 +79,7 @@ export function PostList({ posts }: PostListProps) {
 
               <div className="md:col-span-8">
                 <h2
-                  className="text-lg sm:text-xl font-bold font-serif tracking-tight keep-all group-hover:underline"
+                  className="text-lg sm:text-xl font-bold font-serif tracking-tight keep-all mds-link"
                   style={{ color: 'var(--mds-color-text-primary)' }}
                 >
                   {post.title}

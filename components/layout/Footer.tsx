@@ -91,7 +91,7 @@ export function Footer() {
                 href="https://nextjs.org"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center min-h-11 min-w-11 px-1 hover:underline text-text-secondary"
+                className="inline-flex items-center justify-center min-h-11 min-w-11 px-1 mds-link text-text-secondary"
               >
                 Next.js
               </a>{' '}
@@ -101,7 +101,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="민들레 디자인 시스템 (새 창으로 열림)"
-                className="inline-flex items-center min-h-11 px-1 hover:underline text-brand-primary-hover"
+                className="inline-flex items-center min-h-11 px-1 mds-link text-brand-primary-hover"
               >
                 MDS v0.1.0
               </a>

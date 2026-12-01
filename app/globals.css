@@ -985,7 +985,9 @@ code {
       var(--motion-ease, var(--mds-ease-default));
   }
   .mds-link:hover,
-  .mds-link:focus-visible {
+  .mds-link:focus-visible,
+  .group:hover .mds-link,
+  .group:focus-visible .mds-link {
     background-size: 100% 1px;
   }
 

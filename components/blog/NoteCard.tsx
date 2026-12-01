@@ -73,7 +73,7 @@ export function NoteCard({ note }: { note: Note }) {
             [[{note.slug}]]
           </div>
           <h2
-            className="text-base sm:text-lg font-bold font-serif tracking-tight keep-all group-hover:underline"
+            className="text-base sm:text-lg font-bold font-serif tracking-tight keep-all mds-link"
             style={{ color: 'var(--mds-color-text-primary)' }}
           >
             {note.title}
