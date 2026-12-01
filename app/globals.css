@@ -1053,7 +1053,7 @@ code {
   /* 스크롤 진입 — 화면에 들어올 때 한 번 올라온다 */
   .mds-reveal {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(16px);
     transition:
       opacity var(--motion-duration, var(--mds-duration-slow))
         var(--motion-ease, var(--mds-ease-out)),
