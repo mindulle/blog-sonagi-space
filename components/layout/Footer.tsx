@@ -70,6 +70,24 @@ export function Footer() {
               >
                 Design System
               </a>
+              <a
+                href="https://atelier.sonagi.space"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="민들레 아틀리에 쇼룸 (새 창으로 열림)"
+                className="inline-flex items-center min-h-11 transition-colors text-text-secondary hover:text-brand-primary-hover"
+              >
+                Atelier
+              </a>
+              <a
+                href="https://code.sonagi.space"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="코드 실습장 (새 창으로 열림)"
+                className="inline-flex items-center min-h-11 transition-colors text-text-secondary hover:text-brand-primary-hover"
+              >
+                Code
+              </a>
               <Link
                 href="/privacy"
                 className="inline-flex items-center min-h-11 transition-colors text-text-secondary hover:text-brand-primary-hover"
