@@ -97,7 +97,7 @@ export function PostList({ posts }: PostListProps) {
               <div className="hidden md:flex md:col-span-1 justify-end pr-2">
                 <ArrowUpRight
                   size={16}
-                  className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  className="mds-nudge group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   style={{ color: 'var(--mds-color-text-secondary)' }}
                 />
               </div>

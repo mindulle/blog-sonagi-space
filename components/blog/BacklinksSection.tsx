@@ -36,7 +36,7 @@ function BacklinkRow({ link }: { link: Backlink }) {
         </span>
         <ArrowUpRight
           size={14}
-          className="shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+          className="shrink-0 mds-nudge group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
           style={{ color: 'var(--mds-color-text-muted)' }}
           aria-hidden="true"
         />
@@ -81,9 +81,7 @@ export function BacklinksSection({
     <section
       className={embedded ? undefined : 'mt-12 pt-6 border-t-2'}
       style={
-        embedded
-          ? undefined
-          : { borderColor: 'var(--mds-color-text-primary)' }
+        embedded ? undefined : { borderColor: 'var(--mds-color-text-primary)' }
       }
     >
       {(!embedded || backlinks.length > 30) && (

@@ -109,7 +109,7 @@ export function NoteCard({ note }: { note: Note }) {
           <span>EXPLORE</span>
           <ArrowUpRight
             size={14}
-            className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            className="mds-nudge group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
           />
         </span>
       </div>

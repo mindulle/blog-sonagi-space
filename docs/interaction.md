@@ -18,6 +18,7 @@
 | 링크 밑줄   | hover · focus | 밑줄이 좌→우로             | 150ms ease-default | 벗어나면 즉시   |
 | 카드 부상   | hover         | 위로 4px                   | 250ms 골든스냅     | 벗어나면 원위치 |
 | 카드 누름   | active        | 위로 1px                   | 250ms 골든스냅     | 클릭 해제       |
+| 아이콘 너지 | hover         | 2px 대각 이동              | 250ms 골든스냅     | 벗어나면 즉시   |
 | 패널 페이드 | 상태 변화     | 불투명도 0→1, 아래에서 6px | 150ms ease-out     | 상태가 돌아가면 |
 | 스크롤 진입 | 화면 진입     | 불투명도 0→1, 아래에서 8px | 250ms ease-out     | 한 번만         |
 
@@ -37,12 +38,14 @@
 
 `app/globals.css`의 `@layer utilities`에 있다. 페이지에서 `transition-*`을 직접 쓰지 않고 이 클래스를 쓴다.
 
-| 클래스        | 쓰임                                           |
-| ------------- | ---------------------------------------------- |
-| `.mds-link`   | 링크 밑줄이 좌에서 그어진다                    |
-| `.mds-lift`   | 카드·행이 hover에서 4px, active에서 1px 뜬다   |
-| `.mds-fade`   | `data-state="out"`일 때 불투명도 0, 아래로 6px |
-| `.mds-reveal` | `data-visible="true"`가 되면 한 번 올라온다    |
+| 클래스        | 쓰임                                               |
+| ------------- | -------------------------------------------------- |
+| `.mds-link`   | 링크 밑줄이 좌에서 그어진다                        |
+| `.mds-lift`   | 카드·행이 hover에서 4px, active에서 1px 뜬다       |
+| `.mds-nudge`  | 아이콘이 hover에서 2px 이동한다 (`translate` 전환) |
+| `.mds-state`  | 상태가 바뀔 때 회전한다 (`rotate` 전환, 열림/닫힘) |
+| `.mds-fade`   | `data-state="out"`일 때 불투명도 0, 아래로 6px     |
+| `.mds-reveal` | `data-visible="true"`가 되면 한 번 올라온다        |
 
 ### 변수로 덮어쓰기
 
@@ -85,4 +88,5 @@
 
 - `probe_page(url, as_json=True)`로 대비·탭 타깃·글자 크기를 수치로 확인
 - 움직임 비교는 `demo.sonagi.space/motion/?c=...&d=...`
-- 판정은 `sonagi-graph`의 `visual_consistency` 크리틱. 골든스냅 정본은 위 표의 값
+- 모션 일관성은 `mcp-gateway/motion_report.py <url>`로 잰다. 100·150·250ms, 세 커브, 역할별 시간·커브 드리프트를 결정론적으로 채점한다. 여러 라우트는 `--consistency-only <url...>`
+- 크리틱 판정은 `sonagi-graph`의 `visual_consistency`에 모션 하나씩 넘겨 참고한다(묶음 입력은 판정이 흔들린다). 골든스냅 정본은 위 표의 값

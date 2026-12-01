@@ -24,7 +24,7 @@ export function HerbariumSeal({
       strokeWidth={2}
       strokeLinecap="round"
       strokeLinejoin="round"
-      className={`inline-block select-none pointer-events-none transition-transform ${className}`}
+      className={`inline-block select-none pointer-events-none ${className}`}
       style={{
         color: 'var(--color-brand-primary)',
         opacity: 0.85,
