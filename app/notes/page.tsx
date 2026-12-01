@@ -35,7 +35,7 @@ export default async function NotesPage({
                 <GrowthGlyph stage="pappus" size={36} className="shrink-0" />
                 <Link
                   href="/notes/The-Gardener"
-                  className="text-xs font-mono font-semibold hover:underline inline-flex items-center min-h-11 gap-1.5 transition-colors"
+                  className="text-xs font-mono font-semibold mds-link inline-flex items-center min-h-11 gap-1.5 transition-colors"
                   style={{ color: 'var(--mds-color-brand-primary-hover)' }}
                 >
                   <span>[[The Gardener]]: 정원사의 사유</span>

@@ -245,7 +245,7 @@ export default function ProjectsPage() {
                   href={audit.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="hover:underline"
+                  className="mds-link"
                   style={{ color: 'var(--mds-color-text-primary)' }}
                 >
                   {audit.title}
@@ -316,7 +316,7 @@ export default function ProjectsPage() {
                   href={system.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex min-h-11 items-center hover:underline"
+                  className="inline-flex min-h-11 items-center mds-link"
                   style={{ color: 'var(--mds-color-text-primary)' }}
                 >
                   {system.name}

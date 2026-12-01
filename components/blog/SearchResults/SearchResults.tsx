@@ -122,7 +122,7 @@ export function SearchResults({
             <Link
               key={post.slug}
               href={href}
-              className="group block border-b py-6 transition-colors hover:bg-[var(--mds-color-bg-surface)] px-2 -mx-2 select-text"
+              className="group block border-b py-6 transition-colors hover:bg-[var(--mds-color-bg-surface)] px-2 -mx-2 mds-link select-text"
               style={{
                 borderColor: 'var(--mds-color-border-subtle)',
                 textDecoration: 'none',
@@ -159,7 +159,7 @@ export function SearchResults({
 
                 <div className="md:col-span-8">
                   <h2
-                    className="text-lg sm:text-xl font-bold font-serif tracking-tight keep-all group-hover:underline"
+                    className="text-lg sm:text-xl font-bold font-serif tracking-tight keep-all"
                     style={{ color: 'var(--mds-color-text-primary)' }}
                   >
                     {renderHighlightedText(post.title, query)}
