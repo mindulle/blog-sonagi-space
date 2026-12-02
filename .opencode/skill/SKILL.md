@@ -24,7 +24,7 @@
 ## 4. 디지털 정원 (Digital Garden) 아키텍처 연동 원칙
 
 - 위키(`llm-wiki`) 관련 컴포넌트를 작업할 때는, 데이터가 존재하지 않거나 로딩에 실패할 경우를 대비하여 항상 **Fallback(방어 로직)**을 구현하세요.
-- `public/note-summaries.json` 및 `public/wiki-graph.json`은 빌드 타임 혹은 외부 시스템에서 주입되는 정적 데이터이므로, 클라이언트 렌더링(CSR) 시 타이밍 이슈나 데이터 부재를 고려하여 설계해야 합니다.
+- `public/note-summaries.json`과 `public/blog-graph.json`은 클라이언트가 읽는 정적 데이터입니다. `data/wiki-graph.json`은 빌드 입력일 뿐 배포되지 않습니다. 클라이언트 렌더링(CSR) 시 타이밍 이슈와 데이터 부재를 고려해 Fallback을 두세요.
 
 ## 5. 위키 호버 팝오버(Hover Popover) 컴포넌트 개발 원칙
 
