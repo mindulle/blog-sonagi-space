@@ -1,7 +1,9 @@
 {
   "source": "wiki-graph.json",
-  "generatedAt": "2026-12-02T02:19:36.613Z",
-  "budgets": { "nodes": 120, "neighborsPerNote": 8 },
+  "budgets": {
+    "nodes": 120,
+    "neighborsPerNote": 8
+  },
   "nodes": [
     {
       "id": "Component-Handoff-Pipeline",
@@ -138,12 +140,18 @@
       "source": "logo-form-generation-methodology",
       "target": "sonagi-design-system"
     },
-    { "source": "Sonagi_Brand_Decision_Log", "target": "sonagi-design-system" },
+    {
+      "source": "Sonagi_Brand_Decision_Log",
+      "target": "sonagi-design-system"
+    },
     {
       "source": "design-system-shape-color-semantics",
       "target": "sonagi-design-system"
     },
-    { "source": "sonagi-design-system-blog", "target": "sonagi-design-system" },
+    {
+      "source": "sonagi-design-system-blog",
+      "target": "sonagi-design-system"
+    },
     {
       "source": "sonagi-design-system-blog",
       "target": "design-system-shape-color-semantics"
@@ -152,6 +160,9 @@
       "source": "The-Gardener",
       "target": "design-system-shape-color-semantics"
     },
-    { "source": "The-Gardener", "target": "sonagi-design-system-blog" }
+    {
+      "source": "The-Gardener",
+      "target": "sonagi-design-system-blog"
+    }
   ]
 }

@@ -170,13 +170,12 @@ for (const note of blogNotes) {
 
 const output = {
   source: 'wiki-graph.json',
-  generatedAt: new Date().toISOString(),
   budgets: { nodes: NODE_BUDGET, neighborsPerNote: NEIGHBOR_BUDGET },
   nodes: [...kept.values()],
   links: finalLinks,
 };
 
-fs.writeFileSync(OUT_FILE, JSON.stringify(output), 'utf8');
+fs.writeFileSync(OUT_FILE, JSON.stringify(output, null, 2) + '\n', 'utf8');
 console.log(
   `✅ blog-graph.json: ${output.nodes.length} nodes, ${output.links.length} links ` +
     `(${blogNotes.length} notes, ${Math.round(
