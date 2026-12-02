@@ -113,10 +113,14 @@ interface GraphData {
   links: Array<{ source: string | GraphNode; target: string | GraphNode }>;
 }
 
+const GRAPH_NODE_BUDGET = 60;
+
 let cachedGardenGraphPromise: Promise<GraphData> | null = null;
 function fetchGardenGraph(): Promise<GraphData> {
   if (!cachedGardenGraphPromise) {
-    cachedGardenGraphPromise = fetch('/wiki-graph.json')
+    // 전체 볼트(wiki-graph.json)가 아니라 발행 노트 + 1-hop으로 접은 지도만 읽는다.
+    // 규칙: docs/graph.md
+    cachedGardenGraphPromise = fetch('/blog-graph.json')
       .then((res) => {
         if (!res.ok) throw new Error('Failed to fetch graph');
         return res.json();
@@ -142,6 +146,7 @@ export function NotesGarden({
   const [selectedDomain, setSelectedDomain] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [showGraph, setShowGraph] = useState(false);
+  const [graphExpanded, setGraphExpanded] = useState(false);
   const [graphData, setGraphData] = useState<GraphData | null>(null);
   const graphLoading = showGraph && !graphData;
 
@@ -293,6 +298,50 @@ export function NotesGarden({
     selectedDomain,
     searchQuery,
   ]);
+
+  // 노출 예산: 기본 60노드. 넘으면 확장 버튼으로 연다. (docs/graph.md)
+  const visibleGraphData = useMemo(() => {
+    if (!filteredGraphData) return null;
+    if (graphExpanded || filteredGraphData.nodes.length <= GRAPH_NODE_BUDGET) {
+      return filteredGraphData;
+    }
+
+    const idOf = (value: string | GraphNode) =>
+      typeof value === 'object' ? value.id : value;
+    const degree = new Map<string, number>();
+    for (const link of filteredGraphData.links) {
+      const source = idOf(link.source);
+      const target = idOf(link.target);
+      degree.set(source, (degree.get(source) || 0) + 1);
+      degree.set(target, (degree.get(target) || 0) + 1);
+    }
+
+    // 발행 노트(hiddenNeighbors 보유)는 예산과 무관하게 항상 남긴다.
+    const anchors = new Set(
+      filteredGraphData.nodes
+        .filter(
+          (node) =>
+            (node as GraphNode & { hiddenNeighbors?: number })
+              .hiddenNeighbors !== undefined
+        )
+        .map((node) => node.id)
+    );
+    const ranked = [...filteredGraphData.nodes].sort(
+      (a, b) => (degree.get(b.id) || 0) - (degree.get(a.id) || 0)
+    );
+    const keep = new Set<string>(anchors);
+    for (const node of ranked) {
+      if (keep.size >= GRAPH_NODE_BUDGET) break;
+      keep.add(node.id);
+    }
+
+    return {
+      nodes: filteredGraphData.nodes.filter((node) => keep.has(node.id)),
+      links: filteredGraphData.links.filter(
+        (link) => keep.has(idOf(link.source)) && keep.has(idOf(link.target))
+      ),
+    };
+  }, [filteredGraphData, graphExpanded]);
 
   return (
     <div className="space-y-4 font-mono">
@@ -516,13 +565,28 @@ export function NotesGarden({
             >
               GRAPH PLATE 01 • RHIZOME MESH
             </span>
-            <span className="tabular-nums">
-              {filteredGraphData
-                ? `${filteredGraphData.nodes.length} NODES · ${filteredGraphData.links.length} LINKS`
-                : 'LOADING...'}
-            </span>
+            <div className="flex items-center gap-3 tabular-nums">
+              <span>
+                {visibleGraphData
+                  ? `${visibleGraphData.nodes.length} NODES · ${visibleGraphData.links.length} LINKS`
+                  : 'LOADING...'}
+              </span>
+              {filteredGraphData &&
+                filteredGraphData.nodes.length > GRAPH_NODE_BUDGET && (
+                  <button
+                    type="button"
+                    onClick={() => setGraphExpanded((prev) => !prev)}
+                    className="underline hover:opacity-80"
+                    style={{ color: 'var(--mds-color-brand-primary)' }}
+                  >
+                    {graphExpanded
+                      ? '접기'
+                      : `확장 ${filteredGraphData.nodes.length}`}
+                  </button>
+                )}
+            </div>
           </div>
-          {graphLoading || !filteredGraphData ? (
+          {graphLoading || !visibleGraphData ? (
             <div
               className="h-[240px] flex items-center justify-center text-xs"
               style={{ color: 'var(--mds-color-text-muted)' }}
@@ -531,7 +595,7 @@ export function NotesGarden({
             </div>
           ) : (
             <div className="h-[220px] sm:h-[280px] w-full">
-              <WikiGraph data={filteredGraphData} height={280} />
+              <WikiGraph data={visibleGraphData} height={280} />
             </div>
           )}
         </section>
