@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from 'react';
 import { useTheme } from 'next-themes';
+import { Moon, Sun } from 'lucide-react';
 
 /**
  * 지면 판본 토글. 버튼 상자가 아니라 모노 텍스트 한 줄이다.
@@ -26,12 +27,14 @@ export function ThemeToggle({ className = '' }: { className?: string }) {
       onClick={toggle}
       aria-pressed={mounted ? isNight : undefined}
       aria-label={isNight ? '주간판으로 전환' : '야간판으로 전환'}
-      className={`inline-flex items-center min-h-11 font-mono text-xs uppercase tracking-widest bg-transparent border-0 p-0 cursor-pointer transition-colors text-text-secondary hover:text-text-primary ${className}`}
+      className={`inline-flex items-center justify-center min-h-11 min-w-11 font-mono text-xs uppercase tracking-widest bg-transparent border-0 p-0 cursor-pointer transition-colors text-text-secondary hover:text-text-primary ${className}`}
     >
-      {mounted && isNight ? '주간판' : '야간판'}
-      <span className="hidden sm:inline">
-        {' '}
-        · {mounted && isNight ? 'Day' : 'Night'}
+      <span className="hidden md:inline">
+        {mounted && isNight ? '주간판' : '야간판'} ·{' '}
+        {mounted && isNight ? 'Day' : 'Night'}
+      </span>
+      <span className="md:hidden" aria-hidden="true">
+        {mounted && isNight ? <Sun size={18} /> : <Moon size={18} />}
       </span>
     </button>
   );
