@@ -1,18 +1,15 @@
 'use client';
-import { Button } from '@mindulle/ui';
 
 import { useSyncExternalStore } from 'react';
-import { Moon, Sun, Monitor } from 'lucide-react';
 import { useTheme } from 'next-themes';
 
-const LABELS: Record<string, string> = {
-  light: '라이트',
-  dark: '다크',
-  system: '시스템',
-};
-
+/**
+ * 지면 판본 토글. 버튼 상자가 아니라 모노 텍스트 한 줄이다.
+ * 디자인 시스템의 NightEditionToggle 패턴을 따른다.
+ * 상태는 라이트/다크 2단 — '시스템'은 판본 개념이 아니라 두지 않는다.
+ */
 export function ThemeToggle({ className = '' }: { className?: string }) {
-  const { theme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
 
   const mounted = useSyncExternalStore(
     () => () => {},
@@ -20,34 +17,22 @@ export function ThemeToggle({ className = '' }: { className?: string }) {
     () => false
   );
 
-  if (!mounted) {
-    return <div className="w-11 h-11" aria-hidden="true" />;
-  }
-
-  const cycleTheme = () => {
-    if (theme === 'light') setTheme('dark');
-    else if (theme === 'dark') setTheme('system');
-    else setTheme('light');
-  };
-
-  const current = theme && LABELS[theme] ? LABELS[theme] : LABELS.system;
-
-  const getIcon = () => {
-    if (theme === 'light') return <Sun className="w-5 h-5" />;
-    if (theme === 'dark') return <Moon className="w-5 h-5" />;
-    return <Monitor className="w-5 h-5" />;
-  };
+  const isNight = resolvedTheme === 'dark';
+  const toggle = () => setTheme(isNight ? 'light' : 'dark');
 
   return (
-    <Button
-      variant="secondary"
-      size="sm"
-      onClick={cycleTheme}
-      aria-label={`테마 전환 (현재: ${current})`}
-      title={`테마: ${current}`}
-      className={`min-w-11 min-h-11 w-11 h-11 !p-0 flex items-center justify-center bg-transparent border-transparent text-text-secondary hover:text-text-primary mds-nudge hover:-translate-y-0.5 ${className}`}
+    <button
+      type="button"
+      onClick={toggle}
+      aria-pressed={mounted ? isNight : undefined}
+      aria-label={isNight ? '주간판으로 전환' : '야간판으로 전환'}
+      className={`inline-flex items-center min-h-11 font-mono text-xs uppercase tracking-widest bg-transparent border-0 p-0 cursor-pointer transition-colors text-text-secondary hover:text-text-primary ${className}`}
     >
-      {getIcon()}
-    </Button>
+      {mounted
+        ? isNight
+          ? '주간판 · Day'
+          : '야간판 · Night'
+        : '지면 · Edition'}
+    </button>
   );
 }

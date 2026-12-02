@@ -196,7 +196,7 @@ export function Header() {
                 className="font-mono text-xs uppercase tracking-widest"
                 style={{ color: 'var(--mds-color-text-muted)' }}
               >
-                테마 · Theme
+                지면 · Edition
               </span>
               <ThemeToggle />
             </div>
