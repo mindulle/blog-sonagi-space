@@ -340,19 +340,26 @@ export function WikiGraph({
   useEffect(() => {
     // 물리 엔진(d3-force) 거리 및 반발력 튜닝
     if (fgRef.current && !isLocal) {
-      // 그룹별 군집(Clustering)을 위한 가상의 중력점 좌표
+      // 그룹별 군집(Clustering)을 위한 가상의 중력점 좌표.
+      // 캔버스 크기에 비례해야 작은 지도(16~60노드)에서 노드가 밖으로 밀려나지 않는다.
+      const spreadX = Math.max(60, dimensions.width * 0.28);
+      const spreadY = Math.max(40, dimensions.height * 0.26);
       const clusterCenters: Record<string, { x: number; y: number }> = {
-        frontend: { x: -300, y: -200 },
-        backend: { x: 300, y: -200 },
-        design: { x: -300, y: 200 },
-        'ai-ml': { x: 300, y: 200 },
+        frontend: { x: -spreadX, y: -spreadY },
+        backend: { x: spreadX, y: -spreadY },
+        design: { x: -spreadX, y: spreadY },
+        'ai-ml': { x: spreadX, y: spreadY },
         cs: { x: 0, y: 0 },
-        management: { x: 0, y: 300 },
-        etc: { x: 0, y: -300 },
+        management: { x: 0, y: spreadY },
+        etc: { x: 0, y: -spreadY },
         orphan: { x: 0, y: 0 },
       };
 
-      const chargeStrength = Math.min(-250, data.nodes.length * -15);
+      // 노드 예산(60~120)에 맞춘 반발력. 전체 볼트(2만 노드) 기준 값을 쓰지 않는다.
+      const chargeStrength = -Math.min(
+        700,
+        Math.max(180, data.nodes.length * 12)
+      );
       fgRef.current.d3Force('charge')?.strength(chargeStrength);
       fgRef.current.d3Force('link')?.distance(80);
 
@@ -378,6 +385,23 @@ export function WikiGraph({
           })
           .strength(0.05)
       );
+
+      // 작은 지도(60~120노드)는 고립 노드가 가장자리로 흩어진다.
+      // 링 위에 앉혀야 도판처럼 읽힌다.
+      if (data.nodes.length <= 80) {
+        fgRef.current.d3Force(
+          'radial',
+          d3
+            .forceRadial(
+              Math.min(dimensions.width, dimensions.height) * 0.42,
+              0,
+              0
+            )
+            .strength(0.22)
+        );
+      } else {
+        fgRef.current.d3Force('radial', null);
+      }
     } else if (fgRef.current && isLocal) {
       // 로컬 뷰: 물리적 충돌 방지 및 넉넉한 반발력과 링크 거리 적용
       fgRef.current.d3Force('charge')?.strength(-500);
@@ -388,7 +412,7 @@ export function WikiGraph({
       );
       fgRef.current.d3ReheatSimulation();
     }
-  }, [isLocal, data]);
+  }, [isLocal, data, dimensions.width, dimensions.height]);
 
   return (
     <div
@@ -413,6 +437,7 @@ export function WikiGraph({
           nodeRelSize={3}
           warmupTicks={50}
           cooldownTicks={100}
+          onEngineStop={() => fgRef.current?.zoomToFit(400, 32)}
           nodeCanvasObject={drawBotanicalNode}
           nodeCanvasObjectMode={() => 'replace'}
           linkCanvasObject={drawRhizomeLink}
@@ -442,41 +467,41 @@ export function WikiGraph({
       >
         {hoverNode && hoverNode.group !== 'dummy' && (
           <>
-          <div className="flex items-center gap-2 mb-2">
-            <span
-              className="px-2 py-0.5 text-xs font-semibold rounded-full"
-              style={{
-                backgroundColor: 'var(--mds-color-bg-base)',
-                color: 'var(--mds-color-text-secondary)',
-                border: '1px solid var(--mds-color-border-default)',
-              }}
+            <div className="flex items-center gap-2 mb-2">
+              <span
+                className="px-2 py-0.5 text-xs font-semibold rounded-full"
+                style={{
+                  backgroundColor: 'var(--mds-color-bg-base)',
+                  color: 'var(--mds-color-text-secondary)',
+                  border: '1px solid var(--mds-color-border-default)',
+                }}
+              >
+                {hoverNode.group || 'note'}
+              </span>
+              <span
+                className="text-xs font-medium"
+                style={{
+                  color:
+                    hoverNode.visibility === 'public'
+                      ? 'var(--mds-color-state-success)'
+                      : 'var(--mds-color-state-warning)',
+                }}
+              >
+                {hoverNode.visibility === 'public' ? 'Published' : 'Private'}
+              </span>
+            </div>
+            <h4
+              className="text-sm font-bold mb-1 line-clamp-2"
+              style={{ color: 'var(--mds-color-text-primary)' }}
             >
-              {hoverNode.group || 'note'}
-            </span>
-            <span
-              className="text-xs font-medium"
-              style={{
-                color:
-                  hoverNode.visibility === 'public'
-                    ? 'var(--mds-color-state-success)'
-                    : 'var(--mds-color-state-warning)',
-              }}
+              {hoverNode.title}
+            </h4>
+            <p
+              className="text-xs line-clamp-3 leading-relaxed"
+              style={{ color: 'var(--mds-color-text-secondary)' }}
             >
-              {hoverNode.visibility === 'public' ? 'Published' : 'Private'}
-            </span>
-          </div>
-          <h4
-            className="text-sm font-bold mb-1 line-clamp-2"
-            style={{ color: 'var(--mds-color-text-primary)' }}
-          >
-            {hoverNode.title}
-          </h4>
-          <p
-            className="text-xs line-clamp-3 leading-relaxed"
-            style={{ color: 'var(--mds-color-text-secondary)' }}
-          >
-            {hoverNode.summary || 'Summary not available.'}
-          </p>
+              {hoverNode.summary || 'Summary not available.'}
+            </p>
           </>
         )}
       </div>
