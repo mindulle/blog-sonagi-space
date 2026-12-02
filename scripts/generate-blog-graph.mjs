@@ -4,7 +4,7 @@ import { fileURLToPath } from 'url';
 import matter from 'gray-matter';
 
 /**
- * build/wiki-graph.json (전체 볼트 동결 자산)에서 블로그 지면에 필요한 부분만 뽑아
+ * data/wiki-graph.json (전체 볼트 동결 자산)에서 블로그 지면에 필요한 부분만 뽑아
  * public/blog-graph.json 을 만든다.
  *
  * 규칙은 docs/graph.md 참조.
@@ -17,7 +17,7 @@ import matter from 'gray-matter';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const NOTES_DIR = path.join(ROOT, 'content/notes');
-const GRAPH_FILE = path.join(ROOT, 'public/wiki-graph.json');
+const GRAPH_FILE = path.join(ROOT, 'data/wiki-graph.json');
 const OUT_FILE = path.join(ROOT, 'public/blog-graph.json');
 
 const NEIGHBOR_BUDGET = 8;

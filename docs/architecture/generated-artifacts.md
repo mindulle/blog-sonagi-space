@@ -9,11 +9,13 @@
 
 `package.json` 의 `prebuild` / `build` 가 아래 3개 스크립트를 순서대로 실행한다.
 
-| 스크립트                         | 입력                                                    | 출력                                   | Git 추적                               |
-| -------------------------------- | ------------------------------------------------------- | -------------------------------------- | -------------------------------------- |
-| `scripts/generate-backlinks.mjs` | `content/notes/`                                        | `lib/generated/backlinks.json`         | ❌ (`.gitignore` 의 `/lib/generated/`) |
-| `scripts/generate-summaries.mjs` | `content/notes/`                                        | `public/note-summaries.json`           | ✅                                     |
-| `scripts/enrich-graph.mjs`       | `public/wiki-graph.json` + `public/note-summaries.json` | `public/wiki-graph.json` (제자리 변형) | ✅                                     |
+| 스크립트                          | 입력                                                  | 출력                                    | Git 추적                               |
+| --------------------------------- | ----------------------------------------------------- | --------------------------------------- | -------------------------------------- |
+| `scripts/generate-backlinks.mjs`  | `content/notes/`                                      | `lib/generated/backlinks.json`          | ❌ (`.gitignore` 의 `/lib/generated/`) |
+| `scripts/generate-summaries.mjs`  | `content/notes/`                                      | `public/note-summaries.json`            | ✅                                     |
+| `scripts/generate-graph.mjs`      | `content/notes/` + `data/wiki-graph.json`             | `data/wiki-graph.json` (노트 노드 추가) | ✅                                     |
+| `scripts/enrich-graph.mjs`        | `data/wiki-graph.json` + `public/note-summaries.json` | `data/wiki-graph.json` (제자리 변형)    | ✅                                     |
+| `scripts/generate-blog-graph.mjs` | `data/wiki-graph.json` + `content/notes/`             | `public/blog-graph.json`                | ✅                                     |
 
 `lib/notes.ts` 의 `getAllNotes()` 는 디스크의 `.md` 가 아니라 `public/note-summaries.json` 을 읽는다.
 따라서 요약 JSON 이 낡으면 사이트 전체가 낡은 목록을 보여준다.
@@ -43,14 +45,16 @@ category, coverImage, series, seriesOrder
 
 ---
 
-## 2. ⚠️ `public/wiki-graph.json` — 동결 자산 (재현 불가)
+## 2. ⚠️ `data/wiki-graph.json` — 동결 자산 (재현 불가)
+
+`data/`는 `public/`이 아니므로 배포되지 않는다. 빌드 입력으로만 쓴다.
 
 | 항목       | 값                                                                                                    |
 | ---------- | ----------------------------------------------------------------------------------------------------- |
-| 크기       | 약 7.7 MB                                                                                             |
-| 내용       | `nodes` 21,355 / `links` 28,070                                                                       |
+| 크기       | 약 8 MB                                                                                               |
+| 내용       | `nodes` 21,376 / `links` 28,084                                                                       |
 | 출처       | `llm-wiki` 위키 전체를 그래프화한 것 (노드 예: `{"id":"Welcome","title":"Welcome to llm-wiki", ...}`) |
-| 소비처     | `components/blog/LocalGraph.tsx` — `fetch('/wiki-graph.json')`                                        |
+| 소비처     | `scripts/generate-blog-graph.mjs` — `public/blog-graph.json`(발행 노트 + 1-hop) 생성                  |
 | **생성기** | **없음**                                                                                              |
 
 **이 파일을 생성하는 스크립트는 이 레포에 존재하지 않는다.**
@@ -76,13 +80,13 @@ git 에 커밋된 파일에는 정상 분류가 남아 있었지만 Vercel 은 �
 배포했다. 즉 **프로덕션 그래프는 클러스터링이 사라진 상태였다.**
 
 현재는 `else if (!node.group)` 으로 바꿔 기존 분류를 보존한다.
-검증: `node scripts/enrich-graph.mjs` 실행 후 `git diff public/wiki-graph.json` 이 비어야 한다.
+검증: `node scripts/enrich-graph.mjs` 실행 후 `git diff data/wiki-graph.json` 이 비어야 한다.
 
 ### 그래서 지켜야 할 것
 
-- **삭제하지 말 것.** 지우면 "지식 연결망"(LocalGraph) 기능을 복구할 수 없다.
+- **삭제하지 말 것.** 지우면 `public/blog-graph.json`을 만들 수 없고, 지식 지도를 복구할 수 없다.
 - `enrich-graph.mjs` 를 수정할 때 **기존 `group` 을 덮어쓰지 말 것.** 이 파일은 동결 자산이다.
-- 현재 노드 21,355개는 대부분 `content/notes/` 에 실체가 없는 위키 문서다.
+- 현재 노드 21,376개는 대부분 `content/notes/` 에 실체가 없는 위키 문서다.
   즉 그래프는 **존재하지 않는 노트들의 연결망**을 그리고 있다.
 - 근본 해결은 위키 승격 파이프라인(`scripts/migrate-notes.mjs`)을 실제로 가동시켜
   `content/notes/` 를 채우고, 그 시점에 **그래프 생성기를 함께 작성**하는 것이다.

@@ -6,7 +6,7 @@ import matter from 'gray-matter';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const NOTES_DIR = path.join(ROOT, 'content/notes');
-const GRAPH_FILE = path.join(ROOT, 'public/wiki-graph.json');
+const GRAPH_FILE = path.join(ROOT, 'data/wiki-graph.json');
 
 const WIKILINK_REGEX = /\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g;
 
