@@ -28,11 +28,11 @@ export function ThemeToggle({ className = '' }: { className?: string }) {
       aria-label={isNight ? '주간판으로 전환' : '야간판으로 전환'}
       className={`inline-flex items-center min-h-11 font-mono text-xs uppercase tracking-widest bg-transparent border-0 p-0 cursor-pointer transition-colors text-text-secondary hover:text-text-primary ${className}`}
     >
-      {mounted
-        ? isNight
-          ? '주간판 · Day'
-          : '야간판 · Night'
-        : '지면 · Edition'}
+      {mounted && isNight ? '주간판' : '야간판'}
+      <span className="hidden sm:inline">
+        {' '}
+        · {mounted && isNight ? 'Day' : 'Night'}
+      </span>
     </button>
   );
 }

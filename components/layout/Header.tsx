@@ -83,7 +83,10 @@ export function Header() {
   );
 
   const mobileActions = (
-    <div className="flex items-center gap-2">{searchButton}</div>
+    <div className="flex items-center gap-2">
+      {searchButton}
+      <ThemeToggle />
+    </div>
   );
 
   const desktopNav = (
@@ -187,26 +190,7 @@ export function Header() {
             })}
           </nav>
 
-          <div className="px-5 pb-5">
-            <div
-              className="flex items-center justify-between border-t pt-4"
-              style={{ borderColor: 'var(--mds-color-border-subtle)' }}
-            >
-              <span
-                className="font-mono text-xs uppercase tracking-widest"
-                style={{ color: 'var(--mds-color-text-muted)' }}
-              >
-                지면 · Edition
-              </span>
-              <ThemeToggle />
-            </div>
-            <p
-              className="mt-4 font-mono text-xs uppercase tracking-widest"
-              style={{ color: 'var(--mds-color-text-muted)' }}
-            >
-              MINDULLE GARDEN · DIGITAL EDITION
-            </p>
-          </div>
+          <div className="h-2" aria-hidden="true" />
         </div>
       </div>
     </>
