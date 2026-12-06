@@ -96,5 +96,40 @@ This is the second paragraph.
       expect(note?.content).toContain('<h1');
       expect(note?.content).toContain('Hello');
     });
+    it('normalizes unquoted YAML dates to YYYY-MM-DD strings', () => {
+      vi.mocked(fs.readFileSync).mockReturnValue(`---
+title: "Dated Note"
+created: 2026-08-29
+publishedDate: 2026-09-01
+status: sapling
+published: true
+---
+# Dated
+Body paragraph.
+      `);
+
+      const note = getNoteBySlug('dated-note');
+      expect(note).not.toBeNull();
+      expect(note?.created).toBe('2026-08-29');
+      expect(note?.publishedDate).toBe('2026-09-01');
+      // React child 로 넘길 수 있도록 항상 문자열이어야 한다.
+      expect(typeof note?.created).toBe('string');
+      expect(typeof note?.publishedDate).toBe('string');
+    });
+
+    it('uses the frontmatter excerpt when provided', () => {
+      vi.mocked(fs.readFileSync).mockReturnValue(`---
+title: "Deck Note"
+excerpt: "직접 쓴 리드문입니다."
+published: true
+---
+# Deck Note
+
+본문 첫 단락입니다.
+      `);
+
+      const note = getNoteBySlug('deck-note');
+      expect(note?.excerpt).toBe('직접 쓴 리드문입니다.');
+    });
   });
 });

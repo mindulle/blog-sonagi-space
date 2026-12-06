@@ -115,7 +115,7 @@ export function WikiLinkPreview({ children, slug, href, fetchNote }: Props) {
       <span
         role="tooltip"
         aria-hidden={!visible}
-        className="absolute z-[500] bottom-full mb-2 left-1/2 -translate-x-1/2 w-80 pointer-events-none"
+        className="fixed inset-x-4 bottom-4 z-[500] w-auto pointer-events-none sm:absolute sm:inset-x-auto sm:bottom-full sm:left-1/2 sm:mb-2 sm:w-80 sm:-translate-x-1/2"
       >
         <span
           data-state={visible ? 'in' : 'out'}

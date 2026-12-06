@@ -15,7 +15,7 @@ import { RevealSection } from '@/components/common';
 
 import { extractHeadings } from '@/lib/headings';
 import { getSeriesContext } from '@/lib/series';
-import { getAllNotes, type NoteWithContent } from '@/lib/notes';
+import { getAllNotes, type NoteWithContent, shouldShowDeck } from '@/lib/notes';
 
 interface UnifiedDetailProps {
   note: NoteWithContent;
@@ -54,9 +54,14 @@ export function UnifiedDetail({
   const wordCount = note.rawContent.trim().split(/\s+/).filter(Boolean).length;
   const readingMinutes = Math.max(1, Math.ceil(wordCount / 220));
   const displayDate = note.publishedDate || note.created;
-  const showDeck = Boolean(
-    note.excerpt && note.excerpt.trim() !== note.title.trim()
-  );
+
+  // 리드문(Deck) 중복 방지:
+  // 대부분의 노트는 본문 첫 단락에서 excerpt를 추출하므로, 그대로 노출하면
+  // 제목 아래 이탤릭 리드문과 드롭캡 첫 문단이 같은 문장을 두 번 읽힌다.
+  // 첫 본문 단락과 사실상 같은 문장이면 리드를 숨기고 본문만 남긴다.
+  const showDeck =
+    note.excerpt.trim() !== note.title.trim() &&
+    shouldShowDeck(note.excerpt, note.rawContent);
 
   return (
     <>
@@ -200,60 +205,60 @@ export function UnifiedDetail({
 
         {relatedNotes.length > 0 && (
           <RevealSection>
-          <section
-            className="mt-12 pt-6 border-t-2"
-            style={{ borderColor: 'var(--mds-color-text-primary)' }}
-          >
-            <h3
-              className="font-mono text-xs font-bold uppercase mb-4"
-              style={{
-                color: 'var(--mds-color-brand-primary-hover)',
-                letterSpacing: '0.18em',
-              }}
+            <section
+              className="mt-12 pt-6 border-t-2"
+              style={{ borderColor: 'var(--mds-color-text-primary)' }}
             >
-              FURTHER READING • 관련 기록
-            </h3>
-            <div
-              className="divide-y border-t border-b"
-              style={{ borderColor: 'var(--mds-color-border-subtle)' }}
-            >
-              {relatedNotes.map((rel) => (
-                <Link
-                  key={rel.slug}
-                  href={
-                    isBlogView && rel.published
-                      ? `/notes/${rel.slug}`
-                      : `/notes/${rel.slug}`
-                  }
-                  className="group flex items-baseline justify-between gap-4 py-3.5 transition-colors hover:bg-bg-surface px-2 -mx-2 mds-link"
-                  style={{ borderColor: 'var(--mds-color-border-subtle)' }}
-                >
-                  <span
-                    className="font-bold text-base group-hover:text-brand-primary transition-colors"
-                    style={{
-                      color: 'var(--mds-color-text-primary)',
-                      fontFamily: 'var(--font-cinematic, serif)',
-                    }}
+              <h3
+                className="font-mono text-xs font-bold uppercase mb-4"
+                style={{
+                  color: 'var(--mds-color-brand-primary-hover)',
+                  letterSpacing: '0.18em',
+                }}
+              >
+                FURTHER READING • 관련 기록
+              </h3>
+              <div
+                className="divide-y border-t border-b"
+                style={{ borderColor: 'var(--mds-color-border-subtle)' }}
+              >
+                {relatedNotes.map((rel) => (
+                  <Link
+                    key={rel.slug}
+                    href={
+                      isBlogView && rel.published
+                        ? `/notes/${rel.slug}`
+                        : `/notes/${rel.slug}`
+                    }
+                    className="group flex items-baseline justify-between gap-4 py-3.5 transition-colors hover:bg-bg-surface px-2 -mx-2 mds-link"
+                    style={{ borderColor: 'var(--mds-color-border-subtle)' }}
                   >
-                    {rel.title}
-                  </span>
-                  <span
-                    className="inline-flex items-center gap-1.5 font-mono text-xs shrink-0 uppercase"
-                    style={{
-                      color: 'var(--mds-color-text-secondary)',
-                      letterSpacing: '0.14em',
-                    }}
-                  >
-                    <span>{rel.category || 'note'}</span>
-                    <ArrowUpRight
-                      size={14}
-                      className="mds-nudge group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                    />
-                  </span>
-                </Link>
-              ))}
-            </div>
-          </section>
+                    <span
+                      className="font-bold text-base group-hover:text-brand-primary transition-colors"
+                      style={{
+                        color: 'var(--mds-color-text-primary)',
+                        fontFamily: 'var(--font-cinematic, serif)',
+                      }}
+                    >
+                      {rel.title}
+                    </span>
+                    <span
+                      className="inline-flex items-center gap-1.5 font-mono text-xs shrink-0 uppercase"
+                      style={{
+                        color: 'var(--mds-color-text-secondary)',
+                        letterSpacing: '0.14em',
+                      }}
+                    >
+                      <span>{rel.category || 'note'}</span>
+                      <ArrowUpRight
+                        size={14}
+                        className="mds-nudge group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      />
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </section>
           </RevealSection>
         )}
 

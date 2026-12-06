@@ -10,9 +10,26 @@ import { GrowthGlyph } from '@/components/blog/GrowthGlyph';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Engineering Audits • 민들레 정원',
+  // 글로벌 공유(99designs/Upwork) 대상 지면이므로 템플릿의 한글 접미사를 붙이지 않는다.
+  title: { absolute: 'Engineering Audits — Mindulle Garden' },
   description:
-    '세 건의 결함 진단 기록. 재현, 수정, 검증 게이트까지 공개된 엔지니어링 감사 아카이브.',
+    'Three defect diagnoses, published in full: reproduction, fix diff, and the verification gate that passed.',
+  alternates: { canonical: '/projects' },
+  openGraph: {
+    type: 'website',
+    locale: 'en_US',
+    url: '/projects',
+    siteName: 'Mindulle Garden',
+    title: 'Engineering Audits — Mindulle Garden',
+    description:
+      'Three defect diagnoses, published in full: reproduction, fix diff, and the verification gate that passed.',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Engineering Audits — Mindulle Garden',
+    description:
+      'Three defect diagnoses, published in full: reproduction, fix diff, and the verification gate that passed.',
+  },
 };
 
 const GATES = [
@@ -134,8 +151,8 @@ export default function ProjectsPage() {
       <EditorialPageHeader
         kicker="ENGINEERING AUDIT ARCHIVE"
         metaRight={`TOTAL ${AUDITS.length} AUDITS`}
-        title="감사는 기록으로 남는다"
-        description="다섯 개의 게이트를 통과한 기록만 공개합니다. 세 건 모두 재현 절차와 수정 diff, 통과 기록을 함께 남겼습니다."
+        title="What gets fixed, gets recorded"
+        description="Only work that clears five gates is published. Each case ships its reproduction, the fix diff, and the record that it passed."
         action={
           <div className="flex justify-end">
             <GrowthGlyph stage="rosette" size={34} />
@@ -154,7 +171,7 @@ export default function ProjectsPage() {
             className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 py-2 font-mono text-xs uppercase"
             style={{ ...MICRO, color: 'var(--mds-color-text-secondary)' }}
           >
-            <h2>THE GATE — 공개 전에 통과하는 다섯 규칙</h2>
+            <h2>THE GATE — five rules before anything ships</h2>
             <span className="tabular-nums">{GATES.length} RULES</span>
           </div>
 
@@ -197,7 +214,7 @@ export default function ProjectsPage() {
           className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 py-2 border-t-2 font-mono text-xs uppercase"
           style={SECTION_RULE}
         >
-          <h2>AUDITS — 서로 다른 세 가지 결함 클래스</h2>
+          <h2>AUDITS — three distinct defect classes</h2>
           <span className="tabular-nums">INDEX</span>
         </div>
 
@@ -286,7 +303,7 @@ export default function ProjectsPage() {
           className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 py-2 font-mono text-xs uppercase"
           style={{ ...MICRO, color: 'var(--mds-color-text-secondary)' }}
         >
-          <h2>SYSTEMS — 같은 방식으로 만든 것들</h2>
+          <h2>SYSTEMS — built the same way</h2>
           <span className="tabular-nums">{SYSTEMS.length}</span>
         </div>
 
@@ -349,71 +366,71 @@ export default function ProjectsPage() {
 
       {/* 그 밖 */}
       <RevealSection className="mt-6">
-      <section>
-        <div
-          className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 py-2 font-mono text-xs uppercase"
-          style={{ ...MICRO, color: 'var(--mds-color-text-secondary)' }}
-        >
-          <h2>ELSEWHERE</h2>
-          <span className="tabular-nums">{ELSEWHERE.length}</span>
-        </div>
+        <section>
+          <div
+            className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 py-2 font-mono text-xs uppercase"
+            style={{ ...MICRO, color: 'var(--mds-color-text-secondary)' }}
+          >
+            <h2>ELSEWHERE</h2>
+            <span className="tabular-nums">{ELSEWHERE.length}</span>
+          </div>
 
-        <ul className="grid gap-0">
-          {ELSEWHERE.map((item) => (
-            <li
-              key={item.no}
-              className="grid grid-cols-[2.5rem_1fr_auto] items-center gap-x-4 py-1 border-b"
-              style={{ borderColor: 'var(--mds-color-border-subtle)' }}
-            >
-              <span
-                className="font-mono text-xs tabular-nums"
-                style={{ color: 'var(--mds-color-text-muted)' }}
+          <ul className="grid gap-0">
+            {ELSEWHERE.map((item) => (
+              <li
+                key={item.no}
+                className="grid grid-cols-[2.5rem_1fr_auto] items-center gap-x-4 py-1 border-b"
+                style={{ borderColor: 'var(--mds-color-border-subtle)' }}
               >
-                {item.no}
-              </span>
-              <span className="keep-all">
                 <span
-                  className="font-serif text-base font-bold"
-                  style={{ color: 'var(--mds-color-text-primary)' }}
+                  className="font-mono text-xs tabular-nums"
+                  style={{ color: 'var(--mds-color-text-muted)' }}
                 >
-                  {item.name}
+                  {item.no}
                 </span>
-                <span
-                  className="ml-2 text-sm"
-                  style={{ color: 'var(--mds-color-text-secondary)' }}
-                >
-                  {item.line}
+                <span className="keep-all">
+                  <span
+                    className="font-serif text-base font-bold"
+                    style={{ color: 'var(--mds-color-text-primary)' }}
+                  >
+                    {item.name}
+                  </span>
+                  <span
+                    className="ml-2 text-sm"
+                    style={{ color: 'var(--mds-color-text-secondary)' }}
+                  >
+                    {item.line}
+                  </span>
                 </span>
-              </span>
-              {item.internal ? (
-                <Link
-                  href={item.href}
-                  className="inline-flex min-h-11 min-w-11 items-center justify-center font-mono text-xs underline underline-offset-4"
-                  style={{
-                    ...MICRO,
-                    color: 'var(--mds-color-brand-primary-hover)',
-                  }}
-                >
-                  {item.label}
-                </Link>
-              ) : (
-                <a
-                  href={item.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex min-h-11 min-w-11 items-center justify-center font-mono text-xs underline underline-offset-4"
-                  style={{
-                    ...MICRO,
-                    color: 'var(--mds-color-brand-primary-hover)',
-                  }}
-                >
-                  {item.label}
-                </a>
-              )}
-            </li>
-          ))}
-        </ul>
-      </section>
+                {item.internal ? (
+                  <Link
+                    href={item.href}
+                    className="inline-flex min-h-11 min-w-11 items-center justify-center font-mono text-xs underline underline-offset-4"
+                    style={{
+                      ...MICRO,
+                      color: 'var(--mds-color-brand-primary-hover)',
+                    }}
+                  >
+                    {item.label}
+                  </Link>
+                ) : (
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex min-h-11 min-w-11 items-center justify-center font-mono text-xs underline underline-offset-4"
+                    style={{
+                      ...MICRO,
+                      color: 'var(--mds-color-brand-primary-hover)',
+                    }}
+                  >
+                    {item.label}
+                  </a>
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
       </RevealSection>
 
       <div className="mt-12">

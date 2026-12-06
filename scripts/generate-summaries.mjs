@@ -15,18 +15,30 @@ if (!fs.existsSync(NOTES_DIR)) {
 const files = fs.readdirSync(NOTES_DIR).filter((f) => f.endsWith('.md'));
 const summaries = {};
 
+/** 본문에서 사람이 읽는 첫 문단을 찾을 때 건너뛰는 구조적 마크다운 줄 */
+const STRUCTURAL_LINE = /^(#|>|!\[|```|---|\|?\s*:?-{3,}|\[!\w+\]|📚)/;
+
 function extractExcerpt(content, maxLength = 150) {
-  const firstParagraph = content
-    .replace(/^---[\s\S]*?---\n/, '') 
-    .replace(/#+\s.*\n/g, '')          
-    .replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, target, alias) => (alias || target).replace(/_/g, ' '))
-    .replace(/^>\s?/gm, '')
-    .replace(/\*\*([^*]+)\*\*/g, '$1')
-    .replace(/\*([^*]+)\*/g, '$1')
-    .replace(/`([^`]+)`/g, '$1')
-    .trim()
-    .split('\n')
-    .find((line) => line.trim().length > 0 && !line.trim().startsWith('📚') && !line.trim().startsWith('시리즈:')) ?? '';
+  const firstParagraph =
+    content
+      .replace(/^---[\s\S]*?---\n/, '')
+      .replace(/```[\s\S]*?```/g, '\n')
+      .replace(/#+\s.*\n/g, '')
+      .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+      .replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, target, alias) =>
+        (alias || target).replace(/_/g, ' ')
+      )
+      .replace(/^>\s?/gm, '')
+      .replace(/\*\*([^*]+)\*\*/g, '$1')
+      .replace(/\*([^*]+)\*/g, '$1')
+      .replace(/`([^`]+)`/g, '$1')
+      .trim()
+      .split('\n')
+      .map((line) => line.trim())
+      .find(
+        (line) =>
+          line.length > 0 && !STRUCTURAL_LINE.test(line) && !line.includes('|')
+      ) ?? '';
 
   return firstParagraph.length > maxLength
     ? firstParagraph.slice(0, maxLength) + '...'
@@ -37,7 +49,7 @@ for (const fileName of files) {
   const slug = fileName.replace(/\.md$/, '');
   const raw = fs.readFileSync(path.join(NOTES_DIR, fileName), 'utf8');
   const { data, content } = matter(raw);
-  
+
   summaries[slug] = {
     slug,
     title: data.title || slug,
@@ -50,7 +62,7 @@ for (const fileName of files) {
     coverImage: data.coverImage || '',
     series: data.series || '',
     seriesOrder: data.seriesOrder || null,
-    excerpt: extractExcerpt(content)
+    excerpt: data.excerpt || extractExcerpt(content),
   };
 }
 
@@ -59,4 +71,6 @@ if (!fs.existsSync(outputDir)) {
   fs.mkdirSync(outputDir, { recursive: true });
 }
 fs.writeFileSync(OUTPUT_FILE, JSON.stringify(summaries, null, 2), 'utf8');
-console.log(`✅ Summary generation complete: ${Object.keys(summaries).length} notes.`);
+console.log(
+  `✅ Summary generation complete: ${Object.keys(summaries).length} notes.`
+);

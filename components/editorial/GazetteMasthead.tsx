@@ -35,18 +35,22 @@ export function GazetteMasthead({
         />
       </div>
 
-      {/* 2. Top Editorial Meta Line */}
-      <div className="py-2.5 flex flex-wrap items-center justify-between gap-1 text-xs tracking-wider sm:tracking-widest uppercase font-mono text-[var(--mds-color-text-secondary)]">
-        <span className="font-semibold tabular-nums">
+      {/* 2. Top Editorial Meta Line
+          모바일(<sm): 1행 = VOL/ISSUE ↔ 발행일, 2행 = MINDULLE ATELIER (가운데)
+          데스크톱(sm+): 한 줄 3열 (VOL · 워드마크 · 발행일) */}
+      <div className="py-2.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs tracking-wider sm:tracking-widest uppercase font-mono text-[var(--mds-color-text-secondary)] sm:grid sm:grid-cols-3 sm:items-center sm:gap-3">
+        <span className="order-1 font-semibold tabular-nums whitespace-nowrap sm:order-1 sm:justify-self-start">
           {vol} • {issue}
         </span>
+        <span className="order-2 tabular-nums whitespace-nowrap sm:order-3 sm:justify-self-end">
+          {currentDate}
+        </span>
         <span
-          className="font-bold tracking-[0.12em] sm:tracking-[0.25em] text-[var(--mds-color-text-primary)]"
+          className="order-3 w-full text-center font-bold tracking-wider whitespace-nowrap sm:order-2 sm:w-auto sm:justify-self-center sm:tracking-[0.25em] text-[var(--mds-color-text-primary)]"
           style={{ fontFamily: 'var(--font-cinematic, serif)' }}
         >
           M I N D U L L E &nbsp; A T E L I E R
         </span>
-        <span className="tabular-nums">{currentDate}</span>
       </div>
 
       {/* 3. Sub-divider below meta */}
