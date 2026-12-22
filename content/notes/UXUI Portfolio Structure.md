@@ -6,7 +6,7 @@ created: '2026-09-02'
 published: true
 status: 'evergreen'
 publishedDate: '2026-09-02'
-category: 'Design'
+category: 'design'
 excerpt: 'UX/UI 디자이너의 포트폴리오를 구성하는 9단계 핵심 스토리텔링 구조와 피드백 반복 전략을 소개합니다.'
 series: 'UX/UI 디자이너 취업 및 포트폴리오 전략'
 seriesOrder: 1

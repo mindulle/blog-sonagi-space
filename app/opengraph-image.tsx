@@ -59,7 +59,7 @@ export default function OpenGraphImage() {
                   marginBottom: 16,
                 }}
               >
-                VOL. 01 • MINDULLE ATELIER • DIGITAL GARDEN
+                VOL. 01 • MINDULLE GARDEN • DIGITAL GARDEN
               </div>
               <div
                 style={{
