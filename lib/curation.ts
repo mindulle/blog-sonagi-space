@@ -1,0 +1,163 @@
+import type { Note } from './notes';
+
+/**
+ * Front-page editorial curation order.
+ *
+ * Without deleting any note routes or altering markdown bodies, curate the
+ * Front Page so design-craft, typography, and digital-gardener philosophy
+ * lead the broadsheet edition while technical tutorials live in the archive.
+ */
+const FRONT_PAGE_LEAD_SLUG = 'case-study-editorial-system';
+
+const FRONT_PAGE_SUB_SLUGS = [
+  'The-Gardener',
+  'Pixel-Perfect-Intro',
+] as const;
+
+const FRONT_PAGE_SIDE_SLUGS = [
+  'UI-Typography-Criteria',
+  'design-system-shape-color-semantics',
+  '건강한_이별_연민이_거둬지는_순간',
+] as const;
+
+const FRONT_PAGE_ARCHIVE_ORDER = [
+  'Component-Handoff-Pipeline',
+  'Design-Token-Variables',
+  'UXUI Portfolio Structure',
+  'Figma-AutoLayout-CSS-Flexbox',
+  'sonagi-design-system',
+  'sonagi-design-system-blog',
+] as const;
+
+/** Publishing test fixtures that stay accessible on /notes but off the curated front page. */
+const FRONT_PAGE_EXCLUDED_SLUGS = new Set([
+  'Sample-Series-Part-1',
+  'Sample-Series-Part-2',
+]);
+
+export interface FrontPageTitlePresentation {
+  kicker?: string;
+  title: string;
+}
+
+const FRONT_PAGE_TITLE_OVERRIDES: Record<string, FrontPageTitlePresentation> = {
+  'case-study-editorial-system': {
+    kicker: '조판 규칙을 코드로 강제한 지면',
+    title: '민들레 정원 케이스 스터디',
+  },
+  'The-Gardener': {
+    kicker: 'The Gardener',
+    title: '디지털 정원사의 철학과 집필 원칙',
+  },
+  'Pixel-Perfect-Intro': {
+    kicker: 'Craft & Systems',
+    title: '픽셀 퍼펙트의 새로운 정의: 장인의 눈대중에서 수학적 시스템으로',
+  },
+  'UI-Typography-Criteria': {
+    kicker: 'UI Typography Criteria',
+    title: 'UI 타이포그래피의 기준과 수직 정렬의 원리',
+  },
+  'design-system-shape-color-semantics': {
+    kicker: 'Shape & Color Semantics',
+    title: '디자인 시스템의 형태와 색상 의미론',
+  },
+  '건강한_이별_연민이_거둬지는_순간': {
+    kicker: 'Editorial Essay',
+    title: '건강한 이별: 연민이 거둬지는 순간, 조용한 단절이 시작된다',
+  },
+  'UXUI Portfolio Structure': {
+    kicker: 'UXUI Portfolio Structure',
+    title: 'UX/UI 포트폴리오의 9단계 스토리텔링 구조',
+  },
+};
+
+export interface CuratedFrontPage {
+  leadNote: Note | undefined;
+  subNotes: Note[];
+  sideNotes: Note[];
+  archiveNotes: Note[];
+}
+
+export function getFrontPagePresentation(note: Note): FrontPageTitlePresentation {
+  const override = FRONT_PAGE_TITLE_OVERRIDES[note.slug];
+  if (override) return override;
+
+  const parts = (note.title || '')
+    .split('—')
+    .map((part) => part.trim())
+    .filter(Boolean);
+
+  if (parts.length > 1) {
+    return {
+      kicker: parts[0],
+      title: parts.slice(1).join(' — '),
+    };
+  }
+
+  return { title: note.title };
+}
+
+export function curateFrontPageNotes(notes: Note[]): CuratedFrontPage {
+  const published = notes.filter((n) => n.published);
+  const bySlug = new Map(published.map((n) => [n.slug, n]));
+  const used = new Set<string>();
+
+  const takeBySlug = (slug: string): Note | undefined => {
+    const found = bySlug.get(slug);
+    if (!found || used.has(found.slug)) return undefined;
+    used.add(found.slug);
+    return found;
+  };
+
+  const takeNextFallback = (): Note | undefined => {
+    const found = published.find(
+      (n) => !used.has(n.slug) && !FRONT_PAGE_EXCLUDED_SLUGS.has(n.slug)
+    );
+    if (!found) return undefined;
+    used.add(found.slug);
+    return found;
+  };
+
+  const leadNote = takeBySlug(FRONT_PAGE_LEAD_SLUG) ?? takeNextFallback();
+
+  const subNotes: Note[] = [];
+  for (const slug of FRONT_PAGE_SUB_SLUGS) {
+    const note = takeBySlug(slug);
+    if (note) subNotes.push(note);
+  }
+  while (subNotes.length < 2) {
+    const fallback = takeNextFallback();
+    if (!fallback) break;
+    subNotes.push(fallback);
+  }
+
+  const sideNotes: Note[] = [];
+  for (const slug of FRONT_PAGE_SIDE_SLUGS) {
+    const note = takeBySlug(slug);
+    if (note) sideNotes.push(note);
+  }
+  while (sideNotes.length < 3) {
+    const fallback = takeNextFallback();
+    if (!fallback) break;
+    sideNotes.push(fallback);
+  }
+
+  const archiveNotes: Note[] = [];
+  for (const slug of FRONT_PAGE_ARCHIVE_ORDER) {
+    const note = takeBySlug(slug);
+    if (note) archiveNotes.push(note);
+  }
+  for (const note of published) {
+    if (archiveNotes.length >= 6) break;
+    if (used.has(note.slug) || FRONT_PAGE_EXCLUDED_SLUGS.has(note.slug)) continue;
+    used.add(note.slug);
+    archiveNotes.push(note);
+  }
+
+  return {
+    leadNote,
+    subNotes,
+    sideNotes,
+    archiveNotes,
+  };
+}

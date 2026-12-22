@@ -13,11 +13,12 @@ export interface DropCapProps {
  */
 export function DropCap({ letter, className = '', children }: DropCapProps) {
   return (
-    <div className={`relative leading-relaxed ${className}`}>
+    <div className={`relative flow-root leading-relaxed ${className}`}>
       <span
-        className="float-left text-4xl sm:text-5xl leading-none font-bold mr-2 mt-1 select-none text-[var(--mds-color-brand-primary)]"
+        className="float-left text-5xl font-bold mr-3 mt-0.5 select-none text-[var(--mds-color-brand-primary)]"
         style={{
-          fontFamily: 'var(--font-cinematic, serif)',
+          fontFamily: 'var(--mds-font-cinematic)',
+          lineHeight: 0.9,
         }}
         aria-hidden="true"
       >

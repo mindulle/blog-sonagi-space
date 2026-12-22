@@ -122,10 +122,19 @@ const components = {
     <h2
       {...rest}
       className={`pb-2 border-b border-[var(--mds-color-border-default)] ${className}`}
-      style={{ fontFamily: 'var(--font-cinematic, serif)', ...style }}
+      style={{ fontFamily: 'var(--mds-font-cinematic)', ...style }}
     >
       {children}
     </h2>
+  ),
+  h3: ({ children, className = '', style, ...rest }: React.HTMLAttributes<HTMLHeadingElement>) => (
+    <h3
+      {...rest}
+      className={className}
+      style={{ fontFamily: 'var(--mds-font-cinematic)', ...style }}
+    >
+      {children}
+    </h3>
   ),
   pre: ({ children, className = "", ...rest }: React.HTMLAttributes<HTMLPreElement>) => (
     <pre
