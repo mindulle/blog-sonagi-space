@@ -36,7 +36,7 @@ export function GazetteMasthead({
       </div>
 
       {/* 2. Top Editorial Meta Line
-          모바일(<sm): 1행 = VOL/ISSUE ↔ 발행일, 2행 = MINDULLE ATELIER (가운데)
+          모바일(<sm): 1행 = VOL/ISSUE ↔ 발행일, 2행 = MINDULLE GARDEN (가운데)
           데스크톱(sm+): 한 줄 3열 (VOL · 워드마크 · 발행일) */}
       <div className="py-2.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs tracking-wider sm:tracking-widest uppercase font-mono text-[var(--mds-color-text-secondary)] sm:grid sm:grid-cols-3 sm:items-center sm:gap-3">
         <span className="order-1 font-semibold tabular-nums whitespace-nowrap sm:order-1 sm:justify-self-start">
@@ -46,10 +46,10 @@ export function GazetteMasthead({
           {currentDate}
         </span>
         <span
-          className="order-3 w-full text-center font-bold tracking-wider whitespace-nowrap sm:order-2 sm:w-auto sm:justify-self-center sm:tracking-[0.25em] text-[var(--mds-color-text-primary)]"
+          className="order-3 w-full text-center font-bold tracking-widest whitespace-nowrap sm:order-2 sm:w-auto sm:justify-self-center sm:tracking-[0.25em] text-[var(--mds-color-text-primary)]"
           style={{ fontFamily: 'var(--font-cinematic, serif)' }}
         >
-          M I N D U L L E &nbsp; A T E L I E R
+          MINDULLE GARDEN
         </span>
       </div>
 

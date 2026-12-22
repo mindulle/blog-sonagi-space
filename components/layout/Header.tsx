@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Button, MobileHeader, TopBar } from '@mindulle/ui';
+import { MobileHeader, TopBar } from '@mindulle/ui';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Search } from 'lucide-react';
@@ -14,9 +14,8 @@ const navigation = [
   { name: '프로젝트', href: '/projects' },
 ];
 
-const translucentSurfaceStyle = {
-  backgroundColor:
-    'color-mix(in srgb, var(--mds-color-bg-surface) 96%, transparent)',
+const headerSurfaceStyle = {
+  backgroundColor: 'var(--mds-color-bg-surface)',
   borderBottom: 'var(--mds-border-thin) solid var(--mds-color-border-default)',
 };
 
@@ -56,35 +55,35 @@ export function Header() {
   const brand = (
     <Link
       href="/"
+      aria-label="MINDULLE GARDEN 홈"
       onClick={() => setIsMobileMenuOpen(false)}
-      className="flex items-center min-h-11 transition-opacity hover:opacity-80 text-text-primary"
+      className="inline-flex items-center min-h-11 min-w-11 transition-opacity hover:opacity-80 text-text-primary"
     >
       <Logo height={28} />
     </Link>
   );
 
-  const searchButton = (
-    <Link href="/search" onClick={() => setIsMobileMenuOpen(false)}>
-      <Button
-        variant="secondary"
-        aria-label="Search"
-        className="!p-2 min-w-11 min-h-11 flex items-center justify-center text-text-secondary hover:text-text-primary bg-transparent border-transparent"
-      >
-        <Search size={20} />
-      </Button>
+  const searchLink = (
+    <Link
+      href="/search"
+      aria-label="검색"
+      onClick={() => setIsMobileMenuOpen(false)}
+      className="inline-flex items-center justify-center min-w-11 min-h-11 p-2 rounded-base transition-colors text-text-secondary hover:text-text-primary"
+    >
+      <Search size={20} aria-hidden="true" />
     </Link>
   );
 
   const desktopActions = (
     <div className="flex items-center gap-2">
-      {searchButton}
+      {searchLink}
       <ThemeToggle />
     </div>
   );
 
   const mobileActions = (
     <div className="flex items-center gap-2">
-      {searchButton}
+      {searchLink}
       <ThemeToggle />
     </div>
   );
@@ -115,23 +114,27 @@ export function Header() {
   return (
     <>
       <TopBar
-        sticky
+        sticky={false}
         brand={brand}
         nav={desktopNav}
         actions={desktopActions}
-        className="!hidden md:!flex z-50 transition-colors"
-        style={translucentSurfaceStyle}
+        className="!hidden md:!flex transition-colors"
+        style={headerSurfaceStyle}
       />
 
-      <div ref={mobileHeaderRef} className="md:hidden sticky top-0 z-50 w-full">
+      <div
+        ref={mobileHeaderRef}
+        className="md:hidden relative w-full"
+        style={{ zIndex: 'var(--mds-z-dropdown)' }}
+      >
         <MobileHeader
           title={brand}
           onMenuClick={() => setIsMobileMenuOpen((prev) => !prev)}
           menuLabel={menuLabel}
           menuExpanded={isMobileMenuOpen}
           actions={mobileActions}
-          className="backdrop-blur-md transition-colors"
-          style={translucentSurfaceStyle}
+          className="transition-colors"
+          style={headerSurfaceStyle}
         />
 
         {/* 신문 지면의 목차처럼 — 괘선, 번호, 불투명 뉴스프린트 */}

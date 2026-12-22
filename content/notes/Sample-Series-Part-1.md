@@ -2,6 +2,7 @@
 title: '샘플 시리즈 1편: 시작하기'
 series: 블로그 퍼블리싱 테스트 시리즈
 seriesOrder: 1
+category: development
 published: true
 status: seed
 ---

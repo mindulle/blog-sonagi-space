@@ -28,6 +28,18 @@ const PRINCIPLES = [
   },
 ];
 
+function formatEditionDate(isoDate: string): string | undefined {
+  if (!isoDate) return undefined;
+  const parsed = new Date(`${isoDate.slice(0, 10)}T00:00:00Z`);
+  if (Number.isNaN(parsed.getTime())) return undefined;
+  return parsed.toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+}
+
 export default function Home() {
   const allNotes = getAllNotes().filter((n) => n.published);
   const leadNote = allNotes[0];
@@ -39,6 +51,7 @@ export default function Home() {
     0,
     10
   );
+  const editionDate = formatEditionDate(leadDate);
   const leadTitleParts = (leadNote?.title || '')
     .split('—')
     .map((part) => part.trim())
@@ -61,7 +74,11 @@ export default function Home() {
       >
         <Container>
           <div className="max-w-5xl mx-auto">
-            <GazetteMasthead vol="VOL. 01" issue="FRONT PAGE" />
+            <GazetteMasthead
+              vol="VOL. 01"
+              issue="FRONT PAGE"
+              dateStr={editionDate}
+            />
             <div
               className="text-center font-mono text-xs uppercase tracking-[0.22em] mt-1"
               style={{ color: 'var(--mds-color-text-secondary)' }}
@@ -299,6 +316,9 @@ export default function Home() {
                     note.created ||
                     ''
                   ).slice(0, 10);
+                  const categoryLabel =
+                    note.category ||
+                    (note.tags && note.tags.length > 0 ? note.tags[0] : 'NOTE');
 
                   return (
                     <Link
@@ -316,16 +336,14 @@ export default function Home() {
                           >
                             {dateLabel || 'UNDATED'}
                           </span>
-                          {note.category && (
-                            <span
-                              className="uppercase tracking-wider"
-                              style={{
-                                color: 'var(--mds-color-text-secondary)',
-                              }}
-                            >
-                              {note.category}
-                            </span>
-                          )}
+                          <span
+                            className="uppercase tracking-wider"
+                            style={{
+                              color: 'var(--mds-color-text-secondary)',
+                            }}
+                          >
+                            {categoryLabel}
+                          </span>
                         </div>
 
                         <div className="md:col-span-8">
