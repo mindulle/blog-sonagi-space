@@ -18,3 +18,15 @@ export type { EditorialPageHeaderProps } from './EditorialPageHeader';
 
 export { EditorialEndRule } from './EditorialEndRule';
 export type { EditorialEndRuleProps } from './EditorialEndRule';
+
+export {
+  BotanicalEtching,
+  BotanicalSpecimenFigure,
+  BotanicalColophonOrnament,
+} from './BotanicalEtching';
+export type {
+  BotanicalAssetName,
+  BotanicalEtchingProps,
+  BotanicalSpecimenFigureProps,
+  BotanicalColophonOrnamentProps,
+} from './BotanicalEtching';

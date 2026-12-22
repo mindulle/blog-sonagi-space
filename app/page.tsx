@@ -1,13 +1,19 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import {
+  BotanicalColophonOrnament,
+  BotanicalSpecimenFigure,
   DropCap,
   EndMark,
   GazetteMasthead,
   HairlineRule,
 } from '@/components/editorial';
-import { DandelionSpotIllustration } from '@/components/editorial/DandelionSpotIllustration';
+import {
+  curateFrontPageNotes,
+  getFrontPagePresentation,
+} from '@/lib/curation';
 import { getAllNotes } from '@/lib/notes';
 
 const PRINCIPLES = [
@@ -41,26 +47,20 @@ function formatEditionDate(isoDate: string): string | undefined {
 }
 
 export default function Home() {
-  const allNotes = getAllNotes().filter((n) => n.published);
-  const leadNote = allNotes[0];
-  const subNotes = allNotes.slice(1, 3);
-  const sideNotes = allNotes.slice(3, 5);
-  const archiveNotes = allNotes.slice(6, 11);
+  const allNotes = getAllNotes();
+  const { leadNote, subNotes, sideNotes, archiveNotes } =
+    curateFrontPageNotes(allNotes);
 
   const leadDate = (leadNote?.publishedDate || leadNote?.created || '').slice(
     0,
     10
   );
   const editionDate = formatEditionDate(leadDate);
-  const leadTitleParts = (leadNote?.title || '')
-    .split('—')
-    .map((part) => part.trim())
-    .filter(Boolean);
-  const leadKicker = leadTitleParts.length > 1 ? leadTitleParts[0] : '';
-  const leadDisplayTitle =
-    leadTitleParts.length > 1
-      ? leadTitleParts.slice(1).join(' — ')
-      : leadNote?.title;
+  const leadPresentation = leadNote
+    ? getFrontPagePresentation(leadNote)
+    : undefined;
+  const leadKicker = leadPresentation?.kicker || '';
+  const leadDisplayTitle = leadPresentation?.title || leadNote?.title || '';
   const leadExcerptChars = Array.from((leadNote?.excerpt || '').trim());
   const leadDropCap = leadExcerptChars[0] || '';
   const leadExcerptRest = leadExcerptChars.slice(1).join('');
@@ -80,18 +80,24 @@ export default function Home() {
               dateStr={editionDate}
             />
             <div
-              className="text-center font-mono text-xs uppercase tracking-[0.22em] mt-1"
-              style={{ color: 'var(--mds-color-text-secondary)' }}
+              className="text-center font-mono text-xs uppercase mt-1"
+              style={{
+                color: 'var(--mds-color-text-secondary)',
+                letterSpacing: '0.22em',
+              }}
             >
-              디자인·기술 에세이 아카이브
+              디자인 · 타이포그래피 · 디지털 정원 저널
             </div>
 
             {leadNote ? (
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-0 pt-8 pb-6">
-                {/* Left 2/3 (8 cols): Lead Story + 2-Column Sub-Dispatches */}
+                {/* Left 2/3 (8 cols): Lead Story + Editorial Plate + 2-Column Sub-Dispatches */}
                 <div className="lg:col-span-8 lg:pr-8 flex flex-col justify-between">
                   <div>
-                    <div className="flex flex-wrap items-center gap-3 font-mono text-xs tracking-[0.18em] uppercase mb-3">
+                    <div
+                      className="flex flex-wrap items-center gap-3 font-mono text-xs uppercase mb-3"
+                      style={{ letterSpacing: '0.18em' }}
+                    >
                       <span
                         className="font-bold"
                         style={{
@@ -107,6 +113,13 @@ export default function Home() {
                           • {leadDate}
                         </span>
                       )}
+                      {leadNote.status && (
+                        <span
+                          style={{ color: 'var(--mds-color-text-secondary)' }}
+                        >
+                          • {leadNote.status}
+                        </span>
+                      )}
                     </div>
 
                     {leadKicker && (
@@ -117,40 +130,113 @@ export default function Home() {
                         {leadKicker}
                       </p>
                     )}
+
                     <Link
                       href={`/notes/${leadNote.slug}`}
                       className="group block min-h-11"
                     >
                       <h2
-                        className="text-3xl sm:text-4xl lg:text-[44px] font-serif font-bold tracking-tight leading-[1.18] keep-all"
-                        style={{ color: 'var(--mds-color-text-primary)' }}
+                        className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold tracking-tight keep-all"
+                        style={{
+                          color: 'var(--mds-color-text-primary)',
+                          lineHeight: 1.2,
+                        }}
                       >
                         <span className="mds-link">{leadDisplayTitle}</span>
                       </h2>
                     </Link>
 
-                    {leadDropCap && (
-                      <div className="mt-5 text-base sm:text-[17px] leading-[1.75] font-serif keep-all">
-                        <DropCap letter={leadDropCap} className="mr-3" />
-                        <p style={{ color: 'var(--mds-color-text-secondary)' }}>
-                          {leadExcerptRest}
-                        </p>
-                      </div>
-                    )}
+                    {/* Lead Split: Drop-Cap Editorial Copy + Studio Desk Visual Plate */}
+                    <div className="grid grid-cols-1 sm:grid-cols-12 gap-6 mt-6 items-start">
+                      <div className="sm:col-span-7 flex flex-col justify-between gap-6">
+                        {leadDropCap && (
+                          <DropCap
+                            letter={leadDropCap}
+                            className="text-base font-serif keep-all"
+                          >
+                            <p
+                              style={{
+                                color: 'var(--mds-color-text-secondary)',
+                                lineHeight: 1.82,
+                              }}
+                            >
+                              {leadExcerptRest}
+                            </p>
+                          </DropCap>
+                        )}
 
-                    <div className="mt-6 flex flex-wrap items-center gap-6">
-                      <Link
-                        href={`/notes/${leadNote.slug}`}
-                        className="inline-flex items-center gap-2 border-2 px-5 py-2.5 text-sm font-serif font-bold transition-colors"
-                        style={{
-                          borderColor: 'var(--mds-color-text-primary)',
-                          color: 'var(--mds-color-text-primary)',
-                          backgroundColor: 'transparent',
-                        }}
-                      >
-                        <span>기사 전문 읽기</span>
-                        <ArrowRight size={15} />
-                      </Link>
+                        <div
+                          className="pt-4 border-t flex flex-col gap-4"
+                          style={{
+                            borderColor: 'var(--mds-color-border-subtle)',
+                          }}
+                        >
+                          {leadNote.series && (
+                            <div
+                              className="font-mono text-xs uppercase"
+                              style={{
+                                color: 'var(--mds-color-text-secondary)',
+                                letterSpacing: '0.12em',
+                              }}
+                            >
+                              SERIES • {leadNote.series}
+                            </div>
+                          )}
+
+                          <div className="flex flex-wrap items-center gap-4">
+                            <Link
+                              href={`/notes/${leadNote.slug}`}
+                              className="inline-flex items-center min-h-11 gap-2 border-2 px-5 py-2.5 text-sm font-serif font-bold transition-colors"
+                              style={{
+                                borderColor: 'var(--mds-color-text-primary)',
+                                color: 'var(--mds-color-text-primary)',
+                                backgroundColor: 'transparent',
+                              }}
+                            >
+                              <span>기사 전문 읽기</span>
+                              <ArrowRight size={15} aria-hidden="true" />
+                            </Link>
+                          </div>
+                        </div>
+                      </div>
+
+                      <figure className="sm:col-span-5 w-full">
+                        <div
+                          className="border p-1.5"
+                          style={{
+                            borderColor: 'var(--mds-color-border-default)',
+                            backgroundColor: 'var(--mds-color-bg-surface)',
+                          }}
+                        >
+                          <Image
+                            src="/editorial/editorial-desk-specimen.webp"
+                            alt="햇살이 드는 원목 책상 위에 펼쳐진 빈 노트, 그리드 조판 시트, 만년필과 마른 들풀 표본"
+                            width={1200}
+                            height={1600}
+                            sizes="(max-width: 640px) 100vw, 260px"
+                            priority
+                            className="w-full h-auto block"
+                          />
+                        </div>
+                        <figcaption className="mt-2 flex items-baseline justify-between gap-2 font-mono text-xs uppercase">
+                          <span
+                            style={{
+                              color: 'var(--mds-color-text-secondary)',
+                              letterSpacing: '0.12em',
+                            }}
+                          >
+                            PLATE I — FIELD DESK
+                          </span>
+                          <span
+                            style={{
+                              color: 'var(--mds-color-text-secondary)',
+                              letterSpacing: '0.1em',
+                            }}
+                          >
+                            NO. 01
+                          </span>
+                        </figcaption>
+                      </figure>
                     </div>
                   </div>
 
@@ -166,29 +252,53 @@ export default function Home() {
                           note.created ||
                           ''
                         ).slice(0, 10);
+                        const presentation = getFrontPagePresentation(note);
                         return (
                           <Link
                             key={note.slug}
                             href={`/notes/${note.slug}`}
-                            className="group block"
+                            className="group block min-h-11 py-1"
                           >
                             <div
-                              className="font-mono text-xs tracking-[0.16em] uppercase mb-1.5"
+                              className="font-mono text-xs uppercase mb-1.5"
                               style={{
                                 color: 'var(--mds-color-text-secondary)',
+                                letterSpacing: '0.16em',
                               }}
                             >
                               {d || 'DISPATCH'}
                               {note.status ? ` • ${note.status}` : ''}
                             </div>
+                            {presentation.kicker && (
+                              <div
+                                className="font-serif italic text-sm mb-1"
+                                style={{
+                                  color: 'var(--mds-color-brand-primary-hover)',
+                                }}
+                              >
+                                {presentation.kicker}
+                              </div>
+                            )}
                             <h3
                               className="text-lg font-serif font-bold leading-snug keep-all"
                               style={{
                                 color: 'var(--mds-color-text-primary)',
                               }}
                             >
-                              <span className="mds-link">{note.title}</span>
+                              <span className="mds-link">
+                                {presentation.title}
+                              </span>
                             </h3>
+                            {note.excerpt && (
+                              <p
+                                className="mt-2 text-sm leading-relaxed line-clamp-2 keep-all"
+                                style={{
+                                  color: 'var(--mds-color-text-secondary)',
+                                }}
+                              >
+                                {note.excerpt}
+                              </p>
+                            )}
                           </Link>
                         );
                       })}
@@ -196,17 +306,18 @@ export default function Home() {
                   )}
                 </div>
 
-                {/* Right 1/3 (4 cols): Garden Notes Side Column + Spot Illustration */}
+                {/* Right 1/3 (4 cols): Garden Notes Side Column + Woodcut Botanical Plate */}
                 <aside
                   className="lg:col-span-4 lg:pl-8 lg:border-l flex flex-col justify-between gap-8"
                   style={{ borderColor: 'var(--mds-color-border-subtle)' }}
                 >
                   <div>
                     <div
-                      className="font-mono text-xs font-bold tracking-[0.18em] uppercase pb-3 border-b"
+                      className="font-mono text-xs font-bold uppercase pb-3 border-b"
                       style={{
                         color: 'var(--mds-color-brand-primary-hover)',
                         borderColor: 'var(--mds-color-border-subtle)',
+                        letterSpacing: '0.18em',
                       }}
                     >
                       GARDEN NOTES • 단신
@@ -222,31 +333,45 @@ export default function Home() {
                           note.created ||
                           ''
                         ).slice(0, 10);
+                        const presentation = getFrontPagePresentation(note);
                         return (
                           <Link
                             key={note.slug}
                             href={`/notes/${note.slug}`}
-                            className="group block py-4"
+                            className="group block min-h-11 py-4"
                             style={{
                               borderColor: 'var(--mds-color-border-subtle)',
                             }}
                           >
                             <div
-                              className="font-mono text-xs tracking-[0.14em] uppercase mb-1"
+                              className="font-mono text-xs uppercase mb-1"
                               style={{
                                 color: 'var(--mds-color-text-secondary)',
+                                letterSpacing: '0.14em',
                               }}
                             >
                               {d || 'SEED'}
                               {note.status ? ` • ${note.status}` : ''}
                             </div>
+                            {presentation.kicker && (
+                              <div
+                                className="font-serif italic text-xs mb-1"
+                                style={{
+                                  color: 'var(--mds-color-brand-primary-hover)',
+                                }}
+                              >
+                                {presentation.kicker}
+                              </div>
+                            )}
                             <h3
                               className="text-base font-serif font-bold leading-snug keep-all"
                               style={{
                                 color: 'var(--mds-color-text-primary)',
                               }}
                             >
-                              <span className="mds-link">{note.title}</span>
+                              <span className="mds-link">
+                                {presentation.title}
+                              </span>
                             </h3>
                           </Link>
                         );
@@ -255,10 +380,10 @@ export default function Home() {
                   </div>
 
                   <div
-                    className="pt-4 border-t flex flex-col items-center justify-center"
+                    className="pt-5 border-t"
                     style={{ borderColor: 'var(--mds-color-border-subtle)' }}
                   >
-                    <DandelionSpotIllustration />
+                    <BotanicalSpecimenFigure />
                   </div>
                 </aside>
               </div>
@@ -267,9 +392,12 @@ export default function Home() {
         </Container>
       </section>
 
+      {/* Botanical Section Break with Dispersing Pappus Woodcut Ornament */}
       <Container>
-        <div className="max-w-5xl mx-auto">
-          <HairlineRule thick />
+        <div className="max-w-5xl mx-auto flex items-center gap-5 py-1">
+          <HairlineRule thick className="flex-1 my-0" />
+          <BotanicalColophonOrnament variant="pappus" width={54} />
+          <HairlineRule thick className="flex-1 my-0" />
         </div>
       </Container>
 
@@ -283,8 +411,11 @@ export default function Home() {
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
               <div>
                 <span
-                  className="text-xs font-mono font-bold tracking-[0.18em] uppercase"
-                  style={{ color: 'var(--mds-color-brand-primary-hover)' }}
+                  className="text-xs font-mono font-bold uppercase"
+                  style={{
+                    color: 'var(--mds-color-brand-primary-hover)',
+                    letterSpacing: '0.18em',
+                  }}
                 >
                   ARCHIVE &amp; BACK ISSUES
                 </span>
@@ -301,7 +432,7 @@ export default function Home() {
                 style={{ color: 'var(--mds-color-text-primary)' }}
               >
                 <span>ALL DISPATCHES</span>
-                <ArrowRight size={14} />
+                <ArrowRight size={14} aria-hidden="true" />
               </Link>
             </div>
 
@@ -319,6 +450,7 @@ export default function Home() {
                   const categoryLabel =
                     note.category ||
                     (note.tags && note.tags.length > 0 ? note.tags[0] : 'NOTE');
+                  const presentation = getFrontPagePresentation(note);
 
                   return (
                     <Link
@@ -351,13 +483,14 @@ export default function Home() {
                             className="font-serif font-bold tracking-tight keep-all text-lg sm:text-xl"
                             style={{ color: 'var(--mds-color-text-primary)' }}
                           >
-                            {note.title}
+                            {presentation.title}
                           </h3>
                         </div>
 
                         <div className="hidden md:flex md:col-span-1 justify-end pr-2">
                           <ArrowUpRight
                             size={18}
+                            aria-hidden="true"
                             className="mds-nudge group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                             style={{ color: 'var(--mds-color-text-secondary)' }}
                           />
@@ -371,16 +504,22 @@ export default function Home() {
 
             <div className="mt-14">
               <div
-                className="border-t-2 pt-3"
+                className="border-t-2 pt-4"
                 style={{ borderColor: 'var(--mds-color-text-primary)' }}
               >
-                <span
-                  className="font-mono text-xs uppercase tracking-[0.18em]"
-                  style={{ color: 'var(--mds-color-text-secondary)' }}
-                >
-                  EDITORIAL PRINCIPLES — 이 지면의 규칙
-                </span>
-                <ul className="mt-3 grid gap-4 sm:grid-cols-3 sm:gap-8">
+                <div className="flex items-center justify-between gap-4">
+                  <span
+                    className="font-mono text-xs uppercase"
+                    style={{
+                      color: 'var(--mds-color-text-secondary)',
+                      letterSpacing: '0.18em',
+                    }}
+                  >
+                    EDITORIAL PRINCIPLES — 이 지면의 규칙
+                  </span>
+                  <BotanicalColophonOrnament variant="sprout" width={40} />
+                </div>
+                <ul className="mt-4 grid gap-4 sm:grid-cols-3 sm:gap-8">
                   {PRINCIPLES.map((row) => (
                     <li key={row.no}>
                       <span

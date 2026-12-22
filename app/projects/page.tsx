@@ -263,7 +263,7 @@ export default function ProjectsPage() {
                   href={audit.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="mds-link"
+                  className="inline-flex min-h-11 items-center mds-link"
                   style={{ color: 'var(--mds-color-text-primary)' }}
                 >
                   {audit.title}
@@ -388,20 +388,20 @@ export default function ProjectsPage() {
                 >
                   {item.no}
                 </span>
-                <span className="keep-all">
+                <div className="keep-all flex flex-col sm:flex-row sm:items-baseline sm:gap-2 py-1">
                   <span
-                    className="font-serif text-base font-bold"
+                    className="font-serif text-base font-bold shrink-0"
                     style={{ color: 'var(--mds-color-text-primary)' }}
                   >
                     {item.name}
                   </span>
                   <span
-                    className="ml-2 text-sm"
+                    className="text-sm"
                     style={{ color: 'var(--mds-color-text-secondary)' }}
                   >
                     {item.line}
                   </span>
-                </span>
+                </div>
                 {item.internal ? (
                   <Link
                     href={item.href}

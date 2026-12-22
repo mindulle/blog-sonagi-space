@@ -1,0 +1,102 @@
+import { describe, it, expect } from 'vitest';
+import { curateFrontPageNotes, getFrontPagePresentation } from './curation';
+import type { Note } from './notes';
+
+function makeNote(overrides: Partial<Note> & { slug: string; title: string }): Note {
+  return {
+    tags: [],
+    created: '2026-09-01',
+    excerpt: '테스트 요약입니다.',
+    status: 'evergreen',
+    published: true,
+    category: 'design',
+    ...overrides,
+  };
+}
+
+describe('Front-Page Editorial Curation', () => {
+  const sampleCorpus: Note[] = [
+    makeNote({
+      slug: 'case-study-editorial-system',
+      title: '조판 규칙을 코드로 강제한 지면 — 민들레 정원 케이스 스터디',
+      created: '2026-11-20',
+    }),
+    makeNote({
+      slug: 'Figma-AutoLayout-CSS-Flexbox',
+      title: 'Figma 오토레이아웃과 CSS Flexbox의 완벽한 1:1 매칭 가이드',
+      created: '2026-09-13',
+    }),
+    makeNote({
+      slug: 'Pixel-Perfect-Intro',
+      title: '픽셀 퍼펙트의 새로운 정의: 장인의 눈대중에서 수학적 시스템으로',
+      created: '2026-09-13',
+    }),
+    makeNote({
+      slug: 'UI-Typography-Criteria',
+      title: 'UI Typography Criteria',
+      created: '2026-09-02',
+    }),
+    makeNote({
+      slug: 'design-system-shape-color-semantics',
+      title: '디자인 시스템의 형태와 색상 의미론 (Shape and Color Semantics)',
+      created: '2026-08-29',
+    }),
+    makeNote({
+      slug: 'The-Gardener',
+      title: 'The Gardener: 디지털 정원사의 철학과 집필 원칙',
+      created: '2025-11-12',
+      category: 'essay',
+    }),
+    makeNote({
+      slug: '건강한_이별_연민이_거둬지는_순간',
+      title: '건강한 이별: 연민이 거둬지는 순간, 조용한 단절이 시작된다',
+      created: '2026-09-29',
+      category: 'essay',
+    }),
+    makeNote({
+      slug: 'Sample-Series-Part-1',
+      title: '샘플 시리즈 1편: 시작하기',
+      created: '',
+      category: 'development',
+    }),
+  ];
+
+  it('features editorial design craft and gardener philosophy on the front page', () => {
+    const curated = curateFrontPageNotes(sampleCorpus);
+    expect(curated.leadNote?.slug).toBe('case-study-editorial-system');
+    expect(curated.subNotes.map((n) => n.slug)).toEqual([
+      'The-Gardener',
+      'Pixel-Perfect-Intro',
+    ]);
+    expect(curated.sideNotes.map((n) => n.slug)).toEqual([
+      'UI-Typography-Criteria',
+      'design-system-shape-color-semantics',
+      '건강한_이별_연민이_거둬지는_순간',
+    ]);
+  });
+
+  it('moves Figma Flexbox tutorial to archive and excludes sample test notes from front page', () => {
+    const curated = curateFrontPageNotes(sampleCorpus);
+    const frontSlugs = [
+      curated.leadNote?.slug,
+      ...curated.subNotes.map((n) => n.slug),
+      ...curated.sideNotes.map((n) => n.slug),
+    ];
+    expect(frontSlugs).not.toContain('Figma-AutoLayout-CSS-Flexbox');
+    expect(curated.archiveNotes.map((n) => n.slug)).toContain(
+      'Figma-AutoLayout-CSS-Flexbox'
+    );
+    expect(curated.archiveNotes.map((n) => n.slug)).not.toContain(
+      'Sample-Series-Part-1'
+    );
+  });
+
+  it('polishes bilingual front-page presentation while keeping slugs intact', () => {
+    const typographyNote = sampleCorpus.find(
+      (n) => n.slug === 'UI-Typography-Criteria'
+    )!;
+    const presentation = getFrontPagePresentation(typographyNote);
+    expect(presentation.kicker).toBe('UI Typography Criteria');
+    expect(presentation.title).toContain('타이포그래피');
+  });
+});

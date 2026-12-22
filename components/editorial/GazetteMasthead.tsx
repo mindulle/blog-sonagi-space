@@ -100,7 +100,7 @@ export function GazetteMasthead({
         </div>
 
         {/* Korean Subtitle */}
-        <p className="text-xs sm:text-sm font-semibold tracking-[0.35em] text-[var(--mds-color-text-secondary)] font-sans">
+        <p className="text-xs sm:text-sm font-semibold tracking-[0.35em] text-[var(--mds-color-text-secondary)] font-serif">
           민 들 레 정 원
         </p>
 
