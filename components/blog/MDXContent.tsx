@@ -22,7 +22,7 @@ const HEADING_TAGS = new Set(['h1', 'h2', 'h3', 'h4', 'h5', 'h6']);
  * 이 프로젝트의 next-mdx-remote 조합에서 rehype-slug 가
  * MDX 컴파일을 실패시키기 때문에 동일 동작을 직접 구현한다.
  *
- * ⚠️ lib/headings.ts 의 extractHeadings 와 반드시 동일한 규칙이어야 한다.
+ * [주의] lib/headings.ts 의 extractHeadings 와 반드시 동일한 규칙이어야 한다.
  *    (둘 다 github-slugger 로 h1~h6 을 문서 순서대로 slug)
  */
 function rehypeCustomSlug() {

@@ -7,7 +7,7 @@ const VISIBLE_LEVELS = [2, 3];
 /**
  * 원본 마크다운에서 목차(TOC)용 헤딩을 추출한다.
  *
- * ⚠️ 반드시 "원본 마크다운"을 넘겨야 한다. (렌더링된 HTML 아님)
+ * [주의] 반드시 "원본 마크다운"을 넘겨야 한다. (렌더링된 HTML 아님)
  *
  * id 생성은 MDXContent 의 rehypeCustomSlug 와 동일하게 github-slugger 를 사용한다.
  * GithubSlugger 는 중복 텍스트에 순번을 붙이므로, id 가 어긋나지 않도록
