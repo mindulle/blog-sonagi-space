@@ -242,11 +242,17 @@ function normalizeMarkdownForMdx(raw: string): string {
   // 1) 페이지 상단 H1과 중복되는 본문 첫 줄 H1 제거
   const text = raw.replace(/^\s*#\s+[^\n]+\n+/, '');
   // 2) 코드 블록/인라인 코드 제외 구간에서 CommonMark 우측 경계 실패(**...**조사) 보정
+  //    앞선 굵은 구간의 닫는 ** 와 다음 굵은 구간의 여는 ** 가 잘못 짝지어지거나
+  //    표 셀(|) 경계를 넘지 않도록 좌→우 순차 매칭한다.
   const segments = text.split(/(```[\s\S]*?```|`[^`\n]+`)/g);
   return segments
     .map((seg, idx) => {
       if (idx % 2 === 1) return seg;
-      return seg.replace(/\*\*([^\n*]+?)\*\*(?=[가-힣])/g, '<strong>$1</strong>');
+      return seg.replace(
+        /\*\*([^\n*|]+?)\*\*(?=[가-힣])|\*\*([^\n*|]+?)\*\*/g,
+        (match, followedByKo?: string) =>
+          followedByKo !== undefined ? `<strong>${followedByKo}</strong>` : match
+      );
     })
     .join('');
 }

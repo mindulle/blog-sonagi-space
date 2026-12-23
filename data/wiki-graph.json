@@ -170986,6 +170986,27 @@
       "visibility": "public",
       "val": 1,
       "group": "design"
+    },
+    {
+      "id": "atelier-sonagi-parasol-installation",
+      "title": "소나기 파라솔에서 초승달과 열기구까지 — 2,600개 필라멘트로 빚은 순수 웹 설치작품",
+      "visibility": "public",
+      "val": 1,
+      "group": "etc"
+    },
+    {
+      "id": "mindulle-single-seed-symbol",
+      "title": "비 오면 파라솔, 바람 불면 홀씨 — 민들레 단일 씨앗 심볼 리뉴얼 기록",
+      "visibility": "public",
+      "val": 1,
+      "group": "etc"
+    },
+    {
+      "id": "four-medium-design-grammar",
+      "title": "4대 매체의 시각·모션 문법 — 프로덕트 UI, 에디토리얼 웹, 모션그래픽, 게임 VFX의 경계",
+      "visibility": "public",
+      "val": 1,
+      "group": "etc"
     }
   ],
   "links": [
@@ -283324,6 +283345,38 @@
     {
       "source": "design-system-shape-color-semantics",
       "target": "the-gardener"
+    },
+    {
+      "source": "atelier-sonagi-parasol-installation",
+      "target": "mindulle-single-seed-symbol"
+    },
+    {
+      "source": "atelier-sonagi-parasol-installation",
+      "target": "four-medium-design-grammar"
+    },
+    {
+      "source": "four-medium-design-grammar",
+      "target": "case-study-editorial-system"
+    },
+    {
+      "source": "four-medium-design-grammar",
+      "target": "atelier-sonagi-parasol-installation"
+    },
+    {
+      "source": "mindulle-single-seed-symbol",
+      "target": "case-study-editorial-system"
+    },
+    {
+      "source": "mindulle-single-seed-symbol",
+      "target": "atelier-sonagi-parasol-installation"
+    },
+    {
+      "source": "mindulle-single-seed-symbol",
+      "target": "the-gardener"
+    },
+    {
+      "source": "mindulle-single-seed-symbol",
+      "target": "four-medium-design-grammar"
     }
   ]
 }

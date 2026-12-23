@@ -90,6 +90,38 @@ export default async function SeriesDetailPage({ params }: Props) {
             차례대로 정주행할 수 있습니다.
           </p>
 
+          {series === '소나기 디자인 시스템 만들기' && (
+            <aside
+              className="mb-6 border-l-2 px-4 py-3 text-sm leading-relaxed break-keep"
+              style={{
+                borderColor: 'var(--mds-color-brand-primary)',
+                backgroundColor: 'var(--mds-color-bg-surface)',
+                color: 'var(--mds-color-text-secondary)',
+              }}
+            >
+              <p>
+                <strong style={{ color: 'var(--mds-color-text-primary)' }}>
+                  아카이브 안내
+                </strong>{' '}
+                — 이 연재는 2025년 초기 구축 기록을 원문 그대로 보존하고
+                있습니다.
+                <br />
+                ‘소나기 디자인 시스템’은 이후 293개 정본 토큰과 에디토리얼 조판
+                규격을 갖춘{' '}
+                <a
+                  href="https://design.sonagi.space/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline underline-offset-4 font-medium"
+                  style={{ color: 'var(--mds-color-brand-primary-hover)' }}
+                >
+                  민들레 디자인 시스템(MDS)
+                </a>
+                으로 발전했습니다.
+              </p>
+            </aside>
+          )}
+
           <Link
             href={firstPostUrl}
             className="inline-flex items-center gap-2 px-4 py-2.5 font-mono text-xs font-bold uppercase tracking-wider transition-opacity hover:opacity-90"
