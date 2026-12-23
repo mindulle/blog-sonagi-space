@@ -38,22 +38,6 @@
       "hiddenNeighbors": 0
     },
     {
-      "id": "Sample-Series-Part-1",
-      "title": "샘플 시리즈 1편: 시작하기",
-      "visibility": "public",
-      "val": 1,
-      "group": "etc",
-      "hiddenNeighbors": 1
-    },
-    {
-      "id": "Sample-Series-Part-2",
-      "title": "샘플 시리즈 2편: 완성하기",
-      "visibility": "public",
-      "val": 1,
-      "group": "etc",
-      "hiddenNeighbors": 0
-    },
-    {
       "id": "The-Gardener",
       "title": "The Gardener: 디지털 정원사의 철학과 집필 원칙",
       "visibility": "public",
@@ -78,6 +62,14 @@
       "hiddenNeighbors": 1
     },
     {
+      "id": "atelier-sonagi-parasol-installation",
+      "title": "소나기 파라솔에서 초승달과 열기구까지 — 2,600개 필라멘트로 빚은 순수 웹 설치작품",
+      "visibility": "public",
+      "val": 1,
+      "group": "etc",
+      "hiddenNeighbors": 0
+    },
+    {
       "id": "case-study-editorial-system",
       "title": "조판 규칙을 코드로 강제한 지면 — 민들레 정원 케이스 스터디",
       "visibility": "public",
@@ -92,6 +84,22 @@
       "val": 1,
       "group": "design",
       "hiddenNeighbors": 1
+    },
+    {
+      "id": "four-medium-design-grammar",
+      "title": "4대 매체의 시각·모션 문법 — 프로덕트 UI, 에디토리얼 웹, 모션그래픽, 게임 VFX의 경계",
+      "visibility": "public",
+      "val": 1,
+      "group": "etc",
+      "hiddenNeighbors": 0
+    },
+    {
+      "id": "mindulle-single-seed-symbol",
+      "title": "비 오면 파라솔, 바람 불면 홀씨 — 민들레 단일 씨앗 심볼 리뉴얼 기록",
+      "visibility": "public",
+      "val": 1,
+      "group": "etc",
+      "hiddenNeighbors": 0
     },
     {
       "id": "sonagi-design-system-blog",
@@ -163,6 +171,34 @@
     {
       "source": "The-Gardener",
       "target": "sonagi-design-system-blog"
+    },
+    {
+      "source": "atelier-sonagi-parasol-installation",
+      "target": "mindulle-single-seed-symbol"
+    },
+    {
+      "source": "atelier-sonagi-parasol-installation",
+      "target": "four-medium-design-grammar"
+    },
+    {
+      "source": "four-medium-design-grammar",
+      "target": "case-study-editorial-system"
+    },
+    {
+      "source": "four-medium-design-grammar",
+      "target": "atelier-sonagi-parasol-installation"
+    },
+    {
+      "source": "mindulle-single-seed-symbol",
+      "target": "case-study-editorial-system"
+    },
+    {
+      "source": "mindulle-single-seed-symbol",
+      "target": "atelier-sonagi-parasol-installation"
+    },
+    {
+      "source": "mindulle-single-seed-symbol",
+      "target": "four-medium-design-grammar"
     }
   ]
 }

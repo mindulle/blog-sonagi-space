@@ -7,24 +7,27 @@ import type { Note } from './notes';
  * Front Page so design-craft, typography, and digital-gardener philosophy
  * lead the broadsheet edition while technical tutorials live in the archive.
  */
-const FRONT_PAGE_LEAD_SLUG = 'case-study-editorial-system';
+const FRONT_PAGE_LEAD_SLUG = 'atelier-sonagi-parasol-installation';
 
 const FRONT_PAGE_SUB_SLUGS = [
+  'four-medium-design-grammar',
+  'mindulle-single-seed-symbol',
+] as const;
+
+const FRONT_PAGE_SIDE_SLUGS = [
+  'case-study-editorial-system',
   'The-Gardener',
   'Pixel-Perfect-Intro',
 ] as const;
 
-const FRONT_PAGE_SIDE_SLUGS = [
+const FRONT_PAGE_ARCHIVE_ORDER = [
   'UI-Typography-Criteria',
   'design-system-shape-color-semantics',
   '건강한_이별_연민이_거둬지는_순간',
-] as const;
-
-const FRONT_PAGE_ARCHIVE_ORDER = [
   'Component-Handoff-Pipeline',
   'Design-Token-Variables',
-  'UXUI Portfolio Structure',
   'Figma-AutoLayout-CSS-Flexbox',
+  'UXUI Portfolio Structure',
   'sonagi-design-system',
   'sonagi-design-system-blog',
 ] as const;
@@ -41,6 +44,18 @@ export interface FrontPageTitlePresentation {
 }
 
 const FRONT_PAGE_TITLE_OVERRIDES: Record<string, FrontPageTitlePresentation> = {
+  'atelier-sonagi-parasol-installation': {
+    kicker: '2,600개 필라멘트로 빚은 순수 웹 설치작품',
+    title: '소나기 파라솔에서 초승달과 열기구까지',
+  },
+  'four-medium-design-grammar': {
+    kicker: 'Design & Motion Grammar',
+    title: '4대 매체의 시각·모션 문법: 프로덕트 UI에서 게임 VFX까지의 경계',
+  },
+  'mindulle-single-seed-symbol': {
+    kicker: 'Brand Identity Renewal',
+    title: '비 오면 파라솔, 바람 불면 홀씨: 민들레 단일 씨앗 심볼 리뉴얼 기록',
+  },
   'case-study-editorial-system': {
     kicker: '조판 규칙을 코드로 강제한 지면',
     title: '민들레 정원 케이스 스터디',

@@ -2,7 +2,9 @@ import { describe, it, expect } from 'vitest';
 import { curateFrontPageNotes, getFrontPagePresentation } from './curation';
 import type { Note } from './notes';
 
-function makeNote(overrides: Partial<Note> & { slug: string; title: string }): Note {
+function makeNote(
+  overrides: Partial<Note> & { slug: string; title: string }
+): Note {
   return {
     tags: [],
     created: '2026-09-01',
@@ -16,6 +18,24 @@ function makeNote(overrides: Partial<Note> & { slug: string; title: string }): N
 
 describe('Front-Page Editorial Curation', () => {
   const sampleCorpus: Note[] = [
+    makeNote({
+      slug: 'atelier-sonagi-parasol-installation',
+      title:
+        '소나기 파라솔에서 초승달과 열기구까지 — 2,600개 필라멘트로 빚은 순수 웹 설치작품',
+      created: '2026-12-23',
+    }),
+    makeNote({
+      slug: 'four-medium-design-grammar',
+      title:
+        '4대 매체의 시각·모션 문법 — 프로덕트 UI, 에디토리얼 웹, 모션그래픽, 게임 VFX의 경계',
+      created: '2026-12-22',
+    }),
+    makeNote({
+      slug: 'mindulle-single-seed-symbol',
+      title:
+        '비 오면 파라솔, 바람 불면 홀씨 — 민들레 단일 씨앗 심볼 리뉴얼 기록',
+      created: '2026-12-21',
+    }),
     makeNote({
       slug: 'case-study-editorial-system',
       title: '조판 규칙을 코드로 강제한 지면 — 민들레 정원 케이스 스터디',
@@ -61,17 +81,17 @@ describe('Front-Page Editorial Curation', () => {
     }),
   ];
 
-  it('features editorial design craft and gardener philosophy on the front page', () => {
+  it('features the newest flagship dispatches on the front page', () => {
     const curated = curateFrontPageNotes(sampleCorpus);
-    expect(curated.leadNote?.slug).toBe('case-study-editorial-system');
+    expect(curated.leadNote?.slug).toBe('atelier-sonagi-parasol-installation');
     expect(curated.subNotes.map((n) => n.slug)).toEqual([
-      'The-Gardener',
-      'Pixel-Perfect-Intro',
+      'four-medium-design-grammar',
+      'mindulle-single-seed-symbol',
     ]);
     expect(curated.sideNotes.map((n) => n.slug)).toEqual([
-      'UI-Typography-Criteria',
-      'design-system-shape-color-semantics',
-      '건강한_이별_연민이_거둬지는_순간',
+      'case-study-editorial-system',
+      'The-Gardener',
+      'Pixel-Perfect-Intro',
     ]);
   });
 

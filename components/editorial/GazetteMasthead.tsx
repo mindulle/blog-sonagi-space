@@ -1,4 +1,5 @@
 import React from 'react';
+import { MindulleSymbol } from '@/components/ui';
 
 export interface GazetteMastheadProps {
   vol?: string;
@@ -63,33 +64,8 @@ export function GazetteMasthead({
       {/* 4. Centerpiece: MINDULLE GARDEN (The Broadsheet Headline) */}
       <div className="py-6 sm:py-8 text-center flex flex-col items-center justify-center gap-2">
         <div className="flex items-center justify-center gap-3">
-          {/* Small 1-color sprout symbol */}
-          <svg
-            data-motif="masthead"
-            width="20"
-            height="20"
-            viewBox="0 0 32 32"
-            fill="none"
-            className="text-[var(--mds-color-brand-primary)]"
-            aria-hidden="true"
-          >
-            <line
-              x1="16"
-              y1="14"
-              x2="16"
-              y2="28"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-            />
-            <path
-              d="M 6 15 C 6 7, 14 3, 26 9"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-            />
-            <circle cx="16" cy="12" r="3.5" fill="currentColor" />
-          </svg>
+          {/* Canonical Option 1: THE SINGLE SEED symbol */}
+          <MindulleSymbol size={28} data-motif="masthead" aria-hidden="true" />
 
           <h1
             className="text-xl sm:text-3xl md:text-4xl font-bold tracking-[0.12em] sm:tracking-[0.28em] text-[var(--mds-color-text-primary)] uppercase"

@@ -101,7 +101,7 @@
   },
   "components/editorial/GazetteMasthead.tsx": {
     "tailwindcss/no-arbitrary-value": {
-      "count": 18
+      "count": 17
     }
   },
   "components/editorial/HairlineRule.tsx": {
