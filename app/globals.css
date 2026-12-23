@@ -16,7 +16,7 @@
   대신 아래 @source 로 컴포넌트 번들을 스캔 대상에 포함시켜
   앱의 Tailwind 가 필요한 유틸리티를 직접 생성한다.
 
-  ⚠️ 알려진 제약
+  [주의] 알려진 제약
   @mindulle/ui 의 Input 컴포넌트만 아직 레거시 `.sng-input` 클래스를 쓴다.
   그 클래스는 Tailwind 유틸리티가 아니라서 이 방식으로는 생성되지 않으므로,
   Input 을 직접 가져다 쓰면 스타일이 적용되지 않는다.
@@ -411,9 +411,22 @@
 
 .sng-wikilink::before,
 .prose a.wikilink::before {
-  content: '📄 ';
-  font-size: 0.85em;
+  content: '';
+  display: inline-block;
+  width: 0.9em;
+  height: 0.9em;
+  flex-shrink: 0;
+  background-color: currentColor;
   opacity: 0.8;
+  /* 2px monochrome MdsDocumentIcon mask-image (currentColor adapts to light/dark/hover) */
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/%3E%3Cpolyline points='14 2 14 8 20 8'/%3E%3Cline x1='16' y1='13' x2='8' y2='13'/%3E%3Cline x1='16' y1='17' x2='8' y2='17'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/%3E%3Cpolyline points='14 2 14 8 20 8'/%3E%3Cline x1='16' y1='13' x2='8' y2='13'/%3E%3Cline x1='16' y1='17' x2='8' y2='17'/%3E%3C/svg%3E");
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
 }
 
 .sng-wikilink:hover,

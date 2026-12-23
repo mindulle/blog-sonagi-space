@@ -8,7 +8,7 @@ import { initNoteCache, remarkWikilinks } from './remark-wikilinks';
 import noteSummaries from '../public/note-summaries.json';
 
 /** 본문에서 사람이 읽는 첫 문단을 찾을 때 건너뛰는 구조적 마크다운 줄 */
-const STRUCTURAL_LINE = /^(#|>|!\[|```|---|\|?\s*:?-{3,}|\[!\w+\]|📚)/;
+const STRUCTURAL_LINE = /^(#|>|!\[|```|---|\|?\s*:?-{3,}|\[!\w+\]|\u{1F4DA})/u;
 
 const notesDirectory = path.join(process.cwd(), 'content/notes');
 
