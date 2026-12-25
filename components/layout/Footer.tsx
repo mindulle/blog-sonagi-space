@@ -80,15 +80,6 @@ export function Footer() {
                 Atelier
               </a>
               <a
-                href="https://code.sonagi.space"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="코드 실습장 (새 창으로 열림)"
-                className="inline-flex items-center justify-center min-h-11 min-w-11 px-1.5 transition-colors text-text-secondary hover:text-brand-primary-hover"
-              >
-                Code
-              </a>
-              <a
                 href="https://check.sonagi.space/"
                 target="_blank"
                 rel="noopener noreferrer"
