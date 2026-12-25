@@ -162,8 +162,10 @@ className="text-neutral-900 dark:text-neutral-100"
 | --- | --- | --- |
 | 쇼룸 / atelier | atelier.sonagi.space | sonagi-portfolio |
 | 실험 / demo | demo.sonagi.space | sonagi-demo |
-| 코드 / code | code.sonagi.space | sonagi-playgrounds |
+| 코드 / code | `code.sonagi.space` 퇴역 → ide.sonagi.space (비공개·Cloudflare Access) | sonagi-code |
 | 정원 / blog | blog.sonagi.space | blog-sonagi-space |
 | MDS / design | design.sonagi.space | mindulle-design-system |
 
 `lab.sonagi.space`는 내부 서비스용 이름이다. 공개 표면에 쓰지 않는다.
+
+`code.sonagi.space`는 2026-12-25 퇴역(410 Gone)했고, 공개 `mindulle/sonagi-code` GitHub 저장소는 StackBlitz/CodeSandbox·GitHub Pages Academic 예제 링크 보존을 위해 유지한다. 대체 `ide.sonagi.space`는 소유자 전용 Cloudflare Access 표면이므로 공개 블로그 푸터·공개 문서에 노출하지 않는다.
