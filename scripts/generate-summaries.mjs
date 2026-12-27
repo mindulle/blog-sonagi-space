@@ -52,6 +52,9 @@ for (const fileName of files) {
 
   if (data.published !== true) continue;
 
+  const wordCount = content.trim().split(/\s+/).filter(Boolean).length;
+  const readingMinutes = Math.max(1, Math.ceil(wordCount / 220));
+
   summaries[slug] = {
     slug,
     title: data.title || slug,
@@ -64,6 +67,7 @@ for (const fileName of files) {
     coverImage: data.coverImage || '',
     series: data.series || '',
     seriesOrder: data.seriesOrder || null,
+    readingMinutes,
     excerpt: data.excerpt || extractExcerpt(content),
   };
 }

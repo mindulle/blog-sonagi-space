@@ -4,7 +4,7 @@ import React, { useEffect, useState, useSyncExternalStore } from 'react';
 import {
   applyTheme,
   readStoredTheme,
-  THEME_CHANGE_EVENT,
+  subscribeTheme,
   type MdsTheme,
 } from '@/lib/theme';
 
@@ -48,15 +48,6 @@ function MoonIcon() {
 }
 
 const emptySubscribe = () => () => {};
-
-function subscribeTheme(callback: () => void) {
-  window.addEventListener(THEME_CHANGE_EVENT, callback);
-  window.addEventListener('storage', callback);
-  return () => {
-    window.removeEventListener(THEME_CHANGE_EVENT, callback);
-    window.removeEventListener('storage', callback);
-  };
-}
 
 /**
  * Sister-publication DAY ↔ NIGHT monochrome Sun/Moon sliding pill switch.

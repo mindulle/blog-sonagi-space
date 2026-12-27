@@ -154,7 +154,7 @@ export function UnifiedDetail({
             {showCategoryBadge && note.category && (
               <Link
                 href={`/notes?category=${note.category}`}
-                className="uppercase mds-link"
+                className="inline-flex items-center min-h-11 px-1 uppercase mds-link"
                 style={{
                   color: 'var(--mds-color-text-secondary)',
                   letterSpacing: '0.16em',
@@ -189,7 +189,7 @@ export function UnifiedDetail({
           {/* 리드문(Deck) */}
           {showDeck && (
             <p
-              className="text-lg sm:text-xl italic leading-relaxed break-keep"
+              className="mds-editorial-deck italic break-keep"
               style={{
                 color: 'var(--mds-color-text-secondary)',
                 fontFamily: 'var(--font-cinematic, serif)',

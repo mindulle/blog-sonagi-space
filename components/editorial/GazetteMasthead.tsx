@@ -48,17 +48,14 @@ export function GazetteMasthead({
 
       {/* 2. Top Editorial Meta Line */}
       <div
-        className="py-2.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs tracking-wider sm:tracking-widest uppercase font-mono sm:grid sm:grid-cols-3 sm:items-center sm:gap-3"
+        className="py-2.5 flex items-center justify-between gap-x-3 text-xs tracking-wider sm:tracking-widest uppercase font-mono sm:grid sm:grid-cols-3 sm:items-center sm:gap-3"
         style={{ color: 'var(--mds-color-text-secondary)' }}
       >
-        <span className="order-1 font-semibold tabular-nums whitespace-nowrap sm:order-1 sm:justify-self-start">
+        <span className="font-semibold tabular-nums whitespace-nowrap sm:justify-self-start">
           {vol} • {issue}
         </span>
-        <span className="order-2 tabular-nums whitespace-nowrap sm:order-3 sm:justify-self-end">
-          {currentDate}
-        </span>
         <span
-          className="order-3 w-full text-center font-bold tracking-widest whitespace-nowrap sm:order-2 sm:w-auto sm:justify-self-center"
+          className="hidden sm:inline text-center font-bold tracking-widest whitespace-nowrap sm:justify-self-center"
           style={{
             fontFamily: 'var(--font-cinematic, serif)',
             color: 'var(--mds-color-text-primary)',
@@ -66,6 +63,9 @@ export function GazetteMasthead({
           }}
         >
           MINDULLE JOURNAL
+        </span>
+        <span className="tabular-nums whitespace-nowrap sm:justify-self-end">
+          {currentDate}
         </span>
       </div>
 
@@ -107,15 +107,20 @@ export function GazetteMasthead({
         </p>
 
         <p
-          className="text-xs sm:text-sm italic tracking-normal mt-1"
+          className="text-xs sm:text-sm italic tracking-normal mt-1 text-balance break-keep"
           style={{
             fontFamily: 'var(--font-cinematic, serif)',
             color: 'var(--mds-color-text-secondary)',
             maxWidth: '540px',
+            textWrap: 'balance',
+            wordBreak: 'keep-all',
+            fontFeatureSettings: '"lnum" 1',
+            fontVariantNumeric: 'lining-nums',
           }}
         >
-          &ldquo;규칙으로 조판하고, 특집호(Special Issues)로 묶어 발행하는
-          에디토리얼 저널&rdquo;
+          &ldquo;규칙으로 조판하고,{' '}
+          <span className="whitespace-nowrap">특집호(Special Issues)로</span>{' '}
+          묶어 발행하는 에디토리얼 저널&rdquo;
         </p>
       </div>
 

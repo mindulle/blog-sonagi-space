@@ -29,11 +29,6 @@
       "count": 4
     }
   },
-  "components/blog/NotesGarden.tsx": {
-    "tailwindcss/no-arbitrary-value": {
-      "count": 8
-    }
-  },
   "components/blog/PostHeader.tsx": {
     "tailwindcss/no-arbitrary-value": {
       "count": 2

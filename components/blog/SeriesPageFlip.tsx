@@ -101,8 +101,21 @@ export function isFlipTouchTargetBlocked(target: EventTarget | null): boolean {
 }
 
 /**
+ * Returns true on narrow viewports (< 1280px) or ANY touch-capable device
+ * (including landscape tablets >= 1280px CSS width such as Xiaoxin Pad).
+ */
+export function isTouchSwipeEnabled(): boolean {
+  if (typeof window === 'undefined') return false;
+  return (
+    window.innerWidth < 1280 ||
+    (typeof navigator !== 'undefined' && navigator.maxTouchPoints > 0) ||
+    Boolean(window.matchMedia?.('(pointer: coarse)').matches)
+  );
+}
+
+/**
  * Evaluates intentional horizontal touch swipe thresholds:
- * |dx| >= 84px, |dx| >= 2.2 * |dy|, elapsed < 500ms.
+ * |dx| >= 64px, |dx| >= 1.8 * |dy|, elapsed < 650ms.
  * Swipe left (dx < 0) -> 'next', swipe right (dx > 0) -> 'prev'.
  */
 export function evaluateSwipeDirection(
@@ -110,11 +123,11 @@ export function evaluateSwipeDirection(
   dy: number,
   elapsedMs: number
 ): ViewTransitionDirection | null {
-  if (elapsedMs >= 500 || elapsedMs < 0) return null;
+  if (elapsedMs >= 650 || elapsedMs < 0) return null;
   const absX = Math.abs(dx);
   const absY = Math.abs(dy);
-  if (absX < 84) return null;
-  if (absX < 2.2 * absY) return null;
+  if (absX < 64) return null;
+  if (absX < 1.8 * absY) return null;
   return dx < 0 ? 'next' : 'prev';
 }
 
@@ -122,7 +135,7 @@ export function evaluateSwipeDirection(
  * Series Left/Right Page-Flip Navigation:
  * - Outer viewport book-tab <a> arrows on desktop (>= 1280px, cleanly above margin backdrop)
  * - Keyboard ArrowLeft / ArrowRight flipping with strict input/slider/mini-plate guards
- * - Mobile/Tablet (< 1280px) guarded horizontal swipe flipping
+ * - Guarded horizontal swipe flipping on mobile & touch-capable tablets (any viewport width)
  */
 export function SeriesPageFlip({
   prev,
@@ -163,7 +176,7 @@ export function SeriesPageFlip({
     } | null = null;
 
     const onTouchStart = (event: TouchEvent) => {
-      if (window.innerWidth >= 1280 || event.touches.length !== 1) {
+      if (!isTouchSwipeEnabled() || event.touches.length !== 1) {
         touchStart = null;
         return;
       }

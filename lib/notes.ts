@@ -33,6 +33,7 @@ export interface Note {
   coverImage?: string;
   series?: string;
   seriesOrder?: number;
+  readingMinutes?: number;
 }
 
 export interface NoteWithContent extends Note {
@@ -155,6 +156,10 @@ export function getAllNotes(): Note[] {
       coverImage: (summary.coverImage as string) || '',
       series: (summary.series as string) || '',
       seriesOrder: (summary.seriesOrder as number) || undefined,
+      readingMinutes:
+        typeof summary.readingMinutes === 'number'
+          ? summary.readingMinutes
+          : undefined,
       excerpt: (summary.excerpt as string) || '',
     }))
     .sort((a, b) => (a.created < b.created ? 1 : -1));
@@ -183,6 +188,10 @@ export function getNoteBySlug(slug: string): NoteWithContent | null {
       coverImage: (data.coverImage as string) || '',
       series: (data.series as string) || '',
       seriesOrder: (data.seriesOrder as number) || undefined,
+      readingMinutes: Math.max(
+        1,
+        Math.ceil(content.trim().split(/\s+/).filter(Boolean).length / 220)
+      ),
       excerpt: (data.excerpt as string) || extractExcerpt(content),
       content: processedContent.toString(),
       rawContent: content,

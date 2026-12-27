@@ -1316,6 +1316,15 @@ summary:focus-visible,
   transform: scale(1);
 }
 
+.dark .mds-theme-switch[data-theme-mounted='false'] .mds-theme-switch__thumb-icon--sun {
+  opacity: 0;
+}
+
+.dark .mds-theme-switch[data-theme-mounted='false'] .mds-theme-switch__thumb-icon--moon {
+  opacity: 1;
+  transform: scale(1);
+}
+
 /* 4. Native MPA @view-transition — Bidirectional 2px Amber Wipe */
 @view-transition {
   navigation: auto;
@@ -1917,6 +1926,38 @@ summary:focus-visible,
   border-radius: 9999px;
   background-color: var(--mds-color-brand-primary);
   cursor: pointer;
+}
+
+/* 9. Optical Lining Numerals & Balanced Italic Deck (Cormorant Garamond + Noto Serif KR) */
+.font-serif,
+.mds-editorial-deck {
+  font-feature-settings: 'lnum' 1;
+  font-variant-numeric: lining-nums;
+}
+
+.mds-editorial-deck {
+  font-size: 1.0625rem;
+  line-height: 1.72;
+  letter-spacing: -0.005em;
+  text-wrap: pretty;
+}
+
+@media (min-width: 640px) {
+  .mds-editorial-deck {
+    font-size: 1.1875rem;
+    line-height: 1.68;
+  }
+}
+
+/* 10. /notes Streamlined 4-Column Editorial Index Table */
+.mds-archive-grid {
+  grid-template-columns: 140px 156px minmax(0, 1fr) 64px;
+  column-gap: 1rem;
+}
+
+.mds-archive-row:hover,
+.mds-archive-row:focus-within {
+  background-color: var(--mds-color-bg-surface);
 }
 
 /* Reduced Motion Overrides for Special Issues V2 */
