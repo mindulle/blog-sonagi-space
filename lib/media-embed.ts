@@ -166,12 +166,10 @@ export function resolveEmbedUrl(rawUrl: string): ResolvedEmbed {
     };
   }
 
-  // 4. Sonagi Draw (`draw.sonagi.space`) — ensure `embed=1` query param
+  // 4. Sonagi Draw (`draw.sonagi.space`) — unconditionally enforce `embed=1`
   if (host === 'draw.sonagi.space') {
     const normalized = new URL(parsed.toString());
-    if (!normalized.searchParams.has('embed')) {
-      normalized.searchParams.set('embed', '1');
-    }
+    normalized.searchParams.set('embed', '1');
     return {
       allowed: true,
       embedUrl: normalized.toString(),

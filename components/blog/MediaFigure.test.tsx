@@ -63,10 +63,20 @@ describe('MediaFigure & Click-to-Zoom Lightbox', () => {
     fireEvent.click(closeBtn);
     expect(screen.queryByRole('dialog')).toBeNull();
 
-    // Re-open and close via backdrop click
+    // Re-open and verify Tab / Shift+Tab focus stays trapped inside the open dialog
     fireEvent.click(trigger);
-    const backdrop = screen.getByRole('dialog');
-    fireEvent.click(backdrop);
+    const openDialog = screen.getByRole('dialog');
+    const trappedCloseBtn = screen.getByRole('button', {
+      name: '이미지 확대 닫기',
+    });
+    trappedCloseBtn.focus();
+    fireEvent.keyDown(window, { key: 'Tab' });
+    expect(openDialog.contains(document.activeElement)).toBe(true);
+    fireEvent.keyDown(window, { key: 'Tab', shiftKey: true });
+    expect(openDialog.contains(document.activeElement)).toBe(true);
+
+    // Close via backdrop click
+    fireEvent.click(openDialog);
     expect(screen.queryByRole('dialog')).toBeNull();
   });
 

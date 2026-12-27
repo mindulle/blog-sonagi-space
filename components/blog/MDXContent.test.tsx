@@ -158,6 +158,34 @@ const untouched = x == y;
     }
   });
 
+  it('intercepts fenced ```abc blocks before rehypeHighlight and routes them to AbcNotationBlock', async () => {
+    const mdx = `
+\`\`\`abc
+X:1
+T:Mindulle Rain Motif
+M:4/4
+L:1/8
+K:C
+E2 G2 c2 B2 | A2 E2 G4 |]
+\`\`\`
+
+<AbcNotation
+  title="Explicit Score"
+  caption="직접 마운트한 ABC 컴포넌트"
+  notation="X:1\nT:Inline\nK:C\nC D E F |"
+/>
+`;
+
+    const { container } = await renderMdx(mdx);
+    const abcBlocks = container.querySelectorAll('[data-abc-block="true"]');
+    expect(abcBlocks).toHaveLength(2);
+    expect(abcBlocks[0].textContent).toContain('Mindulle Rain Motif');
+    expect(abcBlocks[1].textContent).toContain('Explicit Score');
+    expect(abcBlocks[1].textContent).toContain('직접 마운트한 ABC 컴포넌트');
+    // Must not be rendered as a highlighted <code class="hljs"> block
+    expect(container.querySelectorAll('code.hljs')).toHaveLength(0);
+  });
+
   it('compiles all 16 existing published notes cleanly with rehypeObsidianFeatures and rehypeUnwrapImages enabled', async () => {
     const publishedNotes = getAllNotes().filter((n) => n.published);
     expect(publishedNotes).toHaveLength(16);

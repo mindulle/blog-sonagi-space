@@ -3,13 +3,18 @@ import { MDXRemote } from 'next-mdx-remote/rsc';
 import remarkGfm from 'remark-gfm';
 import rehypeHighlight from 'rehype-highlight';
 import { remarkWikilinks } from '@/lib/remark-wikilinks';
-import { rehypeObsidianFeatures, rehypeUnwrapImages } from '@/lib/rehype-media';
+import {
+  rehypeAbcBlocks,
+  rehypeObsidianFeatures,
+  rehypeUnwrapImages,
+} from '@/lib/rehype-media';
 import Link from 'next/link';
 import { WikiLinkPreview } from './WikiLinkPreview';
 import { Sidenote } from './Sidenote';
 import { Figure, MediaFigure } from './MediaFigure';
 import { Embed } from './MediaEmbed';
 import { Video } from './MediaVideo';
+import { AbcNotation, AbcNotationBlock } from './AbcNotationBlock';
 import {
   BaselineMeasurePlate,
   MotionPhysicsComparatorPlate,
@@ -72,11 +77,16 @@ interface CustomImgProps extends React.ImgHTMLAttributes<HTMLImageElement> {
   'data-inline'?: string;
 }
 
+interface CustomPreProps extends React.HTMLAttributes<HTMLPreElement> {
+  'data-abc-notation'?: string;
+}
+
 export const mdxComponents = {
   Sidenote,
   Figure,
   Embed,
   Video,
+  AbcNotation,
   ParasolSeedMorphPlate,
   MotionPhysicsComparatorPlate,
   BaselineMeasurePlate,
@@ -116,16 +126,22 @@ export const mdxComponents = {
     children,
     className = '',
     style,
+    'data-abc-notation': abcNotation,
     ...rest
-  }: React.HTMLAttributes<HTMLPreElement>) => (
-    <pre
-      {...rest}
-      className={`overflow-x-auto max-w-full border rounded-none ${className}`}
-      style={{ borderColor: 'var(--mds-color-border-default)', ...style }}
-    >
-      {children}
-    </pre>
-  ),
+  }: CustomPreProps) => {
+    if (typeof abcNotation === 'string' && abcNotation.trim().length > 0) {
+      return <AbcNotationBlock notation={abcNotation} />;
+    }
+    return (
+      <pre
+        {...rest}
+        className={`overflow-x-auto max-w-full border rounded-none ${className}`}
+        style={{ borderColor: 'var(--mds-color-border-default)', ...style }}
+      >
+        {children}
+      </pre>
+    );
+  },
   img: ({
     src,
     alt = '',
@@ -252,6 +268,7 @@ export function normalizeMarkdownForMdx(raw: string): string {
 export const mdxOptions = {
   remarkPlugins: [remarkGfm, remarkWikilinks],
   rehypePlugins: [
+    rehypeAbcBlocks,
     rehypeHighlight,
     rehypeUnwrapImages,
     rehypeObsidianFeatures,

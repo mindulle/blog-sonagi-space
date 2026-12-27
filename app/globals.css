@@ -2450,10 +2450,94 @@ summary:focus-visible,
   color: var(--mds-color-text-secondary);
 }
 
+/* 13. Dynamic ABC.js Sheet Music Block (MDS ED. 06 DAY & NIGHT Ink Tokens) */
+.mds-abc-block {
+  display: block;
+  width: 100%;
+  margin: 1.75rem 0;
+  border: 1px solid var(--mds-color-border-default);
+  border-radius: var(--mds-radius-sm, 4px);
+  background-color: var(--mds-color-bg-surface);
+  overflow: hidden;
+}
+
+.mds-abc-stage {
+  background-color: var(--mds-color-bg-surface);
+  color: var(--mds-color-text-primary);
+}
+
+.mds-abc-canvas {
+  color: var(--mds-color-text-primary);
+}
+
+.mds-abc-canvas svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: var(--mds-color-text-primary);
+}
+
+.mds-abc-canvas svg text {
+  fill: var(--mds-color-text-primary);
+}
+
+.mds-abc-canvas .abcjs-note_selected,
+.mds-abc-canvas .abcjs-highlight {
+  fill: var(--mds-color-brand-primary);
+  stroke: var(--mds-color-brand-primary);
+}
+
+.mds-abc-play-btn {
+  border: 1px solid var(--mds-color-border-default);
+  border-radius: var(--mds-radius-sm, 4px);
+  background-color: var(--mds-color-bg-surface);
+  color: var(--mds-color-text-primary);
+  cursor: pointer;
+  letter-spacing: 0.08em;
+  transition:
+    border-color 140ms ease,
+    color 140ms ease,
+    background-color 140ms ease;
+}
+
+.mds-abc-play-btn:hover:not(:disabled),
+.mds-abc-play-btn:focus-visible:not(:disabled) {
+  border-color: var(--mds-color-brand-primary);
+  color: var(--mds-color-brand-primary);
+  background-color: color-mix(
+    in srgb,
+    var(--mds-color-brand-primary) 10%,
+    transparent
+  );
+}
+
+.mds-abc-play-btn[aria-pressed='true'] {
+  border-color: var(--mds-color-brand-primary);
+  background-color: var(--mds-color-brand-primary);
+  color: var(--mds-color-text-inverse);
+}
+
+.mds-abc-play-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.mds-abc-source,
+.prose .mds-abc-source {
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--mds-color-border-default);
+  border-radius: 0;
+  background-color: var(--mds-color-bg-base);
+  color: var(--mds-color-text-secondary);
+  line-height: 1.6;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .mds-media-figure__zoom-hint,
   .mds-media-ext-link,
-  .mds-lightbox-close {
+  .mds-lightbox-close,
+  .mds-abc-play-btn {
     transition: none !important;
   }
 }

@@ -63,7 +63,7 @@ describe('resolveEmbedUrl — allowlist & normalization', () => {
     }
   });
 
-  it('allows draw.sonagi.space and automatically ensures embed=1 query param', () => {
+  it('allows draw.sonagi.space and unconditionally enforces embed=1 query param', () => {
     const withoutParam = resolveEmbedUrl('https://draw.sonagi.space/scene/42');
     expect(withoutParam.allowed).toBe(true);
     if (withoutParam.allowed) {
@@ -74,12 +74,23 @@ describe('resolveEmbedUrl — allowlist & normalization', () => {
       expect(withoutParam.provider).toBe('DRAW.SONAGI.SPACE');
     }
 
-    const withExistingParam = resolveEmbedUrl(
-      'https://draw.sonagi.space/scene/42?embed=1&theme=dark'
+    const withFileParam = resolveEmbedUrl(
+      'https://draw.sonagi.space/?file=blog-space-cross-architecture.tldr'
     );
-    expect(withExistingParam.allowed).toBe(true);
-    if (withExistingParam.allowed) {
-      expect(withExistingParam.embedUrl).toBe(
+    expect(withFileParam.allowed).toBe(true);
+    if (withFileParam.allowed) {
+      expect(withFileParam.embedUrl).toBe(
+        'https://draw.sonagi.space/?file=blog-space-cross-architecture.tldr&embed=1'
+      );
+    }
+
+    // Even if an author pastes ?embed=0, embed=1 must be strictly enforced
+    const withEmbedZero = resolveEmbedUrl(
+      'https://draw.sonagi.space/scene/42?embed=0&theme=dark'
+    );
+    expect(withEmbedZero.allowed).toBe(true);
+    if (withEmbedZero.allowed) {
+      expect(withEmbedZero.embedUrl).toBe(
         'https://draw.sonagi.space/scene/42?embed=1&theme=dark'
       );
     }

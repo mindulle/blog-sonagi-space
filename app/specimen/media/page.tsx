@@ -48,6 +48,13 @@ YouTube URL은 프라이버시 강화 도메인(\`youtube-nocookie.com/embed/...
   aspect="16/10"
 />
 
+<Embed
+  url="https://draw.sonagi.space/?file=blog-space-cross-architecture.tldr"
+  title="blog.sonagi.space 전 페이지 와이어플로우"
+  aspect="16/10"
+  caption="sonagi-draw (.tldr) 멀티페이지 도면 라이브 임베드 (?embed=1 자동 적용)"
+/>
+
 허용 목록에 없는 출처나 비보안 프로토콜은 \`<iframe>\`을 마운트하지 않고 정적 안전 폴백 카드로 차단합니다.
 
 <Embed
@@ -87,6 +94,21 @@ YouTube URL은 프라이버시 강화 도메인(\`youtube-nocookie.com/embed/...
 \`\`\`ts
 // 코드 블록 안의 == 연산자는 <mark>로 변환되지 않아야 합니다.
 const isStrictEqual = a == b && c === d;
+\`\`\`
+
+## 5. Dynamic ABC.js Sheet Music (Score & Synth)
+
+일반 마크다운 펜스 코드 블록(\`\`\`abc)으로 작성한 악보는 \`rehypeAbcBlocks\`가 원문을 보존한 채 지연 로딩 \`AbcNotationBlock\`으로 승격합니다. \`abcjs\`는 클라이언트 마운트 시점에만 동적 임포트되므로 악보가 없는 일반 노트 번들에는 0 KB로 유지됩니다.
+
+\`\`\`abc
+X:1
+T:Mindulle Rain Motif
+M:4/4
+L:1/8
+Q:1/4=84
+K:C
+"C" E2 G2 c2 B2 | "Am" A2 E2 G4 | "F" F2 A2 c2 A2 | "G" G6 z2 |
+"C" e2 d2 c2 G2 | "F" A2 c2 B2 A2 | "Dm7" G2 F2 "G7" E2 D2 | "C" C8 |]
 \`\`\`
 `;
 

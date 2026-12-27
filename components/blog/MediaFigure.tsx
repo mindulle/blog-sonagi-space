@@ -26,6 +26,15 @@ export interface MediaFigureProps {
  * in a 1px MDS editorial frame with a monospace `FIG.` caption strip and
  * accessible fullscreen Lightbox modal.
  */
+const FOCUSABLE_SELECTOR = [
+  'a[href]',
+  'button:not([disabled])',
+  'textarea:not([disabled])',
+  'input:not([disabled])',
+  'select:not([disabled])',
+  '[tabindex]:not([tabindex="-1"])',
+].join(', ');
+
 export function MediaFigure({
   src,
   alt = '',
@@ -36,6 +45,7 @@ export function MediaFigure({
 }: MediaFigureProps) {
   const [isOpen, setIsOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
 
   const safeSrc = sanitizeMediaSrc(src);
@@ -64,6 +74,40 @@ export function MediaFigure({
       if (event.key === 'Escape') {
         event.preventDefault();
         closeLightbox();
+        return;
+      }
+
+      if (event.key === 'Tab') {
+        const dialog = dialogRef.current;
+        if (!dialog) return;
+
+        const focusables = Array.from(
+          dialog.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)
+        );
+        if (focusables.length === 0) {
+          event.preventDefault();
+          return;
+        }
+
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        const active = document.activeElement as HTMLElement | null;
+
+        if (focusables.length === 1) {
+          event.preventDefault();
+          first.focus();
+          return;
+        }
+
+        if (event.shiftKey) {
+          if (!active || active === first || !dialog.contains(active)) {
+            event.preventDefault();
+            last.focus();
+          }
+        } else if (!active || active === last || !dialog.contains(active)) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     };
 
@@ -105,6 +149,7 @@ export function MediaFigure({
     isOpen && typeof document !== 'undefined'
       ? createPortal(
           <div
+            ref={dialogRef}
             className="mds-lightbox-backdrop"
             role="dialog"
             aria-modal="true"

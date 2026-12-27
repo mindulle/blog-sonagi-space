@@ -10,6 +10,58 @@ const HIGHLIGHT_SKIP_TAGS = new Set([
   'mark',
 ]);
 
+function extractPlainText(node: ElementContent | Element): string {
+  if (node.type === 'text') {
+    return typeof node.value === 'string' ? node.value : '';
+  }
+  if (node.type === 'element' && Array.isArray(node.children)) {
+    return node.children.map(extractPlainText).join('');
+  }
+  return '';
+}
+
+function hasAbcLanguageClass(codeEl: Element): boolean {
+  const rawClass: unknown = codeEl.properties?.className;
+  const classes: string[] = Array.isArray(rawClass)
+    ? rawClass.map(String)
+    : typeof rawClass === 'string'
+      ? rawClass.split(/\s+/)
+      : [];
+  return classes.some((cls) => cls === 'language-abc' || cls === 'lang-abc');
+}
+
+/**
+ * Intercepts Markdown fenced ```` ```abc ```` blocks BEFORE `rehypeHighlight`
+ * so syntax highlighting cannot corrupt raw ABC notation text.
+ *
+ * Replaces `<pre><code class="language-abc">...</code></pre>` with a clean
+ * `<pre data-abc-notation="...">` marker that `MDXContent` routes to the
+ * lazily loaded `AbcNotationBlock` client component.
+ */
+export function rehypeAbcBlocks() {
+  return (tree: Root) => {
+    visit(tree, 'element', (node: Element) => {
+      if (node.tagName !== 'pre') return;
+      if (!Array.isArray(node.children) || node.children.length === 0) return;
+
+      const codeChild = node.children.find(
+        (child): child is Element =>
+          child.type === 'element' && child.tagName === 'code'
+      );
+      if (!codeChild || !hasAbcLanguageClass(codeChild)) return;
+
+      const rawNotation = extractPlainText(codeChild).trim();
+      if (!rawNotation) return;
+
+      node.properties = {
+        ...(node.properties ?? {}),
+        'data-abc-notation': rawNotation,
+      };
+      node.children = [];
+    });
+  };
+}
+
 function isWhitespaceText(node: ElementContent): boolean {
   return node.type === 'text' && node.value.trim() === '';
 }

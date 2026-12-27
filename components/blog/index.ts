@@ -28,5 +28,7 @@ export { MediaEmbed, Embed } from './MediaEmbed';
 export type { MediaEmbedProps, EmbedAspect } from './MediaEmbed';
 export { MediaVideo, Video } from './MediaVideo';
 export type { MediaVideoProps } from './MediaVideo';
+export { AbcNotationBlock, AbcNotation } from './AbcNotationBlock';
+export type { AbcNotationBlockProps } from './AbcNotationBlock';
 
 export type { Heading } from './TableOfContents';
