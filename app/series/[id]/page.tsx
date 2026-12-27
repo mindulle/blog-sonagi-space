@@ -1,10 +1,7 @@
 import { getAllSeries } from '@/lib/series';
 import { Container } from '@/components/ui/Container';
 import { HairlineRule } from '@/components/editorial';
-import {
-  MonolinePlateSvg,
-  resolvePlateVariant,
-} from '@/components/editorial/MonolinePlateSvg';
+import { SeriesBookplateFrame } from '@/components/editorial/bookplates';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 
@@ -55,7 +52,6 @@ export default async function SeriesDetailPage({ params }: Props) {
   const { series, total, entries, issueNumber, subtitle, editionTag } =
     seriesData;
   const firstPostUrl = entries.length > 0 ? `/notes/${entries[0].slug}` : '#';
-  const plateVariant = resolvePlateVariant(series);
 
   return (
     <Container className="py-12 md:py-16">
@@ -164,13 +160,13 @@ export default async function SeriesDetailPage({ params }: Props) {
 
             <div className="md:col-span-4">
               <div
-                className="border-2 rounded-sm p-3"
+                className="border-2 rounded-sm p-3 max-w-xs mx-auto"
                 style={{
                   borderColor: 'var(--mds-color-text-primary)',
                   backgroundColor: 'var(--mds-color-bg-surface)',
                 }}
               >
-                <MonolinePlateSvg variant={plateVariant} seedKey={series} />
+                <SeriesBookplateFrame series={series} />
               </div>
             </div>
           </div>

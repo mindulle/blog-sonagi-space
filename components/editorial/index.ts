@@ -30,3 +30,17 @@ export type {
   BotanicalSpecimenFigureProps,
   BotanicalColophonOrnamentProps,
 } from './BotanicalEtching';
+
+export {
+  ArtNouveauBookplateSvg,
+  SeriesBookplateFrame,
+  SeriesMarginBackdrop,
+  resolveArtNouveauBookplate,
+} from './bookplates';
+export type {
+  BookplateIssueKey,
+  ArtNouveauBookplateSvgProps,
+  SeriesBookplateFrameProps,
+  SeriesMarginBackdropProps,
+} from './bookplates';
+

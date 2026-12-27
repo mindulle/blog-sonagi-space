@@ -15,16 +15,39 @@ describe('Public Hygiene & Special Issues Catalog', () => {
     const seriesNames = seriesList.map((s) => s.series);
 
     expect(seriesNames).not.toContain('UX/UI 디자이너 취업 및 포트폴리오 전략');
+    expect(seriesNames).not.toContain('픽셀 퍼펙트 UI 엔지니어링 가이드');
     expect(seriesNames).toEqual([
       '민들레 시각 언어와 설치작품',
       '소나기 디자인 시스템 만들기',
-      '픽셀 퍼펙트 UI 엔지니어링 가이드',
     ]);
-    expect(seriesList.map((s) => s.issueNumber)).toEqual(['01', '02', '03']);
+    expect(seriesList.map((s) => s.issueNumber)).toEqual(['01', '02']);
 
     const urls = sitemap().map((entry) => entry.url);
     expect(urls.some((u) => u.includes('UXUI'))).toBe(false);
     expect(urls.some((u) => u.includes('포트폴리오'))).toBe(false);
+    expect(
+      urls.some((u) =>
+        u.includes(encodeURIComponent('픽셀 퍼펙트 UI 엔지니어링 가이드'))
+      )
+    ).toBe(false);
+
+    // Unwrapped study notes remain published at their /notes/* URLs with empty series
+    const unwrappedSlugs = [
+      'Pixel-Perfect-Intro',
+      'UI-Typography-Criteria',
+      'Figma-AutoLayout-CSS-Flexbox',
+      'Design-Token-Variables',
+      'Component-Handoff-Pipeline',
+    ];
+    for (const slug of unwrappedSlugs) {
+      const note = getNoteBySlug(slug);
+      expect(note?.published).toBe(true);
+      expect(note?.series).toBe('');
+      expect(urls.some((u) => u.endsWith(`/notes/${slug}`))).toBe(true);
+    }
+
+    const flexboxNote = getNoteBySlug('Figma-AutoLayout-CSS-Flexbox');
+    expect(flexboxNote?.rawContent).not.toContain('⭐️');
 
     // Static public/note-summaries.json must exclude unpublished notes completely
     const summaryEntries = Object.values(

@@ -120,7 +120,7 @@ export function evaluateSwipeDirection(
 
 /**
  * Series Left/Right Page-Flip Navigation:
- * - Outer viewport book-tab <a> arrows on wide desktop (>= 1420px, zero rail overlap)
+ * - Outer viewport book-tab <a> arrows on desktop (>= 1280px, cleanly above margin backdrop)
  * - Keyboard ArrowLeft / ArrowRight flipping with strict input/slider/mini-plate guards
  * - Mobile/Tablet (< 1280px) guarded horizontal swipe flipping
  */

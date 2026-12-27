@@ -63,12 +63,16 @@ describe('ArticleRightRail & RELATIONS MiniLocalGraph', () => {
     const nodeIds = (blogGraph.nodes as Array<{ id: string }>).map((n) => n.id);
     expect(nodeIds).not.toContain('UXUI Portfolio Structure');
 
-    // Serialized articles across ISSUE 02 & ISSUE 03 have clean published neighbors
+    // Flagship ISSUE 02 & standalone lexicon have clean published neighbors
     const issue02Neighbors = getLocalGraphNeighbors('mds-ed06-specimen-redesign');
     expect(issue02Neighbors.length).toBeGreaterThanOrEqual(2);
 
-    const issue03Neighbors = getLocalGraphNeighbors('Figma-AutoLayout-CSS-Flexbox');
-    expect(issue03Neighbors.map((n) => n.slug)).toContain('UI-Typography-Criteria');
-    expect(issue03Neighbors.map((n) => n.slug)).toContain('Design-Token-Variables');
+    const standaloneNeighbors = getLocalGraphNeighbors('korean-design-vernacular');
+    expect(standaloneNeighbors.map((n) => n.slug)).toContain(
+      'four-medium-design-grammar'
+    );
+    expect(standaloneNeighbors.map((n) => n.slug)).toContain(
+      'mds-ed06-specimen-redesign'
+    );
   });
 });

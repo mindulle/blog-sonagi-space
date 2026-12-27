@@ -14,8 +14,8 @@
     "publishedDate": "",
     "category": "design",
     "coverImage": "",
-    "series": "픽셀 퍼펙트 UI 엔지니어링 가이드",
-    "seriesOrder": 5,
+    "series": "",
+    "seriesOrder": null,
     "excerpt": "지금까지 다룬 규칙들(수학적 타이포그래피 렌더링, 오토레이아웃, 디자인 토큰)이 모이면 디자인 핸드오프(Handoff) 과정은 완전히 다른 차원으로 진화합니다."
   },
   "Design-Token-Variables": {
@@ -33,8 +33,8 @@
     "publishedDate": "",
     "category": "design",
     "coverImage": "",
-    "series": "픽셀 퍼펙트 UI 엔지니어링 가이드",
-    "seriesOrder": 4,
+    "series": "",
+    "seriesOrder": null,
     "excerpt": "오토레이아웃으로 뼈대를 짰다면 이제 그 안에 색을 칠하고 여백의 크기를 정할 차례입니다. 여기서 핵심은 절대 하드코딩된 값(Hex, Px)을 사용하지 않는 것입니다."
   },
   "Figma-AutoLayout-CSS-Flexbox": {
@@ -54,8 +54,8 @@
     "publishedDate": "",
     "category": "design",
     "coverImage": "",
-    "series": "픽셀 퍼펙트 UI 엔지니어링 가이드",
-    "seriesOrder": 3,
+    "series": "",
+    "seriesOrder": null,
     "excerpt": "디자이너와 프론트엔드 개발자 간의 소통에서 가장 많은 병목이 발생하는 곳은 바로 '레이아웃'입니다. 하지만 Figma의 오토레이아웃(Auto Layout)은 사실상 웹 표준인 CSS Flexbox를 완벽하게 모사하고 있습니다."
   },
   "Pixel-Perfect-Intro": {
@@ -73,8 +73,8 @@
     "publishedDate": "",
     "category": "design",
     "coverImage": "",
-    "series": "픽셀 퍼펙트 UI 엔지니어링 가이드",
-    "seriesOrder": 1,
+    "series": "",
+    "seriesOrder": null,
     "excerpt": "과거 웹 개발에서 '픽셀 퍼펙트(Pixel Perfect)'란, 디자인 시안 이미지를 브라우저 위에 반투명하게 띄워놓고 1px의 오차도 없이 똑같이 맞춰내는 장인정신의 영역이었습니다. 디자이너가 눈대중으로 맞춘 시각적 여백을 개발자가 margin-top: 13px 같은..."
   },
   "The-Gardener": {
@@ -113,8 +113,8 @@
     "publishedDate": "",
     "category": "design",
     "coverImage": "",
-    "series": "픽셀 퍼펙트 UI 엔지니어링 가이드",
-    "seriesOrder": 2,
+    "series": "",
+    "seriesOrder": null,
     "excerpt": "소프트웨어 제품(Product)의 UI에서 글꼴을 선택할 때는 본문의 가독성뿐만 아니라 버튼, 입력창, 아이콘 등과 함께 별도의 수직 보정 없이 완벽하게 정렬되는지가 핵심 기준이 된다. (예: Inter 폰트)"
   },
   "atelier-sonagi-parasol-installation": {

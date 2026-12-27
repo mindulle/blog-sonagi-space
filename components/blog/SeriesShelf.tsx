@@ -9,10 +9,7 @@ import {
   READ_PROGRESS_EVENT,
   readCompletedSlugs,
 } from '@/lib/reading-progress';
-import {
-  MonolinePlateSvg,
-  resolvePlateVariant,
-} from '@/components/editorial/MonolinePlateSvg';
+import { SeriesBookplateFrame } from '@/components/editorial/bookplates';
 
 interface SeriesShelfProps {
   seriesList: SeriesSummary[];
@@ -58,14 +55,19 @@ export function SeriesShelf({ seriesList }: SeriesShelfProps) {
     );
   }
 
+  const gridClassName =
+    seriesList.length === 2
+      ? 'grid grid-cols-1 lg:grid-cols-2 max-w-4xl mx-auto gap-8 pt-4 pb-6 items-stretch'
+      : 'grid grid-cols-1 lg:grid-cols-3 gap-8 pt-4 pb-6 items-stretch';
+
   return (
     <div
       data-series-shelf=""
-      className="grid grid-cols-1 lg:grid-cols-3 gap-8 pt-4 pb-6 items-stretch"
+      data-series-count={seriesList.length}
+      className={gridClassName}
     >
       {seriesList.map((item) => {
         const seriesUrl = `/series/${encodeURIComponent(item.series)}`;
-        const variant = resolvePlateVariant(item.series);
         const progress = getSeriesReadProgress(
           item.entries.map((e) => e.slug),
           completedSlugs
@@ -138,18 +140,18 @@ export function SeriesShelf({ seriesList }: SeriesShelfProps) {
                   </span>
                 </div>
 
-                {/* Unique Monoline SVG Cover Plate */}
+                {/* Art Nouveau Bookplate (ISSUE 01-02) / Generative Monoline Fallback */}
                 <Link
                   href={seriesUrl}
                   tabIndex={-1}
                   aria-hidden="true"
-                  className="block border p-2 mb-4"
+                  className="block border p-3 mb-4"
                   style={{
                     borderColor: 'var(--mds-color-border-subtle)',
                     backgroundColor: 'var(--mds-color-bg-base)',
                   }}
                 >
-                  <MonolinePlateSvg variant={variant} seedKey={item.series} />
+                  <SeriesBookplateFrame series={item.series} />
                 </Link>
 
                 {/* Edition Tag + Serif Issue Title */}

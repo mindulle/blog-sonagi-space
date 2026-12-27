@@ -15,6 +15,7 @@ import { ColophonStamp } from './ColophonStamp';
 import { LocalGraph } from './LocalGraph';
 import { MindulleSymbol } from '@/components/ui';
 import { HairlineRule, EndMark } from '@/components/editorial';
+import { SeriesMarginBackdrop } from '@/components/editorial/bookplates';
 import { RevealSection } from '@/components/common';
 
 import { extractHeadings } from '@/lib/headings';
@@ -37,9 +38,14 @@ export function UnifiedDetail({
 }: UnifiedDetailProps) {
   const headings = extractHeadings(note.rawContent);
   const h2Count = headings.filter((h) => h.level === 2).length;
-  const showCollapsibleToc = h2Count >= 4;
   const seriesContext = getSeriesContext(note.series, note.slug);
-  const localRelations = getLocalGraphNeighbors(note.slug, 5);
+  const isSerialized = Boolean(seriesContext);
+  const showCollapsibleToc = isSerialized
+    ? headings.length > 0
+    : h2Count >= 4;
+  const localRelations = isSerialized
+    ? []
+    : getLocalGraphNeighbors(note.slug, 5);
   const relatedNotes = !seriesContext
     ? getAllNotes()
         .filter((n) => n.published && n.slug !== note.slug)
@@ -73,12 +79,16 @@ export function UnifiedDetail({
   return (
     <>
       <ReadingProgress />
+      {seriesContext && <SeriesMarginBackdrop series={seriesContext.series} />}
       {seriesContext && (seriesContext.prev || seriesContext.next) && (
         <SeriesPageFlip prev={seriesContext.prev} next={seriesContext.next} />
       )}
-      <div className="mds-article-layout">
-        {/* Left editorial breathing column on >=1280px */}
-        <div className="hidden xl:block" aria-hidden="true" />
+      <div
+        className="mds-article-layout"
+        data-reading-mode={isSerialized ? 'series' : 'standalone'}
+      >
+        {/* Left editorial breathing column on >=1280px standalone mode */}
+        {!isSerialized && <div className="hidden xl:block" aria-hidden="true" />}
 
         {/* Untouched 720px Center Article Column */}
         <div className="mds-article-stage px-4 sm:px-6 py-8 sm:py-12">
@@ -193,7 +203,7 @@ export function UnifiedDetail({
         )}
 
         {showCollapsibleToc && (
-          <div className="mb-8 xl:hidden">
+          <div className={isSerialized ? 'mb-8' : 'mb-8 xl:hidden'}>
             <CollapsibleSection
               title="CONTENTS • 목차 보기"
               defaultExpanded={false}
@@ -335,14 +345,16 @@ export function UnifiedDetail({
         )}
         </div>
 
-        {/* Dedicated 240px Desktop Right Sticky Rail (>=1280px ONLY) */}
-        <ArticleRightRail
-          slug={note.slug}
-          title={note.title}
-          headings={headings}
-          relations={localRelations}
-          seriesContext={seriesContext}
-        />
+        {/* Dedicated 240px Desktop Right Sticky Rail (>=1280px Standalone ONLY) */}
+        {!isSerialized && (
+          <ArticleRightRail
+            slug={note.slug}
+            title={note.title}
+            headings={headings}
+            relations={localRelations}
+            seriesContext={null}
+          />
+        )}
       </div>
     </>
   );
