@@ -9,6 +9,8 @@ import { ShareButtons } from './ShareButtons';
 import { ReadingProgress } from './ReadingProgress';
 import { SeriesNav } from './SeriesNav';
 import { SeriesRibbon } from './SeriesRibbon';
+import { SeriesPageFlip } from './SeriesPageFlip';
+import { ArticleRightRail } from './ArticleRightRail';
 import { ColophonStamp } from './ColophonStamp';
 import { LocalGraph } from './LocalGraph';
 import { MindulleSymbol } from '@/components/ui';
@@ -18,6 +20,7 @@ import { RevealSection } from '@/components/common';
 import { extractHeadings } from '@/lib/headings';
 import { getSeriesContext } from '@/lib/series';
 import { getEditorialDispatchLabel } from '@/lib/curation';
+import { getLocalGraphNeighbors } from '@/lib/relations';
 import { getAllNotes, type NoteWithContent, shouldShowDeck } from '@/lib/notes';
 
 interface UnifiedDetailProps {
@@ -36,6 +39,7 @@ export function UnifiedDetail({
   const h2Count = headings.filter((h) => h.level === 2).length;
   const showCollapsibleToc = h2Count >= 4;
   const seriesContext = getSeriesContext(note.series, note.slug);
+  const localRelations = getLocalGraphNeighbors(note.slug, 5);
   const relatedNotes = !seriesContext
     ? getAllNotes()
         .filter((n) => n.published && n.slug !== note.slug)
@@ -69,7 +73,15 @@ export function UnifiedDetail({
   return (
     <>
       <ReadingProgress />
-      <div className="mds-article-stage px-4 sm:px-6 py-8 sm:py-12">
+      {seriesContext && (seriesContext.prev || seriesContext.next) && (
+        <SeriesPageFlip prev={seriesContext.prev} next={seriesContext.next} />
+      )}
+      <div className="mds-article-layout">
+        {/* Left editorial breathing column on >=1280px */}
+        <div className="hidden xl:block" aria-hidden="true" />
+
+        {/* Untouched 720px Center Article Column */}
+        <div className="mds-article-stage px-4 sm:px-6 py-8 sm:py-12">
         <header className="mb-10">
           {/* 상단 신문 이중선 (홈 D++ 문법) */}
           <HairlineRule double thick className="mt-0 mb-5" />
@@ -181,7 +193,7 @@ export function UnifiedDetail({
         )}
 
         {showCollapsibleToc && (
-          <div className="mb-8">
+          <div className="mb-8 xl:hidden">
             <CollapsibleSection
               title="CONTENTS • 목차 보기"
               defaultExpanded={false}
@@ -321,6 +333,16 @@ export function UnifiedDetail({
             <ShareButtons title={note.title} url={currentUrl} />
           </div>
         )}
+        </div>
+
+        {/* Dedicated 240px Desktop Right Sticky Rail (>=1280px ONLY) */}
+        <ArticleRightRail
+          slug={note.slug}
+          title={note.title}
+          headings={headings}
+          relations={localRelations}
+          seriesContext={seriesContext}
+        />
       </div>
     </>
   );

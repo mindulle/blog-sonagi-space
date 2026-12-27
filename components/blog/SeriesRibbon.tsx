@@ -115,6 +115,18 @@ export function SeriesRibbon({
           >
             — EP {epCurrent} / {epTotal}
           </span>
+          {(prev || next) && (
+            <span
+              className="hidden md:inline-flex items-center px-1.5 py-0.5 border rounded-sm shrink-0"
+              style={{
+                borderColor: 'var(--mds-color-border-default)',
+                color: 'var(--mds-color-text-muted)',
+              }}
+              title="키보드 좌우 화살표(← / →)로 이전·다음 편 이동"
+            >
+              ← / →
+            </span>
+          )}
         </div>
 
         <button

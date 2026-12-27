@@ -47,6 +47,7 @@ export function BaselineMeasurePlate() {
 
   return (
     <figure
+      data-mini-plate=""
       data-interactive-plate="baseline-measure-breaker"
       data-baseline-aligned={baselineAligned ? 'true' : 'false'}
       data-measure-mode={measureMode}

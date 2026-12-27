@@ -60,7 +60,7 @@ describe('Living Interactive Mini-Plates & Sidenote', () => {
     expect(status).toHaveAttribute('data-spec-status', 'broken');
   });
 
-  it('Sidenote renders desktop margin note and toggles inline note for smaller viewports', () => {
+  it('Sidenote uses unified click-to-toggle inline note with zero right-margin float collision', () => {
     const { container, getByRole } = render(
       <Sidenote number="1" label="TEST">
         여백 주석 본문입니다.
@@ -68,7 +68,7 @@ describe('Living Interactive Mini-Plates & Sidenote', () => {
     );
     const trigger = getByRole('button');
     expect(trigger).toHaveAttribute('aria-expanded', 'false');
-    expect(container.querySelector('.mds-sidenote-margin')).not.toBeNull();
+    expect(container.querySelector('.mds-sidenote-margin')).toBeNull();
     expect(container.querySelector('.mds-sidenote-inline')).toBeNull();
 
     fireEvent.click(trigger);
@@ -76,5 +76,9 @@ describe('Living Interactive Mini-Plates & Sidenote', () => {
     const inlineNote = container.querySelector('.mds-sidenote-inline');
     expect(inlineNote).not.toBeNull();
     expect(inlineNote?.textContent).toContain('NOTE 1 · TEST');
+
+    fireEvent.click(trigger);
+    expect(trigger).toHaveAttribute('aria-expanded', 'false');
+    expect(container.querySelector('.mds-sidenote-inline')).toBeNull();
   });
 });

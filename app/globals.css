@@ -1641,13 +1641,94 @@ summary:focus-visible,
     transform 320ms cubic-bezier(0.15, 0.85, 0.25, 1) 60ms;
 }
 
-/* 7. Desktop 1px Margin Sidenotes (>= 1280px margin, < 1280px inline collapsible) */
-.mds-article-stage {
+/* 7. Article Stage + Desktop Right Sticky Rail (>=1280px) + Unified Click-to-Toggle Sidenotes */
+.mds-article-layout {
   position: relative;
-  margin-left: auto;
-  margin-right: auto;
   width: 100%;
   max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.mds-article-stage {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.mds-right-rail {
+  display: none;
+}
+
+@media (min-width: 1280px) {
+  .mds-article-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 720px minmax(264px, 1fr);
+    max-width: 100%;
+    align-items: stretch;
+  }
+
+  .mds-right-rail {
+    display: block;
+    align-self: stretch;
+    width: 240px;
+    margin-left: 24px;
+    margin-right: 16px;
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+  }
+}
+
+@media (min-width: 1400px) {
+  .mds-right-rail {
+    margin-left: 32px;
+  }
+}
+
+/* Outer Viewport Edge Book-Tab Flip Controls (only when >=1420px leaves >=28px gap to Right Rail) */
+.mds-edge-flip {
+  display: none;
+}
+
+@media (min-width: 1420px) {
+  .mds-edge-flip {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    width: 44px;
+    min-height: 84px;
+    padding: 8px 4px;
+    border: 2px solid var(--mds-color-border-default);
+    border-radius: var(--mds-radius-sm, 4px);
+    background-color: var(--mds-color-bg-surface);
+    color: var(--mds-color-text-secondary);
+    text-decoration: none;
+    transition:
+      border-color 160ms ease,
+      color 160ms ease,
+      background-color 160ms ease;
+  }
+
+  .mds-edge-flip:hover,
+  .mds-edge-flip:focus-visible {
+    border-color: var(--mds-color-brand-primary);
+    color: var(--mds-color-brand-primary);
+    background-color: var(--mds-color-bg-overlay);
+  }
+
+  .mds-edge-flip--prev {
+    left: 16px;
+  }
+
+  .mds-edge-flip--next {
+    right: 16px;
+  }
 }
 
 .mds-sidenote-anchor {
@@ -1682,6 +1763,11 @@ summary:focus-visible,
   inset: -10px;
 }
 
+.mds-sidenote-trigger[aria-expanded='true'] {
+  background-color: var(--mds-color-brand-primary);
+  color: var(--mds-color-text-inverse);
+}
+
 .mds-sidenote-inline {
   display: block;
   margin: 0.85rem 0 1.25rem;
@@ -1693,36 +1779,6 @@ summary:focus-visible,
   color: var(--mds-color-text-secondary);
   font-size: 0.8125rem;
   line-height: 1.65;
-}
-
-.mds-sidenote-margin {
-  display: none;
-}
-
-@media (min-width: 1280px) {
-  .mds-sidenote-trigger {
-    cursor: default;
-  }
-  .mds-sidenote-inline {
-    display: none;
-  }
-  .mds-sidenote-margin {
-    display: block;
-    float: right;
-    clear: right;
-    width: 224px;
-    margin-right: -264px;
-    margin-top: 0.2rem;
-    margin-bottom: 1.25rem;
-    padding-top: 0.5rem;
-    padding-left: 0.75rem;
-    border-top: 1px solid var(--mds-color-border-default);
-    border-left: 1px solid var(--mds-color-border-subtle);
-    color: var(--mds-color-text-secondary);
-    font-family: var(--mds-font-sans);
-    font-size: 0.75rem;
-    line-height: 1.6;
-  }
 }
 
 /* 8. Interactive Mini-Plates & Tactile Range Sliders */

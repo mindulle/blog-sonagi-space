@@ -45,6 +45,7 @@ export function ParasolSeedMorphPlate() {
 
   return (
     <figure
+      data-mini-plate=""
       data-interactive-plate="parasol-seed-morph"
       className="mds-mini-plate not-prose"
     >

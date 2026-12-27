@@ -184,6 +184,7 @@ export function MotionPhysicsComparatorPlate() {
 
   return (
     <figure
+      data-mini-plate=""
       data-interactive-plate="motion-physics-comparator"
       data-active-medium={selected}
       className="mds-mini-plate not-prose"

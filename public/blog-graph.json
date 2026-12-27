@@ -227,6 +227,31 @@
     {
       "source": "mds-ed06-specimen-redesign",
       "target": "sonagi-design-system"
+    },
+    {
+      "source": "Pixel-Perfect-Intro",
+      "target": "UI-Typography-Criteria",
+      "kind": "series"
+    },
+    {
+      "source": "UI-Typography-Criteria",
+      "target": "Figma-AutoLayout-CSS-Flexbox",
+      "kind": "series"
+    },
+    {
+      "source": "Figma-AutoLayout-CSS-Flexbox",
+      "target": "Design-Token-Variables",
+      "kind": "series"
+    },
+    {
+      "source": "Design-Token-Variables",
+      "target": "Component-Handoff-Pipeline",
+      "kind": "series"
+    },
+    {
+      "source": "sonagi-design-system-blog",
+      "target": "case-study-editorial-system",
+      "kind": "series"
     }
   ]
 }
