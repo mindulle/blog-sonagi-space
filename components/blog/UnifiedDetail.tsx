@@ -246,8 +246,6 @@ export function UnifiedDetail({
               total={seriesContext.total}
               prev={seriesContext.prev}
               next={seriesContext.next}
-              entries={seriesContext.entries}
-              currentSlug={note.slug}
             />
           </div>
         )}

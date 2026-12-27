@@ -156,7 +156,9 @@
     system-ui, Roboto, sans-serif;
   /* 자기 참조 금지: --mds-font-* 를 자기 이름으로 다시 부르면 계산값이 비어
      Tailwind font-serif/mono가 Pretendard로 떨어진다. 정본 이름을 가리킨다. */
-  --mds-font-mono: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+  --mds-font-mono:
+    'JetBrains Mono', 'Fira Code', Consolas, 'Pretendard Variable',
+    'Pretendard', monospace;
   --mds-font-cinematic:
     'Cormorant Garamond', 'Noto Serif KR', Georgia, serif;
   --mds-font-serif: var(--mds-font-cinematic);
@@ -1221,105 +1223,6 @@ summary:focus-visible,
   outline-offset: 2px;
 }
 
-/* 2. [G] 6px Baseline Grid X-Ray Toggle & CLS-0 Fixed Overlay */
-.mds-grid-toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 44px;
-  min-height: 44px;
-  padding: 0 10px;
-  border: 2px solid var(--mds-color-border-default);
-  border-radius: var(--mds-radius-sm, 4px);
-  background-color: var(--mds-color-bg-base);
-  color: var(--mds-color-text-secondary);
-  font-family: var(--mds-font-mono);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  cursor: pointer;
-  transition:
-    border-color 160ms ease,
-    background-color 160ms ease,
-    color 160ms ease;
-}
-
-.mds-grid-toggle:hover {
-  border-color: var(--mds-color-brand-primary);
-  color: var(--mds-color-text-primary);
-}
-
-.mds-grid-toggle[data-active='true'] {
-  border-color: var(--mds-color-brand-primary);
-  background-color: var(--mds-color-brand-primary);
-  color: var(--mds-color-text-inverse);
-}
-
-.mds-grid-toggle__key {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.mds-baseline-xray {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 35;
-  opacity: 0;
-  visibility: hidden;
-  transition:
-    opacity 160ms ease,
-    visibility 160ms ease;
-}
-
-.mds-baseline-xray[data-state='on'] {
-  opacity: 1;
-  visibility: visible;
-}
-
-.mds-baseline-xray__lines {
-  position: absolute;
-  inset: 0;
-  background-image: repeating-linear-gradient(
-    to bottom,
-    color-mix(in srgb, var(--mds-color-brand-primary) 24%, transparent) 0px,
-    color-mix(in srgb, var(--mds-color-brand-primary) 24%, transparent) 1px,
-    transparent 1px,
-    transparent 6px
-  );
-  background-position: 0 64px;
-}
-
-.mds-baseline-xray__measure {
-  position: absolute;
-  top: 64px;
-  bottom: 0;
-  left: 50%;
-  width: min(68ch, calc(100vw - 32px));
-  transform: translateX(-50%);
-  border-left: 1px dashed
-    color-mix(in srgb, var(--mds-color-brand-primary) 72%, transparent);
-  border-right: 1px dashed
-    color-mix(in srgb, var(--mds-color-brand-primary) 72%, transparent);
-}
-
-.mds-baseline-xray__badge {
-  position: fixed;
-  top: auto;
-  bottom: 16px;
-  right: 16px;
-  padding: 4px 8px;
-  border: 1px solid var(--mds-color-brand-primary);
-  border-radius: var(--mds-radius-sm, 4px);
-  background-color: var(--mds-color-bg-base);
-  color: var(--mds-color-brand-primary);
-  font-family: var(--mds-font-mono);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-}
-
 /* 3. DAY ↔ NIGHT Monochrome Sun/Moon Sliding Pill Switch */
 .mds-theme-switch {
   display: inline-flex;
@@ -2018,9 +1921,6 @@ summary:focus-visible,
 
 /* Reduced Motion Overrides for Special Issues V2 */
 @media (prefers-reduced-motion: reduce) {
-  .mds-baseline-xray {
-    transition: none !important;
-  }
   .mds-issue-card {
     transition: none !important;
   }

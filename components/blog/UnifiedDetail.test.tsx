@@ -48,6 +48,20 @@ describe('UnifiedDetail Series vs Standalone Reading Split', () => {
     expect(container.querySelector('[data-edge-flip="prev"]')).not.toBeNull();
     expect(container.querySelector('[data-edge-flip="next"]')).not.toBeNull();
 
+    // Streamlined bottom SeriesNav keeps monograph link & Prev/Next triggers, omits redundant episode list
+    const bottomSeriesNav = container.querySelector('[data-series-nav]');
+    expect(bottomSeriesNav).not.toBeNull();
+    expect(bottomSeriesNav?.querySelector('ul')).toBeNull();
+    expect(
+      bottomSeriesNav?.querySelector('[data-series-monograph-link]')
+    ).not.toBeNull();
+    expect(
+      bottomSeriesNav?.querySelector('a[data-vt-trigger="prev"]')
+    ).not.toBeNull();
+    expect(
+      bottomSeriesNav?.querySelector('a[data-vt-trigger="next"]')
+    ).not.toBeNull();
+
     // Top Collapsible CONTENTS remains visible on ALL viewports (no xl:hidden)
     const tocHeading = Array.from(container.querySelectorAll('button')).find(
       (btn) => btn.textContent?.includes('CONTENTS • 목차 보기')

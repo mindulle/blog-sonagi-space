@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
 import { ThemeToggle } from '@/components/common/ThemeToggle';
-import { BaselineGridToggle } from '@/components/common/BaselineGridOverlay';
 import { Logo } from '@/components/ui/Logo';
 
 const navigation = [
@@ -86,9 +85,8 @@ export function Header() {
           })}
         </nav>
 
-        {/* Right: [G] 6px Baseline X-Ray + DAY↔NIGHT switch + Mobile Menu */}
+        {/* Right: DAY↔NIGHT switch + Mobile Menu */}
         <div className="flex items-center gap-2 shrink-0">
-          <BaselineGridToggle />
           <ThemeToggle />
           <button
             type="button"

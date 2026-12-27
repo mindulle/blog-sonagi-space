@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
-import { BaselineGridProvider } from '@/components/common/BaselineGridOverlay';
 import { THEME_INIT_SCRIPT } from '@/lib/theme';
 import { VIEW_TRANSITION_INIT_SCRIPT } from '@/lib/view-transition';
 import { GoogleAnalytics } from '@next/third-parties/google';
@@ -86,13 +85,11 @@ export default function RootLayout({
       </head>
       <body className="antialiased">
         <span className="mds-vt-hairline" aria-hidden="true" />
-        <BaselineGridProvider>
-          <div className="flex flex-col min-h-screen">
-            <Header />
-            <main className="flex-1">{children}</main>
-            <Footer />
-          </div>
-        </BaselineGridProvider>
+        <div className="flex flex-col min-h-screen">
+          <Header />
+          <main className="flex-1">{children}</main>
+          <Footer />
+        </div>
         <Toaster position="top-center" />
         {gaId && <GoogleAnalytics gaId={gaId} />}
       </body>
