@@ -33,6 +33,14 @@ describe('UnifiedDetail Series vs Standalone Reading Split', () => {
     const layout = container.querySelector('.mds-article-layout');
     expect(layout?.getAttribute('data-reading-mode')).toBe('series');
 
+    // Top-left backlink points to the monograph page (/series/<series>) instead of /notes
+    const backlink = container.querySelector('a[data-article-backlink="series"]');
+    expect(backlink).not.toBeNull();
+    expect(backlink?.getAttribute('href')).toBe(
+      `/series/${encodeURIComponent('민들레 시각 언어와 설치작품')}`
+    );
+    expect(backlink?.textContent).toContain('ISSUE 01');
+
     // Art Nouveau margin backdrop present for ISSUE 01; standalone left backdrop omitted
     expect(
       container.querySelector('[data-series-backdrop="issue01"]')
@@ -79,6 +87,12 @@ describe('UnifiedDetail Series vs Standalone Reading Split', () => {
 
     const layout = container.querySelector('.mds-article-layout');
     expect(layout?.getAttribute('data-reading-mode')).toBe('standalone');
+
+    // Top-left backlink points to /notes (ALL DISPATCHES) on standalone articles
+    const backlink = container.querySelector('a[data-article-backlink="notes"]');
+    expect(backlink).not.toBeNull();
+    expect(backlink?.getAttribute('href')).toBe('/notes');
+    expect(backlink?.textContent).toContain('ALL DISPATCHES');
 
     // Left-margin standalone Vienna Secession ornament present (currentColor, zero hex, aria-hidden)
     const standaloneBackdrop = container.querySelector(

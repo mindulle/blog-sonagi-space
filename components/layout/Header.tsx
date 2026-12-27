@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
@@ -14,15 +14,50 @@ const navigation = [
   { name: '검색', href: '/search' },
 ];
 
-export function Header() {
+export interface HeaderProps {
+  seriesSlugs?: string[];
+}
+
+export function Header({ seriesSlugs = [] }: HeaderProps) {
   const pathname = usePathname();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
 
   const menuLabel = isMobileMenuOpen ? '메뉴 닫기' : '메뉴 열기';
 
-  const isRouteActive = (href: string) =>
-    pathname === href || (pathname?.startsWith(href) && href !== '/');
+  const noteSlug = useMemo(() => {
+    if (!pathname || !pathname.startsWith('/notes/')) return null;
+    const raw = pathname.slice('/notes/'.length).replace(/\/+$/, '');
+    if (!raw || raw.includes('/')) return null;
+    try {
+      return decodeURIComponent(raw);
+    } catch {
+      return raw;
+    }
+  }, [pathname]);
+
+  const isSerializedNoteRoute = useMemo(
+    () => Boolean(noteSlug && seriesSlugs.includes(noteSlug)),
+    [noteSlug, seriesSlugs]
+  );
+
+  const isRouteActive = (href: string) => {
+    if (href === '/series') {
+      return (
+        pathname === '/series' ||
+        Boolean(pathname?.startsWith('/series/')) ||
+        isSerializedNoteRoute
+      );
+    }
+    if (href === '/notes') {
+      if (isSerializedNoteRoute) return false;
+      return pathname === '/notes' || Boolean(pathname?.startsWith('/notes/'));
+    }
+    return (
+      pathname === href ||
+      (Boolean(pathname?.startsWith(`${href}/`)) && href !== '/')
+    );
+  };
 
   useEffect(() => {
     if (!isMobileMenuOpen) return;

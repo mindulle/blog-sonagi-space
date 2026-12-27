@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
+import { getAllNotes } from '@/lib/notes';
 import { THEME_INIT_SCRIPT } from '@/lib/theme';
 import { VIEW_TRANSITION_INIT_SCRIPT } from '@/lib/view-transition';
 import { GoogleAnalytics } from '@next/third-parties/google';
@@ -68,6 +69,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   const gaId = process.env.NEXT_PUBLIC_GA_ID;
+  const seriesSlugs = getAllNotes()
+    .filter((note) => note.published && Boolean(note.series?.trim()))
+    .map((note) => note.slug);
 
   return (
     <html lang="ko" suppressHydrationWarning>
@@ -86,7 +90,7 @@ export default function RootLayout({
       <body className="antialiased">
         <span className="mds-vt-hairline" aria-hidden="true" />
         <div className="flex flex-col min-h-screen">
-          <Header />
+          <Header seriesSlugs={seriesSlugs} />
           <main className="flex-1">{children}</main>
           <Footer />
         </div>

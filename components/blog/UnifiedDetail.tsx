@@ -113,11 +113,18 @@ export function UnifiedDetail({
             style={{ letterSpacing: '0.18em' }}
           >
             <Link
-              href="/notes"
+              href={
+                seriesContext
+                  ? `/series/${encodeURIComponent(seriesContext.series)}`
+                  : '/notes'
+              }
+              data-article-backlink={seriesContext ? 'series' : 'notes'}
               className="inline-flex items-center min-h-11 gap-1.5 font-semibold transition-colors hover:text-brand-primary"
               style={{ color: 'var(--mds-color-text-secondary)' }}
             >
-              ← ALL DISPATCHES
+              {seriesContext
+                ? `← ISSUE ${seriesContext.issueNumber}`
+                : '← ALL DISPATCHES'}
             </Link>
             <div
               className="flex items-center gap-2 tabular-nums"
