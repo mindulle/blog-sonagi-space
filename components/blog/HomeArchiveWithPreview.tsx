@@ -8,6 +8,10 @@ import {
   MonolinePlateSvg,
   resolvePlateVariant,
 } from '@/components/editorial/MonolinePlateSvg';
+import {
+  ArtNouveauBookplateSvg,
+  resolveArtNouveauBookplate,
+} from '@/components/editorial/bookplates';
 
 export interface HomeArchiveRowItem {
   slug: string;
@@ -32,10 +36,16 @@ export function HomeArchiveWithPreview({ items }: HomeArchiveWithPreviewProps) {
   if (items.length === 0) return null;
 
   const activeItem = items[activeIndex] ?? items[0];
+  const bookplateIssue = resolveArtNouveauBookplate(activeItem.series);
   const activeVariant = resolvePlateVariant(
     activeItem.series || activeItem.slug
   );
-  const plateCode = getPlateCode(activeVariant);
+  const plateCode =
+    bookplateIssue === 'issue01'
+      ? 'ISSUE 01 · PLATE'
+      : bookplateIssue === 'issue02'
+        ? 'ISSUE 02 · PLATE'
+        : getPlateCode(activeVariant);
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -54,7 +64,7 @@ export function HomeArchiveWithPreview({ items }: HomeArchiveWithPreviewProps) {
               onFocus={() => setActiveIndex(idx)}
               data-archive-row={item.slug}
               data-active={isSelected ? 'true' : 'false'}
-              className="group block border-b py-5 transition-colors hover:bg-bg-surface px-2 -mx-2 mds-link"
+              className="group mds-archive-row block border-b py-5 transition-colors px-2 -mx-2 mds-link"
               style={{
                 borderColor: 'var(--mds-color-border-subtle)',
               }}
@@ -103,11 +113,12 @@ export function HomeArchiveWithPreview({ items }: HomeArchiveWithPreviewProps) {
         })}
       </div>
 
-      {/* Right 4 columns (desktop): Zero-CLS Monoline SVG Plate Preview */}
+      {/* Right 4 columns (desktop): Zero-CLS Monoline / Art Nouveau SVG Plate Preview */}
       <aside
         aria-label="선택된 기사 도판 미리보기"
         data-home-plate-preview=""
         data-preview-slug={activeItem.slug}
+        data-preview-plate={bookplateIssue ?? activeVariant}
         className="hidden lg:block lg:col-span-4 sticky top-24"
       >
         <div
@@ -122,10 +133,10 @@ export function HomeArchiveWithPreview({ items }: HomeArchiveWithPreviewProps) {
             style={{
               borderColor: 'var(--mds-color-border-subtle)',
               color: 'var(--mds-color-brand-primary)',
-              letterSpacing: '0.14em',
+              letterSpacing: '0.12em',
             }}
           >
-            <span className="truncate min-w-0">{plateCode}</span>
+            <span className="whitespace-nowrap">{plateCode}</span>
             <span className="tabular-nums whitespace-nowrap shrink-0">
               {String(activeIndex + 1).padStart(2, '0')} /{' '}
               {String(items.length).padStart(2, '0')}
@@ -133,16 +144,25 @@ export function HomeArchiveWithPreview({ items }: HomeArchiveWithPreviewProps) {
           </div>
 
           <div
-            className="border p-2 mb-3"
+            className="mds-archive-preview-stage border p-2.5 mb-3"
             style={{
               borderColor: 'var(--mds-color-border-subtle)',
               backgroundColor: 'var(--mds-color-bg-base)',
+              color: 'var(--mds-color-text-primary)',
             }}
           >
-            <MonolinePlateSvg
-              variant={activeVariant}
-              seedKey={activeItem.series || activeItem.slug}
-            />
+            {bookplateIssue ? (
+              <ArtNouveauBookplateSvg
+                issue={bookplateIssue}
+                className="h-full w-auto max-w-full block"
+              />
+            ) : (
+              <MonolinePlateSvg
+                variant={activeVariant}
+                seedKey={activeItem.series || activeItem.slug}
+                className="max-h-full"
+              />
+            )}
           </div>
 
           <div

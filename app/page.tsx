@@ -423,14 +423,14 @@ export default function Home() {
                   </div>
 
                   <div
-                    className="pt-5 border-t"
+                    className="mt-2 pt-6 border-t"
                     style={{ borderColor: 'var(--mds-color-border-subtle)' }}
                   >
                     <figure
                       data-editorial-monoline-plate=""
-                      className="border-2 rounded-sm p-3"
+                      className="border rounded-sm p-3"
                       style={{
-                        borderColor: 'var(--mds-color-text-primary)',
+                        borderColor: 'var(--mds-color-border-default)',
                         backgroundColor: 'var(--mds-color-bg-surface)',
                       }}
                     >

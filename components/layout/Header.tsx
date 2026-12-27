@@ -3,25 +3,40 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X } from 'lucide-react';
+import { Menu, Search, X } from 'lucide-react';
 import { ThemeToggle } from '@/components/common/ThemeToggle';
+import {
+  SearchModal,
+  isSearchShortcutEditableTarget,
+  type SearchModalNoteItem,
+  type SearchModalSeriesItem,
+} from '@/components/blog/SearchModal';
 import { Logo } from '@/components/ui/Logo';
 
 const navigation = [
   { name: '기록', href: '/notes' },
   { name: '연재', href: '/series' },
   { name: '프로젝트', href: '/projects' },
-  { name: '검색', href: '/search' },
 ];
 
 export interface HeaderProps {
   seriesSlugs?: string[];
+  searchNotes?: SearchModalNoteItem[];
+  searchSeries?: SearchModalSeriesItem[];
+  onSearchNavigate?: (href: string) => void;
 }
 
-export function Header({ seriesSlugs = [] }: HeaderProps) {
+export function Header({
+  seriesSlugs = [],
+  searchNotes = [],
+  searchSeries = [],
+  onSearchNavigate,
+}: HeaderProps) {
   const pathname = usePathname();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
+  const searchTriggerRef = useRef<HTMLButtonElement>(null);
 
   const menuLabel = isMobileMenuOpen ? '메뉴 닫기' : '메뉴 열기';
 
@@ -82,7 +97,35 @@ export function Header({ seriesSlugs = [] }: HeaderProps) {
     };
   }, [isMobileMenuOpen]);
 
+  useEffect(() => {
+    const onGlobalKeyDown = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        setIsMobileMenuOpen(false);
+        setIsSearchOpen((prev) => !prev);
+        return;
+      }
+
+      if (
+        event.key === '/' &&
+        !event.metaKey &&
+        !event.ctrlKey &&
+        !event.altKey &&
+        !isSearchOpen &&
+        !isSearchShortcutEditableTarget(event.target)
+      ) {
+        event.preventDefault();
+        setIsMobileMenuOpen(false);
+        setIsSearchOpen(true);
+      }
+    };
+
+    window.addEventListener('keydown', onGlobalKeyDown);
+    return () => window.removeEventListener('keydown', onGlobalKeyDown);
+  }, [isSearchOpen]);
+
   return (
+    <>
     <header
       ref={headerRef}
       data-mds-topbar=""
@@ -99,7 +142,7 @@ export function Header({ seriesSlugs = [] }: HeaderProps) {
           <Logo height={26} />
         </Link>
 
-        {/* Center: Clean Editorial Nav (기록 · 연재 · 프로젝트 · 검색) */}
+        {/* Center: Clean 3-Axis Editorial Nav (기록 · 연재 · 프로젝트) */}
         <nav
           aria-label="주요 내비게이션"
           className="hidden md:flex items-center gap-6"
@@ -120,24 +163,34 @@ export function Header({ seriesSlugs = [] }: HeaderProps) {
           })}
         </nav>
 
-        {/* Right: DAY↔NIGHT switch + Mobile Menu */}
-        <div className="flex items-center gap-2 shrink-0">
+        {/* Right: Search Trigger (⌘K / /) + DAY↔NIGHT switch + Mobile Menu */}
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <button
+            ref={searchTriggerRef}
+            type="button"
+            onClick={() => {
+              setIsMobileMenuOpen(false);
+              setIsSearchOpen(true);
+            }}
+            aria-label="검색 열기 (⌘K 또는 /)"
+            title="검색 열기 (⌘K 또는 /)"
+            data-search-trigger=""
+            className="mds-topbar__icon-btn mds-focus-ring inline-flex items-center justify-center min-h-11 min-w-11 border-2 rounded-sm transition-colors cursor-pointer"
+          >
+            <Search size={18} strokeWidth={2} aria-hidden="true" />
+          </button>
           <ThemeToggle />
           <button
             type="button"
             onClick={() => setIsMobileMenuOpen((prev) => !prev)}
             aria-label={menuLabel}
             aria-expanded={isMobileMenuOpen}
-            className="md:hidden inline-flex items-center justify-center min-h-11 min-w-11 border-2 rounded-sm transition-colors cursor-pointer bg-transparent"
-            style={{
-              borderColor: 'var(--mds-color-border-default)',
-              color: 'var(--mds-color-text-primary)',
-            }}
+            className="mds-topbar__icon-btn mds-focus-ring md:hidden inline-flex items-center justify-center min-h-11 min-w-11 border-2 rounded-sm transition-colors cursor-pointer"
           >
             {isMobileMenuOpen ? (
-              <X size={18} aria-hidden="true" />
+              <X size={18} strokeWidth={2} aria-hidden="true" />
             ) : (
-              <Menu size={18} aria-hidden="true" />
+              <Menu size={18} strokeWidth={2} aria-hidden="true" />
             )}
           </button>
         </div>
@@ -200,5 +253,14 @@ export function Header({ seriesSlugs = [] }: HeaderProps) {
         </nav>
       </div>
     </header>
+    <SearchModal
+      isOpen={isSearchOpen}
+      onClose={() => setIsSearchOpen(false)}
+      notes={searchNotes}
+      seriesList={searchSeries}
+      triggerRef={searchTriggerRef}
+      onNavigate={onSearchNavigate}
+    />
+    </>
   );
 }

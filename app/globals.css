@@ -1949,7 +1949,7 @@ summary:focus-visible,
   }
 }
 
-/* 10. /notes Streamlined 4-Column Editorial Index Table */
+/* 10. /notes Streamlined 4-Column Editorial Index Table & Home Archive Preview Stage */
 .mds-archive-grid {
   grid-template-columns: 140px 156px minmax(0, 1fr) 64px;
   column-gap: 1rem;
@@ -1958,6 +1958,82 @@ summary:focus-visible,
 .mds-archive-row:hover,
 .mds-archive-row:focus-within {
   background-color: var(--mds-color-bg-surface);
+}
+
+.mds-archive-preview-stage {
+  height: 196px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* 11. Topbar Icon Button & Instant Search Modal (⌘K / /) */
+.mds-topbar__icon-btn {
+  border-color: var(--mds-color-border-default);
+  color: var(--mds-color-text-primary);
+  background-color: transparent;
+}
+
+.mds-topbar__icon-btn:hover,
+.mds-topbar__icon-btn:focus-visible {
+  border-color: var(--mds-color-brand-primary);
+  color: var(--mds-color-brand-primary);
+}
+
+.mds-search-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--mds-z-modal, 50);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 5rem 1rem 2rem;
+  background-color: color-mix(
+    in srgb,
+    var(--mds-color-text-primary) 42%,
+    transparent
+  );
+  backdrop-filter: blur(2px);
+}
+
+.mds-search-dialog {
+  width: 100%;
+  max-width: 600px;
+  max-height: calc(100dvh - 7rem);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 2px solid var(--mds-color-text-primary);
+  border-radius: var(--mds-radius-sm, 4px);
+  background-color: var(--mds-color-bg-base);
+  color: var(--mds-color-text-primary);
+}
+
+.mds-search-input-row {
+  border-bottom: 1px solid var(--mds-color-border-default);
+  transition: border-color 140ms ease;
+}
+
+.mds-search-input-row:focus-within {
+  border-bottom-color: var(--mds-color-brand-primary);
+}
+
+.mds-search-input:focus-visible {
+  outline: none;
+}
+
+.mds-search-item {
+  border-left: 2px solid transparent;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease;
+}
+
+.mds-search-item:hover,
+.mds-search-item[data-selected='true'] {
+  background-color: var(--mds-color-bg-surface);
+  border-left-color: var(--mds-color-brand-primary);
 }
 
 /* Reduced Motion Overrides for Special Issues V2 */

@@ -1,7 +1,9 @@
 import { describe, it, expect } from 'vitest';
 import { render, fireEvent } from '@testing-library/react';
 import { NotesGarden } from './NotesGarden';
+import { HomeArchiveWithPreview } from './HomeArchiveWithPreview';
 import { GazetteMasthead } from '@/components/editorial/GazetteMasthead';
+import ProjectsPage from '@/app/projects/page';
 import { getAllNotes } from '@/lib/notes';
 
 describe('NotesGarden single-row archive & editorial format column', () => {
@@ -57,5 +59,82 @@ describe('GazetteMasthead mobile craft', () => {
     expect(subtitle).toBeTruthy();
     expect(subtitle?.className).toContain('text-balance');
     expect(subtitle?.className).toContain('break-keep');
+  });
+});
+
+describe('HomeArchiveWithPreview Art Nouveau bookplate & non-truncating codes', () => {
+  it('renders ArtNouveauBookplate for ISSUE 01/02 items and crisp MonolinePlateSvg for standalone notes without SPEC... truncation', () => {
+    const items = [
+      {
+        slug: 'Pixel-Perfect-Intro',
+        dateLabel: '2026-09-13',
+        categoryLabel: 'design',
+        title: '픽셀 퍼펙트의 새로운 정의',
+        excerpt: '수학적 시스템으로 전환하기',
+      },
+      {
+        slug: 'design-system-shape-color-semantics',
+        dateLabel: '2026-08-29',
+        categoryLabel: 'design',
+        title: '디자인 시스템의 형태와 색상 의미론',
+        excerpt: '형태와 색상 의미론',
+        series: '소나기 디자인 시스템 만들기',
+      },
+      {
+        slug: 'mindulle-single-seed-symbol',
+        dateLabel: '2026-12-21',
+        categoryLabel: 'design',
+        title: '비 오면 파라솔, 바람 불면 홀씨',
+        excerpt: '단일 씨앗 심볼 리뉴얼',
+        series: '민들레 시각 언어와 설치작품',
+      },
+    ];
+
+    const { container } = render(<HomeArchiveWithPreview items={items} />);
+    const preview = container.querySelector('[data-home-plate-preview]');
+    expect(preview?.textContent).toContain('PLATE · GRID');
+    expect(preview?.querySelector('[data-plate-variant="grid"]')).not.toBeNull();
+
+    // Hover ISSUE 02 item -> ArtNouveauBookplate issue02 + ISSUE 02 · PLATE
+    const issue02Row = container.querySelector(
+      '[data-archive-row="design-system-shape-color-semantics"]'
+    )!;
+    fireEvent.mouseEnter(issue02Row);
+    expect(preview?.textContent).toContain('ISSUE 02 · PLATE');
+    expect(preview?.textContent).not.toContain('ED. 06 SPECIMEN');
+    expect(
+      preview?.querySelector('[data-artnouveau-bookplate="issue02"]')
+    ).not.toBeNull();
+
+    // Hover ISSUE 01 item -> ArtNouveauBookplate issue01 + ISSUE 01 · PLATE
+    const issue01Row = container.querySelector(
+      '[data-archive-row="mindulle-single-seed-symbol"]'
+    )!;
+    fireEvent.mouseEnter(issue01Row);
+    expect(preview?.textContent).toContain('ISSUE 01 · PLATE');
+    expect(
+      preview?.querySelector('[data-artnouveau-bookplate="issue01"]')
+    ).not.toBeNull();
+  });
+});
+
+describe('/projects current ecosystem facts', () => {
+  it('reflects live Atelier, ED. 06 specimen, Factcheck Workbench, and Sonagi Draw with zero stale 3D or retired links', () => {
+    const { container } = render(<ProjectsPage />);
+    const text = container.textContent || '';
+    const html = container.innerHTML;
+
+    expect(text).toContain('atelier.sonagi.space');
+    expect(text).toContain('60fps 2D generative installation');
+    expect(text).toContain('293 W3C DTCG tokens, 22 UI primitives');
+    expect(text).toContain('Factcheck Workbench');
+    expect(text).toContain('check.sonagi.space');
+    expect(text).toContain('Sonagi Draw');
+    expect(text).toContain('draw.sonagi.space');
+    expect(text).toContain('Special Issues monographs');
+
+    expect(text).not.toContain('3D cinematic portfolio');
+    expect(text).not.toContain('garden archive');
+    expect(html).not.toMatch(/code\.sonagi\.space|ide\.sonagi\.space|\.lab\.sonagi\.space/i);
   });
 });
