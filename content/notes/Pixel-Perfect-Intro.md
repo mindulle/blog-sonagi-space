@@ -7,8 +7,6 @@ tags:
   - pixel-perfect
 created: '2026-09-13'
 category: design
-series: 픽셀 퍼펙트 UI 엔지니어링 가이드
-seriesOrder: 1
 published: true
 status: evergreen
 ---

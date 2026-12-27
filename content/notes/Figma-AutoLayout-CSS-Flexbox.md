@@ -9,8 +9,6 @@ tags:
   - flexbox
 created: '2026-09-13'
 category: design
-series: 픽셀 퍼펙트 UI 엔지니어링 가이드
-seriesOrder: 3
 published: true
 status: evergreen
 ---
@@ -39,7 +37,7 @@ Figma에서 레이아웃의 방향을 설정하는 것은 Flexbox의 메인 축(
 - **가운데 정렬 (Center)** ➡️ `justify-content: center; align-items: center;` (Tailwind: `justify-center items-center`)
 - **Space between (Auto)** ➡️ `justify-content: space-between;` (Tailwind: `justify-between`)
 
-## 4. 크기 조절 (Resizing) - 가장 중요한 핵심 ⭐️
+## 4. 크기 조절 (Resizing) - 가장 중요한 핵심
 
 가장 많은 UI 버그가 발생하는 지점입니다.
 

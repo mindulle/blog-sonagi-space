@@ -8,7 +8,7 @@ export function Footer() {
 
   return (
     <footer
-      className="border-t-2"
+      className="relative z-10 border-t-2"
       style={{
         backgroundColor: 'var(--mds-color-bg-overlay)',
         borderColor: 'var(--mds-color-border-default)',

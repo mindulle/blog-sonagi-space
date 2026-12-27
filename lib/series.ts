@@ -40,7 +40,6 @@ export interface SeriesEditorialMeta {
 export const FLAGSHIP_SERIES_ORDER = [
   '민들레 시각 언어와 설치작품',
   '소나기 디자인 시스템 만들기',
-  '픽셀 퍼펙트 UI 엔지니어링 가이드',
 ] as const;
 
 export const SERIES_EDITORIAL_META: Record<string, SeriesEditorialMeta> = {
@@ -55,12 +54,6 @@ export const SERIES_EDITORIAL_META: Record<string, SeriesEditorialMeta> = {
     subtitle:
       '초기 토큰 실험에서 293개 W3C DTCG 토큰과 체험형 표본집(ED. 06)으로 완성하기까지의 연대기.',
     editionTag: 'DESIGN SYSTEM · ED. 06',
-  },
-  '픽셀 퍼펙트 UI 엔지니어링 가이드': {
-    issueNumber: '03',
-    subtitle:
-      '눈대중을 버리고 타이포그래피·오토레이아웃·토큰·핸드오프를 수학적 규칙으로 번역하는 실무서.',
-    editionTag: 'UI ENGINEERING · SYSTEMS',
   },
 };
 
@@ -151,7 +144,7 @@ export interface SeriesSummary {
 
 /**
  * 전체 공개 시리즈 목록. `/series` 인덱스 페이지용.
- * 플래그십 3대 특집호(ISSUE 01 ~ 03) 순서로 정렬한다.
+ * 플래그십 2대 특집호(ISSUE 01 ~ 02) 순서로 정렬한다.
  */
 export function getAllSeries(): SeriesSummary[] {
   const names = new Set<string>();
