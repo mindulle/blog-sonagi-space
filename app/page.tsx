@@ -1,3 +1,4 @@
+import React from 'react';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
@@ -8,7 +9,11 @@ import {
   GazetteMasthead,
   HairlineRule,
 } from '@/components/editorial';
-import { ArtNouveauBookplateSvg } from '@/components/editorial/bookplates';
+import {
+  ArtNouveauBookplateSvg,
+  resolveArticleBookplate,
+  type BookplateId,
+} from '@/components/editorial/bookplates';
 import { MonolinePlateSvg } from '@/components/editorial/MonolinePlateSvg';
 import {
   HomeArchiveWithPreview,
@@ -79,6 +84,12 @@ export default function Home() {
       note.category ||
       (note.tags && note.tags.length > 0 ? note.tags[0] : 'NOTE');
     const presentation = getFrontPagePresentation(note);
+    const resolvedPlate = resolveArticleBookplate({
+      slug: note.slug,
+      series: note.series,
+      category: note.category,
+      tags: note.tags,
+    });
     return {
       slug: note.slug,
       dateLabel,
@@ -86,8 +97,24 @@ export default function Home() {
       title: presentation.title,
       excerpt: note.excerpt || '',
       series: note.series || undefined,
+      tags: note.tags,
+      plateId: resolvedPlate.id,
+      plateLabel: resolvedPlate.label,
     };
   });
+
+  // Pre-render only the unique Art Nouveau plates referenced on Home (0 KB client path bloat)
+  const archivePlateMap: Partial<Record<BookplateId, React.ReactNode>> = {};
+  for (const item of archiveItems) {
+    if (item.plateId && !archivePlateMap[item.plateId]) {
+      archivePlateMap[item.plateId] = (
+        <ArtNouveauBookplateSvg
+          id={item.plateId}
+          className="h-full w-auto max-w-full block"
+        />
+      );
+    }
+  }
 
   return (
     <>
@@ -521,7 +548,10 @@ export default function Home() {
               </Link>
             </div>
 
-            <HomeArchiveWithPreview items={archiveItems} />
+            <HomeArchiveWithPreview
+              items={archiveItems}
+              plateMap={archivePlateMap}
+            />
 
             <div className="mt-14">
               <div

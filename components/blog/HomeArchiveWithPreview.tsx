@@ -4,14 +4,9 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import {
-  getPlateCode,
-  MonolinePlateSvg,
-  resolvePlateVariant,
-} from '@/components/editorial/MonolinePlateSvg';
-import {
-  ArtNouveauBookplateSvg,
-  resolveArtNouveauBookplate,
-} from '@/components/editorial/bookplates';
+  resolveArticleBookplate,
+  type BookplateId,
+} from '@/components/editorial/bookplates/resolver';
 
 export interface HomeArchiveRowItem {
   slug: string;
@@ -20,32 +15,42 @@ export interface HomeArchiveRowItem {
   title: string;
   excerpt: string;
   series?: string;
+  tags?: string[];
+  plateId?: BookplateId;
+  plateLabel?: string;
 }
 
 interface HomeArchiveWithPreviewProps {
   items: HomeArchiveRowItem[];
+  /**
+   * Pre-rendered Art Nouveau bookplate SVG nodes keyed by BookplateId,
+   * built on the server so client JS never bundles SVG path strings.
+   */
+  plateMap?: Partial<Record<BookplateId, React.ReactNode>>;
 }
 
 /**
  * Desktop Home archive index paired with a zero-CLS sticky right-margin
- * monoline SVG Plate silhouette preview that reacts to row hover and focus.
+ * GP66 Art Nouveau Bookplate preview that reacts to row hover and focus.
  */
-export function HomeArchiveWithPreview({ items }: HomeArchiveWithPreviewProps) {
+export function HomeArchiveWithPreview({
+  items,
+  plateMap = {},
+}: HomeArchiveWithPreviewProps) {
   const [activeIndex, setActiveIndex] = useState(0);
 
   if (items.length === 0) return null;
 
   const activeItem = items[activeIndex] ?? items[0];
-  const bookplateIssue = resolveArtNouveauBookplate(activeItem.series);
-  const activeVariant = resolvePlateVariant(
-    activeItem.series || activeItem.slug
-  );
-  const plateCode =
-    bookplateIssue === 'issue01'
-      ? 'ISSUE 01 · PLATE'
-      : bookplateIssue === 'issue02'
-        ? 'ISSUE 02 · PLATE'
-        : getPlateCode(activeVariant);
+  const resolved = resolveArticleBookplate({
+    slug: activeItem.slug,
+    series: activeItem.series,
+    category: activeItem.categoryLabel,
+    tags: activeItem.tags,
+  });
+  const activePlateId: BookplateId = activeItem.plateId ?? resolved.id;
+  const plateCode = activeItem.plateLabel ?? resolved.label;
+  const activePlateNode = plateMap[activePlateId] ?? null;
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -113,12 +118,12 @@ export function HomeArchiveWithPreview({ items }: HomeArchiveWithPreviewProps) {
         })}
       </div>
 
-      {/* Right 4 columns (desktop): Zero-CLS Monoline / Art Nouveau SVG Plate Preview */}
+      {/* Right 4 columns (desktop): Zero-CLS 6-Plate Art Nouveau SVG Preview */}
       <aside
         aria-label="선택된 기사 도판 미리보기"
         data-home-plate-preview=""
         data-preview-slug={activeItem.slug}
-        data-preview-plate={bookplateIssue ?? activeVariant}
+        data-preview-plate={activePlateId}
         className="hidden lg:block lg:col-span-4 sticky top-24"
       >
         <div
@@ -133,7 +138,7 @@ export function HomeArchiveWithPreview({ items }: HomeArchiveWithPreviewProps) {
             style={{
               borderColor: 'var(--mds-color-border-subtle)',
               color: 'var(--mds-color-brand-primary)',
-              letterSpacing: '0.12em',
+              letterSpacing: '0.1em',
             }}
           >
             <span className="whitespace-nowrap">{plateCode}</span>
@@ -151,18 +156,7 @@ export function HomeArchiveWithPreview({ items }: HomeArchiveWithPreviewProps) {
               color: 'var(--mds-color-text-primary)',
             }}
           >
-            {bookplateIssue ? (
-              <ArtNouveauBookplateSvg
-                issue={bookplateIssue}
-                className="h-full w-auto max-w-full block"
-              />
-            ) : (
-              <MonolinePlateSvg
-                variant={activeVariant}
-                seedKey={activeItem.series || activeItem.slug}
-                className="max-h-full"
-              />
-            )}
+            {activePlateNode}
           </div>
 
           <div

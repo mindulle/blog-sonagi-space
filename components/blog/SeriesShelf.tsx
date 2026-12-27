@@ -9,7 +9,7 @@ import {
   READ_PROGRESS_EVENT,
   readCompletedSlugs,
 } from '@/lib/reading-progress';
-import { SeriesBookplateFrame } from '@/components/editorial/bookplates';
+import { SeriesBookplateFrame } from '@/components/editorial/bookplates/SeriesBookplateFrame';
 
 interface SeriesShelfProps {
   seriesList: SeriesSummary[];

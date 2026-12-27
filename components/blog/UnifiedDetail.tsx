@@ -18,6 +18,7 @@ import { HairlineRule, EndMark } from '@/components/editorial';
 import {
   SeriesMarginBackdrop,
   StandaloneMarginBackdrop,
+  resolveArticleBookplate,
 } from '@/components/editorial/bookplates';
 import { RevealSection } from '@/components/common';
 
@@ -43,6 +44,14 @@ export function UnifiedDetail({
   const h2Count = headings.filter((h) => h.level === 2).length;
   const seriesContext = getSeriesContext(note.series, note.slug);
   const isSerialized = Boolean(seriesContext);
+  const standaloneBookplate = isSerialized
+    ? null
+    : resolveArticleBookplate({
+        slug: note.slug,
+        series: note.series,
+        category: note.category,
+        tags: note.tags,
+      });
   const showCollapsibleToc = !isSerialized && h2Count >= 4;
   const dispatchLabel = seriesContext
     ? `ISSUE ${seriesContext.issueNumber} · EP ${String(seriesContext.seriesOrder).padStart(2, '0')}`
@@ -89,7 +98,7 @@ export function UnifiedDetail({
       {seriesContext ? (
         <SeriesMarginBackdrop series={seriesContext.series} />
       ) : (
-        <StandaloneMarginBackdrop />
+        <StandaloneMarginBackdrop plateId={standaloneBookplate?.id} />
       )}
       {seriesContext && (seriesContext.prev || seriesContext.next) && (
         <SeriesPageFlip prev={seriesContext.prev} next={seriesContext.next} />

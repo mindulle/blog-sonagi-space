@@ -3,6 +3,11 @@ import { render, fireEvent } from '@testing-library/react';
 import { NotesGarden } from './NotesGarden';
 import { HomeArchiveWithPreview } from './HomeArchiveWithPreview';
 import { GazetteMasthead } from '@/components/editorial/GazetteMasthead';
+import {
+  ArtNouveauBookplateSvg,
+  ALL_BOOKPLATE_IDS,
+  type BookplateId,
+} from '@/components/editorial/bookplates';
 import ProjectsPage from '@/app/projects/page';
 import { getAllNotes } from '@/lib/notes';
 
@@ -62,8 +67,8 @@ describe('GazetteMasthead mobile craft', () => {
   });
 });
 
-describe('HomeArchiveWithPreview Art Nouveau bookplate & non-truncating codes', () => {
-  it('renders ArtNouveauBookplate for ISSUE 01/02 items and crisp MonolinePlateSvg for standalone notes without SPEC... truncation', () => {
+describe('HomeArchiveWithPreview 6-Plate Art Nouveau bookplate & non-truncating codes', () => {
+  it('renders cohesive GP66 Art Nouveau engravings for EVERY row (engineering, essay, lexicon, systems, issue01, issue02) with zero plain geometric boxes', () => {
     const items = [
       {
         slug: 'Pixel-Perfect-Intro',
@@ -71,6 +76,30 @@ describe('HomeArchiveWithPreview Art Nouveau bookplate & non-truncating codes', 
         categoryLabel: 'design',
         title: '픽셀 퍼펙트의 새로운 정의',
         excerpt: '수학적 시스템으로 전환하기',
+      },
+      {
+        slug: 'The-Gardener',
+        dateLabel: '2025-11-12',
+        categoryLabel: 'essay',
+        title: '사유의 기록과 집필 원칙',
+        excerpt: '정원사의 집필 원칙',
+        tags: ['digital-garden', 'writing', 'design-system'],
+      },
+      {
+        slug: 'korean-design-vernacular',
+        dateLabel: '2026-12-27',
+        categoryLabel: 'design',
+        title: '한국어 디자인 현장 표현 사전',
+        excerpt: '감각어를 토큰으로 번역하기',
+        tags: ['vernacular', 'typography'],
+      },
+      {
+        slug: 'ai-agent-workflow-systems',
+        dateLabel: '2026-12-27',
+        categoryLabel: 'systems',
+        title: '에이전트 워크플로우 시스템',
+        excerpt: '분산 에이전트 파이프라인',
+        tags: ['ai', 'agent', 'workflow'],
       },
       {
         slug: 'design-system-shape-color-semantics',
@@ -90,27 +119,67 @@ describe('HomeArchiveWithPreview Art Nouveau bookplate & non-truncating codes', 
       },
     ];
 
-    const { container } = render(<HomeArchiveWithPreview items={items} />);
+    const plateMap: Partial<Record<BookplateId, React.ReactNode>> = {};
+    for (const id of ALL_BOOKPLATE_IDS) {
+      plateMap[id] = <ArtNouveauBookplateSvg id={id} />;
+    }
+
+    const { container } = render(
+      <HomeArchiveWithPreview items={items} plateMap={plateMap} />
+    );
     const preview = container.querySelector('[data-home-plate-preview]');
-    expect(preview?.textContent).toContain('PLATE · GRID');
-    expect(preview?.querySelector('[data-plate-variant="grid"]')).not.toBeNull();
+
+    // Initial row (Pixel-Perfect-Intro) -> engineering Art Nouveau engraving (NO plain MonolinePlateSvg)
+    expect(preview?.textContent).toContain('PLATE · ENGINEERING');
+    expect(
+      preview?.querySelector('[data-artnouveau-bookplate="engineering"]')
+    ).not.toBeNull();
+    expect(preview?.querySelector('[data-plate-variant]')).toBeNull();
+
+    // Hover The-Gardener -> essay Art Nouveau engraving
+    fireEvent.mouseEnter(
+      container.querySelector('[data-archive-row="The-Gardener"]')!
+    );
+    expect(preview?.textContent).toContain('PLATE · ESSAY');
+    expect(
+      preview?.querySelector('[data-artnouveau-bookplate="essay"]')
+    ).not.toBeNull();
+
+    // Hover korean-design-vernacular -> lexicon Art Nouveau engraving
+    fireEvent.mouseEnter(
+      container.querySelector('[data-archive-row="korean-design-vernacular"]')!
+    );
+    expect(preview?.textContent).toContain('PLATE · LEXICON');
+    expect(
+      preview?.querySelector('[data-artnouveau-bookplate="lexicon"]')
+    ).not.toBeNull();
+
+    // Hover AI/Systems row -> systems Art Nouveau engraving
+    fireEvent.mouseEnter(
+      container.querySelector('[data-archive-row="ai-agent-workflow-systems"]')!
+    );
+    expect(preview?.textContent).toContain('PLATE · SYSTEMS');
+    expect(
+      preview?.querySelector('[data-artnouveau-bookplate="systems"]')
+    ).not.toBeNull();
 
     // Hover ISSUE 02 item -> ArtNouveauBookplate issue02 + ISSUE 02 · PLATE
-    const issue02Row = container.querySelector(
-      '[data-archive-row="design-system-shape-color-semantics"]'
-    )!;
-    fireEvent.mouseEnter(issue02Row);
+    fireEvent.mouseEnter(
+      container.querySelector(
+        '[data-archive-row="design-system-shape-color-semantics"]'
+      )!
+    );
     expect(preview?.textContent).toContain('ISSUE 02 · PLATE');
-    expect(preview?.textContent).not.toContain('ED. 06 SPECIMEN');
     expect(
       preview?.querySelector('[data-artnouveau-bookplate="issue02"]')
     ).not.toBeNull();
 
     // Hover ISSUE 01 item -> ArtNouveauBookplate issue01 + ISSUE 01 · PLATE
-    const issue01Row = container.querySelector(
-      '[data-archive-row="mindulle-single-seed-symbol"]'
-    )!;
-    fireEvent.mouseEnter(issue01Row);
+    fireEvent.mouseEnter(
+      container.querySelector(
+        '[data-archive-row="mindulle-single-seed-symbol"]'
+      )!
+    );
     expect(preview?.textContent).toContain('ISSUE 01 · PLATE');
     expect(
       preview?.querySelector('[data-artnouveau-bookplate="issue01"]')

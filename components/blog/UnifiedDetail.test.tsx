@@ -94,11 +94,14 @@ describe('UnifiedDetail Series vs Standalone Reading Split', () => {
     expect(backlink?.getAttribute('href')).toBe('/notes');
     expect(backlink?.textContent).toContain('ALL DISPATCHES');
 
-    // Left-margin standalone Vienna Secession ornament present (currentColor, zero hex, aria-hidden)
+    // Left-margin standalone topic Art Nouveau bookplate (lexicon for korean-design-vernacular, currentColor, zero hex, aria-hidden)
     const standaloneBackdrop = container.querySelector(
       '[data-standalone-backdrop="left"]'
     );
     expect(standaloneBackdrop).not.toBeNull();
+    expect(standaloneBackdrop?.getAttribute('data-bookplate-id')).toBe(
+      'lexicon'
+    );
     expect(standaloneBackdrop?.getAttribute('aria-hidden')).toBe('true');
     expect(standaloneBackdrop?.innerHTML).toContain('currentColor');
     expect(standaloneBackdrop?.innerHTML).not.toMatch(/#[0-9a-fA-F]{3,6}/);
@@ -145,5 +148,30 @@ describe('UnifiedDetail Series vs Standalone Reading Split', () => {
     expect(
       header?.querySelector('a[href="/notes?category=essay"]')
     ).toBeNull();
+
+    // Standalone essay (The-Gardener) renders essay Art Nouveau left-margin backdrop + Right Rail
+    expect(
+      container.querySelector(
+        '[data-standalone-backdrop="left"][data-bookplate-id="essay"]'
+      )
+    ).not.toBeNull();
+    expect(container.querySelector('[data-article-right-rail]')).not.toBeNull();
+  });
+
+  it('renders engineering Art Nouveau left-margin backdrop + Right Sticky Rail on standalone Pixel-Perfect-Intro', () => {
+    const note = getNoteBySlug('Pixel-Perfect-Intro');
+    expect(note).toBeTruthy();
+
+    const { container } = render(
+      <UnifiedDetail note={note!} backlinks={[]} isBlogView />
+    );
+
+    expect(
+      container.querySelector(
+        '[data-standalone-backdrop="left"][data-bookplate-id="engineering"]'
+      )
+    ).not.toBeNull();
+    expect(container.querySelector('[data-article-right-rail]')).not.toBeNull();
+    expect(container.querySelector('[data-series-backdrop]')).toBeNull();
   });
 });
