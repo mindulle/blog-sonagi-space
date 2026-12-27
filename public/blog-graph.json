@@ -43,7 +43,7 @@
       "visibility": "public",
       "val": 1,
       "group": "etc",
-      "hiddenNeighbors": 2
+      "hiddenNeighbors": 0
     },
     {
       "id": "UI-Typography-Criteria",
@@ -75,7 +75,7 @@
       "visibility": "public",
       "val": 1,
       "group": "design",
-      "hiddenNeighbors": 1
+      "hiddenNeighbors": 0
     },
     {
       "id": "four-medium-design-grammar",
@@ -132,7 +132,7 @@
       "visibility": "public",
       "val": 1,
       "group": "etc",
-      "hiddenNeighbors": 1
+      "hiddenNeighbors": 0
     },
     {
       "id": "logo-form-generation-methodology",
@@ -161,24 +161,16 @@
       "target": "sonagi-design-system"
     },
     {
-      "source": "design-system-shape-color-semantics",
-      "target": "sonagi-design-system"
-    },
-    {
-      "source": "sonagi-design-system-blog",
-      "target": "sonagi-design-system"
-    },
-    {
-      "source": "sonagi-design-system-blog",
-      "target": "design-system-shape-color-semantics"
-    },
-    {
       "source": "The-Gardener",
       "target": "design-system-shape-color-semantics"
     },
     {
       "source": "The-Gardener",
       "target": "sonagi-design-system-blog"
+    },
+    {
+      "source": "The-Gardener",
+      "target": "Design-Token-Variables"
     },
     {
       "source": "atelier-sonagi-parasol-installation",
@@ -189,24 +181,20 @@
       "target": "four-medium-design-grammar"
     },
     {
+      "source": "design-system-shape-color-semantics",
+      "target": "sonagi-design-system"
+    },
+    {
+      "source": "design-system-shape-color-semantics",
+      "target": "The-Gardener"
+    },
+    {
       "source": "four-medium-design-grammar",
       "target": "case-study-editorial-system"
     },
     {
       "source": "four-medium-design-grammar",
       "target": "atelier-sonagi-parasol-installation"
-    },
-    {
-      "source": "mindulle-single-seed-symbol",
-      "target": "case-study-editorial-system"
-    },
-    {
-      "source": "mindulle-single-seed-symbol",
-      "target": "atelier-sonagi-parasol-installation"
-    },
-    {
-      "source": "mindulle-single-seed-symbol",
-      "target": "four-medium-design-grammar"
     },
     {
       "source": "korean-design-vernacular",
@@ -227,6 +215,30 @@
     {
       "source": "mds-ed06-specimen-redesign",
       "target": "sonagi-design-system"
+    },
+    {
+      "source": "mindulle-single-seed-symbol",
+      "target": "case-study-editorial-system"
+    },
+    {
+      "source": "mindulle-single-seed-symbol",
+      "target": "atelier-sonagi-parasol-installation"
+    },
+    {
+      "source": "mindulle-single-seed-symbol",
+      "target": "The-Gardener"
+    },
+    {
+      "source": "mindulle-single-seed-symbol",
+      "target": "four-medium-design-grammar"
+    },
+    {
+      "source": "sonagi-design-system-blog",
+      "target": "sonagi-design-system"
+    },
+    {
+      "source": "sonagi-design-system-blog",
+      "target": "design-system-shape-color-semantics"
     },
     {
       "source": "sonagi-design-system-blog",

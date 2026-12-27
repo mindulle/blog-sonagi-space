@@ -76,16 +76,20 @@ export interface LogoProps extends HTMLAttributes<HTMLSpanElement> {
 export function Logo({ height = 28, className = '', style, ...props }: LogoProps) {
   return (
     <span
-      className={`inline-flex items-center gap-2.5 select-none ${className}`}
+      className={`mds-logo inline-flex items-center gap-2.5 select-none ${className}`}
       style={style}
       {...props}
     >
-      <MindulleSymbol size={height} aria-hidden="true" />
+      <MindulleSymbol
+        size={height}
+        className="mds-logo__symbol"
+        aria-hidden="true"
+      />
       <span
-        className="font-bold tracking-[0.22em] uppercase text-[var(--mds-color-text-primary)] leading-none"
+        className="mds-logo__wordmark font-bold tracking-[0.22em] uppercase text-[var(--mds-color-text-primary)] leading-none"
         style={{
           fontFamily: 'var(--font-cinematic, serif)',
-          fontSize: `${Math.round(height * 0.68)}px`,
+          fontSize: `var(--mds-logo-wordmark-size, ${Math.round(height * 0.68)}px)`,
         }}
       >
         MINDULLE

@@ -22,9 +22,50 @@ if (fs.existsSync(GRAPH_FILE)) {
 }
 
 const existingNodeIds = new Set(graphData.nodes.map(n => n.id));
-const existingLinks = new Set(graphData.links.map(l => `${l.source}->${l.target}`));
-
 const files = fs.readdirSync(NOTES_DIR).filter((f) => f.endsWith('.md'));
+
+const normalizeKey = (value) =>
+  value
+    .toLowerCase()
+    .replace(/[-_\s]/g, ' ')
+    .trim();
+
+const stripCode = (markdown) => {
+  const lines = markdown.split('\n');
+  let fence = null;
+  const kept = [];
+  for (const line of lines) {
+    const m = line.trimStart().match(/^(`{3,})/);
+    if (m) {
+      if (!fence) {
+        fence = m[1];
+      } else if (m[1].length >= fence.length) {
+        fence = null;
+      }
+      continue;
+    }
+    if (!fence) kept.push(line);
+  }
+  return kept.join('\n').replace(/`[^`\n]+`/g, '');
+};
+
+const localSlugs = new Set(files.map((f) => f.replace(/\.md$/, '')));
+const localSlugMap = new Map(
+  [...localSlugs].map((slug) => [normalizeKey(slug), slug])
+);
+
+// Refresh outgoing links originating from local content/notes/* while preserving frozen vault links
+graphData.links = graphData.links.filter((l) => {
+  const src = typeof l.source === 'object' && l.source !== null ? l.source.id : l.source;
+  return !localSlugs.has(src);
+});
+const existingLinks = new Set(
+  graphData.links.map((l) => {
+    const src = typeof l.source === 'object' && l.source !== null ? l.source.id : l.source;
+    const tgt = typeof l.target === 'object' && l.target !== null ? l.target.id : l.target;
+    return `${src}->${tgt}`;
+  })
+);
 
 let newNodesCount = 0;
 let newLinksCount = 0;
@@ -57,18 +98,18 @@ for (const fileName of files) {
     }
   }
 
-  // Extract links
+  if (data.published !== true) continue;
+
+  // Extract links outside fenced/inline code blocks
+  const prose = stripCode(content);
   WIKILINK_REGEX.lastIndex = 0;
   let match;
-  while ((match = WIKILINK_REGEX.exec(content)) !== null) {
+  while ((match = WIKILINK_REGEX.exec(prose)) !== null) {
     const targetRaw = match[1].trim();
-    // In our system, the slug is targetRaw lowercased, spaces replaced by hyphens
-    // Wait, the backlink generator uses: targetRaw.toLowerCase().replace(/[-_\s]/g, ' ')
-    // But usually slugs are hyphens. Let's assume exact match or targetRaw slugified.
-    // For simplicity, let's just use the exact text or basic slugification.
-    let targetSlug = targetRaw.toLowerCase().replace(/\s+/g, '-');
-    
-    // If the wikilink is "Sonagi Design System", targetSlug is "sonagi-design-system"
+    const targetSlug =
+      localSlugMap.get(normalizeKey(targetRaw)) ||
+      targetRaw.toLowerCase().replace(/\s+/g, '-');
+
     const linkStr = `${slug}->${targetSlug}`;
     
     if (!existingLinks.has(linkStr)) {

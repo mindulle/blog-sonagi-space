@@ -23,27 +23,27 @@ status: evergreen
 
 Figma에서 레이아웃의 방향을 설정하는 것은 Flexbox의 메인 축(Main Axis)을 결정하는 것과 정확히 같습니다.
 
-- **수평 (Horizontal)** ➡️ `flex-direction: row;` (Tailwind: `flex-row`)
-- **수직 (Vertical)** ➡️ `flex-direction: column;` (Tailwind: `flex-col`)
-- **줄바꿈 (Wrap)** ➡️ `flex-wrap: wrap;` (Tailwind: `flex-wrap`)
+- **수평 (Horizontal)** → `flex-direction: row;` (Tailwind: `flex-row`)
+- **수직 (Vertical)** → `flex-direction: column;` (Tailwind: `flex-col`)
+- **줄바꿈 (Wrap)** → `flex-wrap: wrap;` (Tailwind: `flex-wrap`)
 
 ## 2. 간격과 여백 (Spacing)
 
-- **항목 간격 (Item spacing)** ➡️ `gap: 16px;` (Tailwind: `gap-4`)
-- **내부 여백 (Padding)** ➡️ `padding: 16px 24px;` (Tailwind: `px-6 py-4`)
+- **항목 간격 (Item spacing)** → `gap: 16px;` (Tailwind: `gap-4`)
+- **내부 여백 (Padding)** → `padding: 16px 24px;` (Tailwind: `px-6 py-4`)
 
 ## 3. 정렬 (Alignment)
 
-- **가운데 정렬 (Center)** ➡️ `justify-content: center; align-items: center;` (Tailwind: `justify-center items-center`)
-- **Space between (Auto)** ➡️ `justify-content: space-between;` (Tailwind: `justify-between`)
+- **가운데 정렬 (Center)** → `justify-content: center; align-items: center;` (Tailwind: `justify-center items-center`)
+- **Space between (Auto)** → `justify-content: space-between;` (Tailwind: `justify-between`)
 
 ## 4. 크기 조절 (Resizing) - 가장 중요한 핵심
 
 가장 많은 UI 버그가 발생하는 지점입니다.
 
-- **고정 (Fixed)** ➡️ 💻 `width: 200px;` (Tailwind: `w-[200px]`)
-- **콘텐츠에 맞춤 (Hug contents)** ➡️ 💻 `width: max-content;` (Tailwind: `w-max`)
-- **컨테이너 채우기 (Fill container)** ➡️ 💻 `flex: 1 1 0%;` (Tailwind: `flex-1`)
+- **고정 (Fixed)** → `width: 200px;` (Tailwind: `w-[200px]`)
+- **콘텐츠에 맞춤 (Hug contents)** → `width: max-content;` (Tailwind: `w-max`)
+- **컨테이너 채우기 (Fill container)** → `flex: 1 1 0%;` (Tailwind: `flex-1`)
 
 ## 5. 실전 반응형: Min/Max Width의 마법
 
