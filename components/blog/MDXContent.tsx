@@ -1,10 +1,20 @@
+import React from 'react';
 import { MDXRemote } from 'next-mdx-remote/rsc';
 import remarkGfm from 'remark-gfm';
 import rehypeHighlight from 'rehype-highlight';
 import { remarkWikilinks } from '@/lib/remark-wikilinks';
+import {
+  rehypeAbcBlocks,
+  rehypeObsidianFeatures,
+  rehypeUnwrapImages,
+} from '@/lib/rehype-media';
 import Link from 'next/link';
 import { WikiLinkPreview } from './WikiLinkPreview';
 import { Sidenote } from './Sidenote';
+import { Figure, MediaFigure } from './MediaFigure';
+import { Embed } from './MediaEmbed';
+import { Video } from './MediaVideo';
+import { AbcNotation, AbcNotationBlock } from './AbcNotationBlock';
 import {
   BaselineMeasurePlate,
   MotionPhysicsComparatorPlate,
@@ -51,64 +61,6 @@ function rehypeCustomSlug() {
   };
 }
 
-
-const CALLOUT_RE = /^\[!(note|tip|warning|info|important)\]\s*/i;
-
-function rehypeObsidianFeatures() {
-  return (tree: Root) => {
-    // 1. Transform > [!note] / [!tip] / [!warning] / [!info] blockquotes
-    visit(tree, 'element', (node: Element) => {
-      if (node.tagName !== 'blockquote') return;
-      const firstP = node.children.find(
-        (c): c is Element => c.type === 'element' && c.tagName === 'p'
-      );
-      if (!firstP || firstP.children.length === 0) return;
-      const firstText = firstP.children[0];
-      if (firstText.type !== 'text') return;
-      const match = firstText.value.match(CALLOUT_RE);
-      if (!match) return;
-
-      node.properties = node.properties ?? {};
-      node.properties['data-callout'] = match[1].toLowerCase();
-      firstText.value = firstText.value.slice(match[0].length);
-    });
-
-    // 2. Transform ==highlight== in text nodes (excluding code/pre)
-    visit(tree, 'text', (node: Text, index, parent) => {
-      if (index === undefined || !parent || !('children' in parent)) return;
-      if (parent.type === 'element' && (parent.tagName === 'code' || parent.tagName === 'pre')) {
-        return;
-      }
-      if (!node.value.includes('==')) return;
-
-      const parts = node.value.split(/(==[^=]+==)/g);
-      if (parts.length <= 1) return;
-
-      const replacement = parts
-        .filter((part) => part.length > 0)
-        .map((part) => {
-          if (part.startsWith('==') && part.endsWith('==') && part.length > 4) {
-            return {
-              type: 'element',
-              tagName: 'mark',
-              properties: {
-                className: [
-                  'px-1',
-                  'bg-[color-mix(in_srgb,var(--mds-color-brand-primary)_20%,transparent)]',
-                  'text-[var(--mds-color-text-primary)]',
-                ],
-              },
-              children: [{ type: 'text', value: part.slice(2, -2) }],
-            } as Element;
-          }
-          return { type: 'text', value: part } as Text;
-        });
-
-      parent.children.splice(index, 1, ...replacement);
-    });
-  };
-}
-
 // HoverPreview에서 노트를 가져오기 위한 Server Action (또는 헬퍼)
 async function fetchNoteSummary(slug: string) {
   'use server';
@@ -117,27 +69,51 @@ async function fetchNoteSummary(slug: string) {
   return { title: note.title, excerpt: note.excerpt };
 }
 
-import React from 'react';
-
 interface CustomAnchorProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
   'data-slug'?: string;
 }
 
-const components = {
+interface CustomImgProps extends React.ImgHTMLAttributes<HTMLImageElement> {
+  'data-inline'?: string;
+}
+
+interface CustomPreProps extends React.HTMLAttributes<HTMLPreElement> {
+  'data-abc-notation'?: string;
+}
+
+export const mdxComponents = {
   Sidenote,
+  Figure,
+  Embed,
+  Video,
+  AbcNotation,
   ParasolSeedMorphPlate,
   MotionPhysicsComparatorPlate,
   BaselineMeasurePlate,
-  h2: ({ children, className = '', style, ...rest }: React.HTMLAttributes<HTMLHeadingElement>) => (
+  h2: ({
+    children,
+    className = '',
+    style,
+    ...rest
+  }: React.HTMLAttributes<HTMLHeadingElement>) => (
     <h2
       {...rest}
-      className={`pb-2 border-b border-[var(--mds-color-border-default)] ${className}`}
-      style={{ fontFamily: 'var(--mds-font-cinematic)', ...style }}
+      className={`pb-2 border-b ${className}`}
+      style={{
+        fontFamily: 'var(--mds-font-cinematic)',
+        borderColor: 'var(--mds-color-border-default)',
+        ...style,
+      }}
     >
       {children}
     </h2>
   ),
-  h3: ({ children, className = '', style, ...rest }: React.HTMLAttributes<HTMLHeadingElement>) => (
+  h3: ({
+    children,
+    className = '',
+    style,
+    ...rest
+  }: React.HTMLAttributes<HTMLHeadingElement>) => (
     <h3
       {...rest}
       className={className}
@@ -146,22 +122,37 @@ const components = {
       {children}
     </h3>
   ),
-  pre: ({ children, className = "", ...rest }: React.HTMLAttributes<HTMLPreElement>) => (
-    <pre
-      {...rest}
-      className={`overflow-x-auto max-w-full border border-[var(--mds-color-border-default)] rounded-none ${className}`}
-    >
-      {children}
-    </pre>
-  ),
-  img: ({ src, alt = "", className = "", ...rest }: React.ImgHTMLAttributes<HTMLImageElement>) => (
-    <img
-      src={src}
+  pre: ({
+    children,
+    className = '',
+    style,
+    'data-abc-notation': abcNotation,
+    ...rest
+  }: CustomPreProps) => {
+    if (typeof abcNotation === 'string' && abcNotation.trim().length > 0) {
+      return <AbcNotationBlock notation={abcNotation} />;
+    }
+    return (
+      <pre
+        {...rest}
+        className={`overflow-x-auto max-w-full border rounded-none ${className}`}
+        style={{ borderColor: 'var(--mds-color-border-default)', ...style }}
+      >
+        {children}
+      </pre>
+    );
+  },
+  img: ({
+    src,
+    alt = '',
+    className = '',
+    'data-inline': dataInline,
+  }: CustomImgProps) => (
+    <MediaFigure
+      src={typeof src === 'string' ? src : undefined}
       alt={alt}
-      loading="lazy"
-      decoding="async"
-      className={`max-w-full h-auto my-6 border border-[var(--mds-color-border-default)] ${className}`}
-      {...rest}
+      inline={dataInline === 'true'}
+      className={className}
     />
   ),
   blockquote: ({
@@ -169,29 +160,35 @@ const components = {
     className = '',
     style,
     ...rest
-  }: React.BlockquoteHTMLAttributes<HTMLQuoteElement> & { 'data-callout'?: string }) => {
+  }: React.BlockquoteHTMLAttributes<HTMLQuoteElement> & {
+    'data-callout'?: string;
+  }) => {
     const calloutType = rest['data-callout'];
     if (calloutType) {
       return (
         <aside
           data-callout={calloutType}
-          className={`my-6 p-4 border border-[var(--mds-color-border-default)] border-l-2 border-l-[var(--mds-color-brand-primary)] rounded-none bg-[var(--mds-color-bg-surface)] ${className}`}
+          className={`mds-callout ${className}`.trim()}
         >
-          <div
-            className="font-mono text-xs font-bold uppercase tracking-wider mb-1.5"
-            style={{ color: 'var(--mds-color-brand-primary)' }}
-          >
+          <div className="mds-callout__label font-mono text-xs font-bold uppercase mb-1.5">
             {calloutType}
           </div>
-          <div className="[&>p]:my-0 text-sm leading-relaxed">{children}</div>
+          <div className="mds-callout__body text-sm leading-relaxed">
+            {children}
+          </div>
         </aside>
       );
     }
     return (
       <blockquote
         {...rest}
-        className={`my-7 border-l-2 border-[var(--mds-color-brand-primary)] pl-5 py-1 not-italic text-[var(--mds-color-text-secondary)] ${className}`}
-        style={{ fontFamily: 'var(--font-cinematic, serif)', ...style }}
+        className={`my-7 border-l-2 pl-5 py-1 not-italic ${className}`}
+        style={{
+          fontFamily: 'var(--font-cinematic, serif)',
+          borderColor: 'var(--mds-color-brand-primary)',
+          color: 'var(--mds-color-text-secondary)',
+          ...style,
+        }}
       >
         {children}
       </blockquote>
@@ -209,7 +206,8 @@ const components = {
       if (isBroken) {
         return (
           <span
-            className="underline decoration-dotted underline-offset-4 cursor-help text-[var(--mds-color-text-secondary)]"
+            className="underline decoration-dotted underline-offset-4 cursor-help"
+            style={{ color: 'var(--mds-color-text-secondary)' }}
             title="아직 공개되지 않은 노트입니다"
             data-slug={dataSlug}
           >
@@ -248,7 +246,7 @@ const components = {
   },
 };
 
-function normalizeMarkdownForMdx(raw: string): string {
+export function normalizeMarkdownForMdx(raw: string): string {
   // 1) 페이지 상단 H1과 중복되는 본문 첫 줄 H1 제거
   const text = raw.replace(/^\s*#\s+[^\n]+\n+/, '');
   // 2) 코드 블록/인라인 코드 제외 구간에서 CommonMark 우측 경계 실패(**...**조사) 보정
@@ -267,18 +265,26 @@ function normalizeMarkdownForMdx(raw: string): string {
     .join('');
 }
 
+export const mdxOptions = {
+  remarkPlugins: [remarkGfm, remarkWikilinks],
+  rehypePlugins: [
+    rehypeAbcBlocks,
+    rehypeHighlight,
+    rehypeUnwrapImages,
+    rehypeObsidianFeatures,
+    rehypeCustomSlug,
+  ],
+};
+
 export function MDXContent({ content }: MDXContentProps) {
   const normalizedContent = normalizeMarkdownForMdx(content);
   return (
-    <article className="editorial-article prose prose-neutral dark:prose-invert max-w-none break-keep leading-[1.8]">
+    <article className="editorial-article prose max-w-none break-keep">
       <MDXRemote
         source={normalizedContent}
-        components={components}
+        components={mdxComponents}
         options={{
-          mdxOptions: {
-            remarkPlugins: [remarkGfm, remarkWikilinks],
-            rehypePlugins: [rehypeHighlight, rehypeCustomSlug],
-          },
+          mdxOptions,
         }}
       />
     </article>

@@ -2150,3 +2150,394 @@ summary:focus-visible,
     transition: none !important;
   }
 }
+
+/* 12. Editorial Media, Lightbox, Allowlisted Embed, Video & Obsidian Mark */
+.mds-obsidian-mark {
+  padding: 0 0.25rem;
+  border-radius: 2px;
+  background-color: color-mix(
+    in srgb,
+    var(--mds-color-brand-primary) 20%,
+    transparent
+  );
+  color: var(--mds-color-text-primary);
+}
+
+.mds-media-figure,
+.mds-media-embed,
+.mds-media-video {
+  display: block;
+  width: 100%;
+  margin: 1.75rem 0;
+  border: 1px solid var(--mds-color-border-default);
+  border-radius: var(--mds-radius-sm, 4px);
+  background-color: var(--mds-color-bg-surface);
+  overflow: hidden;
+}
+
+.mds-media-figure--inline {
+  margin: 1rem 0;
+}
+
+.mds-media-figure__trigger {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  overflow: hidden;
+}
+
+.mds-media-figure__img,
+.prose .mds-media-figure__img,
+.editorial-article .mds-media-figure__img {
+  margin: 0;
+  border-radius: 0;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.mds-media-figure__zoom-hint {
+  position: absolute;
+  right: 0.625rem;
+  bottom: 0.625rem;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--mds-color-border-default);
+  border-radius: var(--mds-radius-sm, 4px);
+  background-color: color-mix(
+    in srgb,
+    var(--mds-color-bg-surface) 90%,
+    transparent
+  );
+  color: var(--mds-color-text-primary);
+  letter-spacing: 0.1em;
+  opacity: 0;
+  transition:
+    opacity 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+  pointer-events: none;
+}
+
+.mds-media-figure__trigger:hover .mds-media-figure__zoom-hint,
+.mds-media-figure__trigger:focus-visible .mds-media-figure__zoom-hint {
+  opacity: 1;
+  border-color: var(--mds-color-brand-primary);
+  color: var(--mds-color-brand-primary);
+}
+
+.mds-media-chrome {
+  border-bottom: 1px solid var(--mds-color-border-default);
+  background-color: var(--mds-color-bg-overlay);
+  color: var(--mds-color-text-secondary);
+  letter-spacing: 0.08em;
+}
+
+.mds-media-ext-link,
+.prose .mds-media-ext-link {
+  color: var(--mds-color-text-secondary);
+  text-decoration: none;
+  border-radius: var(--mds-radius-sm, 4px);
+  transition:
+    color 140ms ease,
+    background-color 140ms ease;
+}
+
+.mds-media-ext-link:hover,
+.mds-media-ext-link:focus-visible,
+.prose .mds-media-ext-link:hover,
+.prose .mds-media-ext-link:focus-visible {
+  color: var(--mds-color-brand-primary);
+  background-color: color-mix(
+    in srgb,
+    var(--mds-color-brand-primary) 10%,
+    transparent
+  );
+  text-decoration: none;
+}
+
+.mds-media-caption,
+.prose .mds-media-caption,
+.editorial-article .mds-media-caption {
+  margin: 0;
+  text-align: left;
+  font-size: 0.75rem;
+  border-top: 1px solid var(--mds-color-border-default);
+  background-color: var(--mds-color-bg-overlay);
+  color: var(--mds-color-text-secondary);
+  line-height: 1.5;
+}
+
+.mds-media-caption__tag {
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--mds-color-brand-primary);
+}
+
+.mds-media-caption__text {
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-media-caption__credit {
+  color: var(--mds-color-text-muted);
+  letter-spacing: 0.06em;
+}
+
+.mds-media-blocked {
+  border-style: dashed;
+  border-color: var(--mds-color-border-strong);
+}
+
+.mds-media-blocked__body {
+  background-color: var(--mds-color-bg-surface);
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-media-blocked__title {
+  color: var(--mds-color-text-primary);
+}
+
+.mds-media-blocked__desc {
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-embed-stage {
+  background-color: var(--mds-color-bg-base);
+}
+
+.mds-embed-ratio--4-3 {
+  aspect-ratio: 4 / 3;
+}
+
+.mds-embed-ratio--16-10 {
+  aspect-ratio: 16 / 10;
+}
+
+.mds-embed-ratio--tall {
+  height: 520px;
+}
+
+.mds-media-video__stage {
+  background-color: var(--mds-color-bg-base);
+}
+
+.mds-media-video__el,
+.editorial-article .mds-media-video__el {
+  margin: 0;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Lightbox Modal (Museum Frosted Sheet — DAY & NIGHT automatic via MDS tokens) */
+.mds-lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--mds-z-modal, 50);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background-color: color-mix(
+    in srgb,
+    var(--mds-color-bg-base) 92%,
+    transparent
+  );
+  backdrop-filter: blur(8px);
+}
+
+.mds-lightbox-panel {
+  width: 100%;
+  max-width: min(92vw, 1120px);
+  max-height: calc(100dvh - 2rem);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 2px solid var(--mds-color-text-primary);
+  border-radius: var(--mds-radius-sm, 4px);
+  background-color: var(--mds-color-bg-surface);
+  color: var(--mds-color-text-primary);
+}
+
+.mds-lightbox-header {
+  border-bottom: 1px solid var(--mds-color-border-default);
+  background-color: var(--mds-color-bg-overlay);
+}
+
+.mds-lightbox-close {
+  border: 1px solid var(--mds-color-border-default);
+  border-radius: var(--mds-radius-sm, 4px);
+  background-color: var(--mds-color-bg-surface);
+  color: var(--mds-color-text-primary);
+  cursor: pointer;
+  transition:
+    border-color 140ms ease,
+    color 140ms ease,
+    background-color 140ms ease;
+}
+
+.mds-lightbox-close:hover,
+.mds-lightbox-close:focus-visible {
+  border-color: var(--mds-color-brand-primary);
+  color: var(--mds-color-brand-primary);
+  background-color: var(--mds-color-bg-overlay);
+}
+
+.mds-lightbox-stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  background-color: var(--mds-color-bg-base);
+}
+
+.mds-lightbox-img {
+  max-height: calc(100dvh - 11rem);
+  width: auto;
+  object-fit: contain;
+  border: 1px solid var(--mds-color-border-default);
+}
+
+.mds-callout {
+  margin: 1.5rem 0;
+  padding: 1rem 1.125rem;
+  border: 1px solid var(--mds-color-border-default);
+  border-left: 2px solid var(--mds-color-brand-primary);
+  border-radius: var(--mds-radius-sm, 4px);
+  background-color: var(--mds-color-bg-surface);
+}
+
+.mds-callout[data-callout='warning'] {
+  border-left-color: var(
+    --mds-color-state-warning,
+    var(--mds-color-brand-primary)
+  );
+}
+
+.mds-callout[data-callout='tip'] {
+  border-left-color: var(
+    --mds-color-state-success,
+    var(--mds-color-brand-primary)
+  );
+}
+
+.mds-callout__label {
+  letter-spacing: 0.12em;
+  color: var(--mds-color-brand-primary);
+}
+
+.mds-callout[data-callout='warning'] .mds-callout__label {
+  color: var(--mds-color-state-warning, var(--mds-color-brand-primary));
+}
+
+.mds-callout[data-callout='tip'] .mds-callout__label {
+  color: var(--mds-color-state-success, var(--mds-color-brand-primary));
+}
+
+.mds-callout__body > p {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+}
+
+.mds-callout__body > p:last-child {
+  margin-bottom: 0;
+}
+
+.mds-specimen-banner {
+  border: 1px solid var(--mds-color-border-strong);
+  border-left-width: 3px;
+  border-radius: var(--mds-radius-sm, 4px);
+  background-color: var(--mds-color-bg-surface);
+  color: var(--mds-color-text-secondary);
+}
+
+/* 13. Dynamic ABC.js Sheet Music Block (MDS ED. 06 DAY & NIGHT Ink Tokens) */
+.mds-abc-block {
+  display: block;
+  width: 100%;
+  margin: 1.75rem 0;
+  border: 1px solid var(--mds-color-border-default);
+  border-radius: var(--mds-radius-sm, 4px);
+  background-color: var(--mds-color-bg-surface);
+  overflow: hidden;
+}
+
+.mds-abc-stage {
+  background-color: var(--mds-color-bg-surface);
+  color: var(--mds-color-text-primary);
+}
+
+.mds-abc-canvas {
+  color: var(--mds-color-text-primary);
+}
+
+.mds-abc-canvas svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: var(--mds-color-text-primary);
+}
+
+.mds-abc-canvas svg text {
+  fill: var(--mds-color-text-primary);
+}
+
+.mds-abc-canvas .abcjs-note_selected,
+.mds-abc-canvas .abcjs-highlight {
+  fill: var(--mds-color-brand-primary);
+  stroke: var(--mds-color-brand-primary);
+}
+
+.mds-abc-play-btn {
+  border: 1px solid var(--mds-color-border-default);
+  border-radius: var(--mds-radius-sm, 4px);
+  background-color: var(--mds-color-bg-surface);
+  color: var(--mds-color-text-primary);
+  cursor: pointer;
+  letter-spacing: 0.08em;
+  transition:
+    border-color 140ms ease,
+    color 140ms ease,
+    background-color 140ms ease;
+}
+
+.mds-abc-play-btn:hover:not(:disabled),
+.mds-abc-play-btn:focus-visible:not(:disabled) {
+  border-color: var(--mds-color-brand-primary);
+  color: var(--mds-color-brand-primary);
+  background-color: color-mix(
+    in srgb,
+    var(--mds-color-brand-primary) 10%,
+    transparent
+  );
+}
+
+.mds-abc-play-btn[aria-pressed='true'] {
+  border-color: var(--mds-color-brand-primary);
+  background-color: var(--mds-color-brand-primary);
+  color: var(--mds-color-text-inverse);
+}
+
+.mds-abc-play-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.mds-abc-source,
+.prose .mds-abc-source {
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--mds-color-border-default);
+  border-radius: 0;
+  background-color: var(--mds-color-bg-base);
+  color: var(--mds-color-text-secondary);
+  line-height: 1.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mds-media-figure__zoom-hint,
+  .mds-media-ext-link,
+  .mds-lightbox-close,
+  .mds-abc-play-btn {
+    transition: none !important;
+  }
+}

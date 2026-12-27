@@ -22,5 +22,13 @@ export { HerbariumSeal } from './HerbariumSeal';
 export { SeriesNav } from './SeriesNav';
 export { RssSubscribeWidget } from './RssSubscribeWidget';
 export { VineFrame } from './VineFrame';
+export { MediaFigure, Figure } from './MediaFigure';
+export type { MediaFigureProps } from './MediaFigure';
+export { MediaEmbed, Embed } from './MediaEmbed';
+export type { MediaEmbedProps, EmbedAspect } from './MediaEmbed';
+export { MediaVideo, Video } from './MediaVideo';
+export type { MediaVideoProps } from './MediaVideo';
+export { AbcNotationBlock, AbcNotation } from './AbcNotationBlock';
+export type { AbcNotationBlockProps } from './AbcNotationBlock';
 
 export type { Heading } from './TableOfContents';
