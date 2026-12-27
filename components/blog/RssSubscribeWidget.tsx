@@ -17,7 +17,7 @@ export function RssSubscribeWidget({
   variant = 'card',
   className = '',
   title = 'RSS 피드 구독 (Subscribe via RSS)',
-  description = '소음 없는 순수 RSS 2.0 피드로 디지털 정원의 새로운 씨앗과 사유를 받아보세요.',
+  description = '소음 없는 순수 RSS 2.0 피드로 민들레 발행지의 새로운 특집호와 에세이를 받아보세요.',
 }: RssSubscribeWidgetProps) {
   const [copied, setCopied] = useState(false);
 

@@ -4,9 +4,9 @@ import { Container } from '@/components/ui/Container';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: '개인정보처리방침 • 민들레 정원',
+  title: '개인정보처리방침 • 민들레 발행지',
   description:
-    '민들레 정원이 수집하는 정보, 이용 목적, 보유 기간, 쿠키 운용과 문의처를 정리한 개인정보처리방침입니다.',
+    '민들레 발행지가 수집하는 정보, 이용 목적, 보유 기간, 쿠키 운용과 문의처를 정리한 개인정보처리방침입니다.',
 };
 
 const LAST_UPDATED = '2026-11-30';
@@ -15,7 +15,7 @@ const CLAUSES = [
   {
     no: '01',
     title: '수집하는 개인정보 항목',
-    body: '민들레 정원은 별도의 회원가입 없이 이용할 수 있습니다. 다만 서비스 이용 과정에서 아래 정보가 자동으로 생성되어 수집될 수 있습니다.',
+    body: '민들레 발행지는 별도의 회원가입 없이 이용할 수 있습니다. 다만 서비스 이용 과정에서 아래 정보가 자동으로 생성되어 수집될 수 있습니다.',
     items: ['IP 주소, 쿠키, 방문 일시', '서비스 이용 기록, 기기 정보'],
   },
   {
@@ -72,7 +72,7 @@ export default function PrivacyPage() {
             kicker="PRIVACY — 개인정보처리방침"
             metaRight={`LAST UPDATED ${LAST_UPDATED}`}
             title="개인정보처리방침"
-            description="민들레 정원이 어떤 정보를 받고, 무엇에 쓰고, 얼마나 두는지를 조항으로 남깁니다."
+            description="민들레 발행지가 어떤 정보를 받고, 무엇에 쓰고, 얼마나 두는지를 조항으로 남깁니다."
             className="mb-10 sm:mb-14"
           />
 
@@ -146,7 +146,7 @@ export default function PrivacyPage() {
               className="font-mono text-xs uppercase"
               style={{ ...MICRO, color: 'var(--mds-color-text-secondary)' }}
             >
-              발행인 · 정원사 (Mindulle)
+              발행인 · Mindulle Journal
             </p>
           </div>
 

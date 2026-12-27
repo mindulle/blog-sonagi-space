@@ -33,33 +33,41 @@
  */
 
 /* ─────────────────────────────────────────────────────────
-   디자인 토큰 정본 바인딩 (MDS v0.1.0 Weathered Stone & Dandelion Amber)
-   - 외부 패키지 번들 캐시 왜곡을 방지하고 공식 정본 색상 엄격 보장
+   디자인 토큰 정본 바인딩 (ED. 06 Sister Publication Grammar)
+   - #FBF9F5 <-> #161616 / #9E5A03 <-> #EAB308 / 85:15 ratio
+   - 2px UI / 1px editorial / 4px radius / 6px baseline
 ───────────────────────────────────────────────────────── */
 :root,
 [data-theme='light'] {
-  /* Brand Tokens (Light: Bronze Gold) */
-  --mds-color-brand-primary: #9c5a03;
-  --mds-color-brand-primary-hover: #8a4f02;
+  /* Brand Tokens (DAY: Burnished Amber) */
+  --mds-color-brand-primary: #9e5a03;
+  --mds-color-brand-primary-hover: #854b02;
   --mds-color-brand-accent: #eab308;
   --mds-color-brand-accent-hover: #ca8a04;
-  --mds-color-brand-ink: #9c5a03;
+  --mds-color-brand-ink: #9e5a03;
+  --mds-focus-ring-color: #9e5a03;
 
-  /* Background Tokens (Light: Weathered Paper & Pure Surface) */
-  --mds-color-background-base: #fbfbfa;
+  /* Background Tokens (DAY: Newsprint Cream & Pure Surface) */
+  --mds-color-background-base: #fbf9f5;
   --mds-color-background-surface: #ffffff;
   --mds-color-background-elevated: #ffffff;
-  --mds-color-bg-overlay: #f4f4f5;
+  --mds-color-bg-overlay: #f4f1ea;
 
   /* Text & Border Tokens */
-  --mds-color-text-primary: #18181b;
+  --mds-color-text-primary: #161616;
   --mds-color-text-secondary: #52525b;
   --mds-color-text-muted: #71717a;
   --mds-color-text-disabled: #a1a1aa;
-  --mds-color-text-inverse: #ffffff;
-  --mds-color-border-default: #e4e4e7;
-  --mds-color-border-subtle: #f4f4f5;
-  --mds-color-border-strong: #b86a04;
+  --mds-color-text-inverse: #fbf9f5;
+  --mds-color-border-default: #d6d3cd;
+  --mds-color-border-subtle: #e8e4dc;
+  --mds-color-border-strong: #9e5a03;
+
+  /* Structural Laws */
+  --mds-radius-sm: 4px;
+  --mds-radius-base: 4px;
+  --mds-radius-md: 4px;
+  --mds-baseline-unit: 6px;
 
   /* Aliases */
   --mds-color-accent-default: var(--mds-color-brand-accent);
@@ -71,28 +79,29 @@
 
 [data-theme='dark'],
 .dark {
-  /* Brand Tokens (Dark: Dandelion Amber) */
-  --mds-color-brand-primary: #ffc837;
-  --mds-color-brand-primary-hover: #e6b432;
-  --mds-color-brand-accent: #ffd166;
-  --mds-color-brand-accent-hover: #ffc837;
-  --mds-color-brand-ink: #ffc837;
+  /* Brand Tokens (NIGHT: Dandelion Amber) */
+  --mds-color-brand-primary: #eab308;
+  --mds-color-brand-primary-hover: #facc15;
+  --mds-color-brand-accent: #eab308;
+  --mds-color-brand-accent-hover: #facc15;
+  --mds-color-brand-ink: #eab308;
+  --mds-focus-ring-color: #eab308;
 
-  /* Background Tokens (Dark: Deep Obsidian & Elevated Surface) */
-  --mds-color-background-base: #12151d;
-  --mds-color-background-surface: #1b202c;
-  --mds-color-background-elevated: #242b3b;
-  --mds-color-bg-overlay: #1f2635;
+  /* Background Tokens (NIGHT: Deep Ink Blueprint #161616) */
+  --mds-color-background-base: #161616;
+  --mds-color-background-surface: #1d1f24;
+  --mds-color-background-elevated: #252830;
+  --mds-color-bg-overlay: #1f2127;
 
   /* Text & Border Tokens */
-  --mds-color-text-primary: #f1f5f9;
-  --mds-color-text-secondary: #94a3b8;
-  --mds-color-text-muted: #8b9ab0;
-  --mds-color-text-disabled: #475569;
-  --mds-color-text-inverse: #12151d;
-  --mds-color-border-default: #2c3547;
-  --mds-color-border-subtle: #1f2635;
-  --mds-color-border-strong: #ffc837;
+  --mds-color-text-primary: #f5f2eb;
+  --mds-color-text-secondary: #c9c5bb;
+  --mds-color-text-muted: #9e9a91;
+  --mds-color-text-disabled: #57534e;
+  --mds-color-text-inverse: #161616;
+  --mds-color-border-default: #2e3138;
+  --mds-color-border-subtle: #24272d;
+  --mds-color-border-strong: #eab308;
 
   /* Aliases */
   --mds-color-accent-default: var(--mds-color-brand-accent);
@@ -104,30 +113,27 @@
 /* 시스템 다크모드 (prefers-color-scheme) 매핑 엄격 보장 — 외부 레거시 번들 덮어쓰기 원천 차단 */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    /* Brand Tokens (Dark: Dandelion Amber) */
-    --mds-color-brand-primary: #ffc837;
-    --mds-color-brand-primary-hover: #e6b432;
-    --mds-color-brand-accent: #ffd166;
-    --mds-color-brand-accent-hover: #ffc837;
-    --mds-color-brand-ink: #ffc837;
+    --mds-color-brand-primary: #eab308;
+    --mds-color-brand-primary-hover: #facc15;
+    --mds-color-brand-accent: #eab308;
+    --mds-color-brand-accent-hover: #facc15;
+    --mds-color-brand-ink: #eab308;
+    --mds-focus-ring-color: #eab308;
 
-    /* Background Tokens (Dark: Deep Obsidian & Elevated Surface) */
-    --mds-color-background-base: #12151d;
-    --mds-color-background-surface: #1b202c;
-    --mds-color-background-elevated: #242b3b;
-    --mds-color-bg-overlay: #1f2635;
+    --mds-color-background-base: #161616;
+    --mds-color-background-surface: #1d1f24;
+    --mds-color-background-elevated: #252830;
+    --mds-color-bg-overlay: #1f2127;
 
-    /* Text & Border Tokens */
-    --mds-color-text-primary: #f1f5f9;
-    --mds-color-text-secondary: #94a3b8;
-    --mds-color-text-muted: #8b9ab0;
-    --mds-color-text-disabled: #475569;
-    --mds-color-text-inverse: #12151d;
-    --mds-color-border-default: #2c3547;
-    --mds-color-border-subtle: #1f2635;
-    --mds-color-border-strong: #ffc837;
+    --mds-color-text-primary: #f5f2eb;
+    --mds-color-text-secondary: #c9c5bb;
+    --mds-color-text-muted: #9e9a91;
+    --mds-color-text-disabled: #57534e;
+    --mds-color-text-inverse: #161616;
+    --mds-color-border-default: #2e3138;
+    --mds-color-border-subtle: #24272d;
+    --mds-color-border-strong: #eab308;
 
-    /* Aliases */
     --mds-color-accent-default: var(--mds-color-brand-accent);
     --mds-color-bg-base: var(--mds-color-background-base);
     --mds-color-bg-surface: var(--mds-color-background-surface);
@@ -1165,4 +1171,620 @@ summary:focus-visible,
 
 .mds-dandelion-seed-away {
   animation: mds-seed-fly 550ms var(--mds-ease-out) forwards;
+}
+
+/* ==========================================================================
+   SPECIAL ISSUES V2 — Sister-Publication Topbar, Switch, Baseline X-Ray,
+   Native MPA @view-transition, Stripe Press Shelf, Colophon Stamp, Sidenotes
+   ========================================================================== */
+
+/* 1. Unified 64px Sticky Topbar (0.0px locked across routes) */
+.mds-topbar {
+  height: 64px;
+  z-index: 40;
+  background-color: var(--mds-color-bg-base);
+  border-bottom: 2px solid var(--mds-color-border-default);
+}
+
+.mds-topbar__nav-link {
+  position: relative;
+  color: var(--mds-color-text-secondary);
+}
+
+.mds-topbar__nav-link:hover {
+  color: var(--mds-color-text-primary);
+}
+
+.mds-topbar__nav-link[data-active='true'] {
+  color: var(--mds-color-text-primary);
+  font-weight: 700;
+}
+
+.mds-topbar__nav-link[data-active='true']::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 8px;
+  height: 2px;
+  background-color: var(--mds-color-brand-primary);
+}
+
+.mds-focus-ring:focus-visible {
+  outline: 3px solid var(--mds-focus-ring-color, var(--mds-color-brand-primary));
+  outline-offset: 2px;
+}
+
+/* 2. [G] 6px Baseline Grid X-Ray Toggle & CLS-0 Fixed Overlay */
+.mds-grid-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 2px solid var(--mds-color-border-default);
+  border-radius: var(--mds-radius-sm, 4px);
+  background-color: var(--mds-color-bg-base);
+  color: var(--mds-color-text-secondary);
+  font-family: var(--mds-font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease,
+    color 160ms ease;
+}
+
+.mds-grid-toggle:hover {
+  border-color: var(--mds-color-brand-primary);
+  color: var(--mds-color-text-primary);
+}
+
+.mds-grid-toggle[data-active='true'] {
+  border-color: var(--mds-color-brand-primary);
+  background-color: var(--mds-color-brand-primary);
+  color: var(--mds-color-text-inverse);
+}
+
+.mds-grid-toggle__key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mds-baseline-xray {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 35;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 160ms ease,
+    visibility 160ms ease;
+}
+
+.mds-baseline-xray[data-state='on'] {
+  opacity: 1;
+  visibility: visible;
+}
+
+.mds-baseline-xray__lines {
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--mds-color-brand-primary) 24%, transparent) 0px,
+    color-mix(in srgb, var(--mds-color-brand-primary) 24%, transparent) 1px,
+    transparent 1px,
+    transparent 6px
+  );
+  background-position: 0 64px;
+}
+
+.mds-baseline-xray__measure {
+  position: absolute;
+  top: 64px;
+  bottom: 0;
+  left: 50%;
+  width: min(68ch, calc(100vw - 32px));
+  transform: translateX(-50%);
+  border-left: 1px dashed
+    color-mix(in srgb, var(--mds-color-brand-primary) 72%, transparent);
+  border-right: 1px dashed
+    color-mix(in srgb, var(--mds-color-brand-primary) 72%, transparent);
+}
+
+.mds-baseline-xray__badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 2px 6px;
+  border: 1px solid var(--mds-color-brand-primary);
+  border-radius: var(--mds-radius-sm, 4px);
+  background-color: var(--mds-color-bg-base);
+  color: var(--mds-color-brand-primary);
+  font-family: var(--mds-font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+/* 3. DAY ↔ NIGHT Monochrome Sun/Moon Sliding Pill Switch */
+.mds-theme-switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 2px;
+  border: 2px solid var(--mds-color-border-default);
+  border-radius: 9999px;
+  background-color: var(--mds-color-bg-base);
+  color: var(--mds-color-text-primary);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    border-color 180ms cubic-bezier(0.15, 0.85, 0.25, 1),
+    background-color 180ms cubic-bezier(0.15, 0.85, 0.25, 1);
+}
+
+.mds-theme-switch:hover {
+  border-color: var(--mds-color-brand-primary);
+}
+
+.mds-theme-switch__track {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 78px;
+  height: 36px;
+  padding: 0 7px;
+  border-radius: 9999px;
+  background-color: var(--mds-color-bg-overlay);
+  color: var(--mds-color-text-muted);
+  transition: background-color 180ms cubic-bezier(0.15, 0.85, 0.25, 1);
+}
+
+.mds-theme-switch__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  opacity: 0.6;
+}
+
+.mds-theme-switch__thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9999px;
+  background-color: var(--mds-color-brand-primary);
+  color: var(--mds-color-text-inverse);
+  transform: translateX(0);
+  transition:
+    transform 280ms cubic-bezier(0.15, 0.85, 0.25, 1),
+    background-color 180ms cubic-bezier(0.15, 0.85, 0.25, 1);
+  will-change: transform;
+}
+
+.mds-theme-switch[data-active-theme='night'] .mds-theme-switch__thumb {
+  transform: translateX(42px);
+}
+
+.mds-theme-switch__thumb-icon {
+  position: absolute;
+  inset: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.72);
+  transition:
+    opacity 180ms cubic-bezier(0.15, 0.85, 0.25, 1),
+    transform 280ms cubic-bezier(0.15, 0.85, 0.25, 1);
+}
+
+.mds-theme-switch[data-active-theme='day'] .mds-theme-switch__thumb-icon--sun,
+.mds-theme-switch[data-active-theme='night'] .mds-theme-switch__thumb-icon--moon {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* 4. Native MPA @view-transition — Bidirectional 2px Amber Wipe */
+@view-transition {
+  navigation: auto;
+}
+
+.mds-vt-hairline {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 2px;
+  height: 100dvh;
+  pointer-events: none;
+  opacity: 0;
+  z-index: -1;
+}
+
+@keyframes mds-vt-root-dim {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.86;
+  }
+}
+
+/* Next wipes right -> left */
+@keyframes mds-vt-wipe-next {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* Prev wipes left -> right */
+@keyframes mds-vt-wipe-prev {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes mds-vt-hairline-next {
+  0% {
+    transform: translateX(100vw);
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(0vw);
+    opacity: 0;
+  }
+}
+
+@keyframes mds-vt-hairline-prev {
+  0% {
+    transform: translateX(0vw);
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(100vw);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  header[data-mds-topbar] {
+    view-transition-name: mds-topbar;
+  }
+  html[data-vt-dir] .mds-vt-hairline {
+    view-transition-name: mds-vt-hairline;
+  }
+  ::view-transition-group(root) {
+    z-index: 1;
+  }
+  ::view-transition-group(mds-topbar) {
+    z-index: 20;
+    animation: none;
+  }
+  ::view-transition-old(mds-topbar) {
+    display: none;
+  }
+  ::view-transition-new(mds-topbar) {
+    animation: none;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 280ms;
+    animation-timing-function: cubic-bezier(0.15, 0.85, 0.25, 1);
+  }
+  html[data-vt-dir='next']::view-transition-old(root),
+  html[data-vt-dir='prev']::view-transition-old(root) {
+    animation: mds-vt-root-dim 280ms cubic-bezier(0.15, 0.85, 0.25, 1) both;
+  }
+  html[data-vt-dir='next']::view-transition-new(root) {
+    animation: mds-vt-wipe-next 280ms cubic-bezier(0.15, 0.85, 0.25, 1) both;
+  }
+  html[data-vt-dir='prev']::view-transition-new(root) {
+    animation: mds-vt-wipe-prev 280ms cubic-bezier(0.15, 0.85, 0.25, 1) both;
+  }
+  html[data-vt-dir]::view-transition-group(mds-vt-hairline) {
+    top: 0;
+    left: 0;
+    width: 2px;
+    height: 100vh;
+    z-index: 15;
+    background-color: var(--mds-color-brand-primary);
+    pointer-events: none;
+  }
+  html[data-vt-dir]::view-transition-old(mds-vt-hairline),
+  html[data-vt-dir]::view-transition-new(mds-vt-hairline) {
+    display: none;
+  }
+  html[data-vt-dir='next']::view-transition-group(mds-vt-hairline) {
+    animation: mds-vt-hairline-next 280ms cubic-bezier(0.15, 0.85, 0.25, 1) both;
+  }
+  html[data-vt-dir='prev']::view-transition-group(mds-vt-hairline) {
+    animation: mds-vt-hairline-prev 280ms cubic-bezier(0.15, 0.85, 0.25, 1) both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  header[data-mds-topbar] {
+    view-transition-name: mds-topbar;
+  }
+  ::view-transition-group(mds-topbar),
+  ::view-transition-new(mds-topbar) {
+    z-index: 20;
+    animation: none;
+  }
+  ::view-transition-old(mds-topbar) {
+    display: none;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 120ms;
+    clip-path: none !important;
+  }
+  html[data-vt-dir] .mds-vt-hairline {
+    view-transition-name: none !important;
+  }
+}
+
+/* 5. /series Stripe Press Issue Shelf */
+.mds-issue-card {
+  position: relative;
+  display: flex;
+  border: 2px solid var(--mds-color-text-primary);
+  border-radius: var(--mds-radius-sm, 4px);
+  background-color: var(--mds-color-bg-surface);
+  box-shadow: 0 0 0 var(--mds-color-text-primary);
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.mds-issue-card:hover,
+.mds-issue-card:focus-within {
+  transform: translateY(-14px);
+  box-shadow: 8px 14px 0 var(--mds-color-text-primary);
+}
+
+.mds-issue-card__spine {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 4px;
+  border-right: 2px solid var(--mds-color-text-primary);
+  background-color: var(--mds-color-bg-overlay);
+  color: var(--mds-color-text-primary);
+}
+
+.mds-issue-card__spine-text {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-family: var(--mds-font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.mds-issue-card__toc-item {
+  opacity: 0.84;
+  transform: translateX(0);
+  transition:
+    opacity 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--stagger-index, 0) * 50ms);
+}
+
+.mds-issue-card:hover .mds-issue-card__toc-item,
+.mds-issue-card:focus-within .mds-issue-card__toc-item {
+  opacity: 1;
+  transform: translateX(4px);
+}
+
+/* 6. End-of-Article Colophon Stamp (READ Seal Trim Path) */
+.mds-colophon-ring {
+  stroke-dasharray: 290;
+  stroke-dashoffset: 290;
+}
+
+.mds-colophon-stamp[data-stamped='true'] .mds-colophon-ring {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 320ms cubic-bezier(0.15, 0.85, 0.25, 1);
+}
+
+.mds-colophon-inner {
+  opacity: 0;
+  transform: scale(0.92);
+  transform-origin: 50% 50%;
+}
+
+.mds-colophon-stamp[data-stamped='true'] .mds-colophon-inner {
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    opacity 220ms ease 100ms,
+    transform 320ms cubic-bezier(0.15, 0.85, 0.25, 1) 60ms;
+}
+
+/* 7. Desktop 1px Margin Sidenotes (>= 1280px margin, < 1280px inline collapsible) */
+.mds-article-stage {
+  position: relative;
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+  max-width: 720px;
+}
+
+.mds-sidenote-anchor {
+  display: inline;
+  position: static;
+}
+
+.mds-sidenote-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 2px;
+  padding: 0 4px;
+  min-width: 24px;
+  min-height: 24px;
+  border: 1px solid var(--mds-color-brand-primary);
+  border-radius: var(--mds-radius-sm, 4px);
+  background: transparent;
+  color: var(--mds-color-brand-primary);
+  font-family: var(--mds-font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1;
+  vertical-align: super;
+  cursor: pointer;
+}
+
+.mds-sidenote-inline {
+  display: block;
+  margin: 0.85rem 0 1.25rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--mds-color-border-default);
+  border-left: 2px solid var(--mds-color-brand-primary);
+  border-radius: var(--mds-radius-sm, 4px);
+  background-color: var(--mds-color-bg-surface);
+  color: var(--mds-color-text-secondary);
+  font-size: 0.8125rem;
+  line-height: 1.65;
+}
+
+.mds-sidenote-margin {
+  display: none;
+}
+
+@media (min-width: 1280px) {
+  .mds-sidenote-trigger {
+    cursor: default;
+  }
+  .mds-sidenote-inline {
+    display: none;
+  }
+  .mds-sidenote-margin {
+    display: block;
+    float: right;
+    clear: right;
+    width: 224px;
+    margin-right: -264px;
+    margin-top: 0.2rem;
+    margin-bottom: 1.25rem;
+    padding-top: 0.5rem;
+    padding-left: 0.75rem;
+    border-top: 1px solid var(--mds-color-border-default);
+    border-left: 1px solid var(--mds-color-border-subtle);
+    color: var(--mds-color-text-secondary);
+    font-family: var(--mds-font-sans);
+    font-size: 0.75rem;
+    line-height: 1.6;
+  }
+}
+
+/* 8. Interactive Mini-Plates & Tactile Range Sliders */
+.mds-mini-plate {
+  margin: 2rem 0;
+  border: 2px solid var(--mds-color-text-primary);
+  border-radius: var(--mds-radius-sm, 4px);
+  background-color: var(--mds-color-bg-surface);
+  overflow: hidden;
+}
+
+.mds-mini-plate__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--mds-color-border-default);
+  background-color: var(--mds-color-bg-overlay);
+}
+
+.mds-mini-plate__range {
+  width: 100%;
+  height: 6px;
+  appearance: none;
+  background-color: var(--mds-color-border-default);
+  border-radius: 9999px;
+  cursor: pointer;
+}
+
+.mds-mini-plate__range::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--mds-color-text-primary);
+  border-radius: 9999px;
+  background-color: var(--mds-color-brand-primary);
+  cursor: pointer;
+}
+
+.mds-mini-plate__range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--mds-color-text-primary);
+  border-radius: 9999px;
+  background-color: var(--mds-color-brand-primary);
+  cursor: pointer;
+}
+
+/* Reduced Motion Overrides for Special Issues V2 */
+@media (prefers-reduced-motion: reduce) {
+  .mds-baseline-xray {
+    transition: none !important;
+  }
+  .mds-issue-card {
+    transition: none !important;
+  }
+  .mds-issue-card:hover,
+  .mds-issue-card:focus-within {
+    transform: none !important;
+    box-shadow: none !important;
+    border-color: var(--mds-color-brand-primary) !important;
+  }
+  .mds-issue-card__toc-item {
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .mds-colophon-ring {
+    stroke-dashoffset: 0 !important;
+    transition: none !important;
+  }
+  .mds-colophon-inner {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }

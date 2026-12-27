@@ -19,6 +19,7 @@ export function initNoteCache(): void {
   if (noteCache.size > 0) return; // 이미 초기화된 경우 무시
 
   for (const [slug, data] of Object.entries(noteSummaries)) {
+    if ((data as { published?: boolean }).published === false) continue;
     // URL-safe slug: 파일명 그대로 사용 (한글 파일명 지원)
     const urlPath = slug;
 

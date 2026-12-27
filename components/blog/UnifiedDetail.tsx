@@ -9,6 +9,7 @@ import { ShareButtons } from './ShareButtons';
 import { ReadingProgress } from './ReadingProgress';
 import { GrowthGlyph, normalizeStage } from './GrowthGlyph';
 import { SeriesNav } from './SeriesNav';
+import { ColophonStamp } from './ColophonStamp';
 import { LocalGraph } from './LocalGraph';
 import { HairlineRule, EndMark } from '@/components/editorial';
 import { RevealSection } from '@/components/common';
@@ -35,7 +36,7 @@ export function UnifiedDetail({
   const seriesContext = getSeriesContext(note.series, note.slug);
   const relatedNotes = !seriesContext
     ? getAllNotes()
-        .filter((n) => n.slug !== note.slug)
+        .filter((n) => n.published && n.slug !== note.slug)
         .map((n) => {
           let score = 0;
           if (note.category && n.category === note.category) score += 3;
@@ -66,10 +67,7 @@ export function UnifiedDetail({
   return (
     <>
       <ReadingProgress />
-      <main
-        className="mx-auto px-4 sm:px-6 py-8 sm:py-12"
-        style={{ maxWidth: '720px' }}
-      >
+      <div className="mds-article-stage px-4 sm:px-6 py-8 sm:py-12">
         <header className="mb-10">
           {/* 상단 신문 이중선 (홈 D++ 문법) */}
           <HairlineRule double thick className="mt-0 mb-5" />
@@ -189,6 +187,15 @@ export function UnifiedDetail({
           <HairlineRule className="flex-1 my-0" />
         </div>
 
+        {/* 완독 콜로폰 인장 (THE SINGLE SEED · READ) */}
+        <ColophonStamp
+          slug={note.slug}
+          series={seriesContext?.series}
+          seriesOrder={seriesContext?.seriesOrder}
+          total={seriesContext?.total}
+          readingMinutes={readingMinutes}
+        />
+
         {seriesContext && (
           <div className="mt-12 mb-8">
             <SeriesNav
@@ -301,7 +308,7 @@ export function UnifiedDetail({
             <ShareButtons title={note.title} url={currentUrl} />
           </div>
         )}
-      </main>
+      </div>
     </>
   );
 }

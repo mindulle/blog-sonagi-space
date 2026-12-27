@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import {
   BotanicalColophonOrnament,
@@ -11,6 +11,10 @@ import {
   HairlineRule,
 } from '@/components/editorial';
 import {
+  HomeArchiveWithPreview,
+  type HomeArchiveRowItem,
+} from '@/components/blog/HomeArchiveWithPreview';
+import {
   curateFrontPageNotes,
   getFrontPagePresentation,
 } from '@/lib/curation';
@@ -19,18 +23,18 @@ import { getAllNotes } from '@/lib/notes';
 const PRINCIPLES = [
   {
     no: '01',
-    name: '기록이 먼저',
-    line: '바꾼 것은 남긴다. 바꾸지 않기로 한 것도 이유와 함께 남긴다.',
+    name: '규칙이 먼저',
+    line: '2px UI 선, 1px 에디토리얼 구분선, 6px 기준선. 바꾼 것과 버린 대안을 이유와 함께 남긴다.',
   },
   {
     no: '02',
-    name: '괘선과 여백',
-    line: '85%의 조판 그리드와 15%의 보태니컬 선화. 장식은 선 한 줄까지 줄인다.',
+    name: '85:15 지면 비율',
+    line: '85%의 종이·먹색 조판 그리드와 15%의 앰버 악센트 및 모노라인 도판. 장식은 선 한 줄까지 줄인다.',
   },
   {
     no: '03',
-    name: '완결보다 성장',
-    line: '씨앗(Seed)으로 공개하고, 물을 주며 단단한 지식으로 키운다.',
+    name: '특집호 단행본',
+    line: '흩어진 조각을 하나의 주제로 엮어 특집호(Special Issues)로 묶고, 살아있는 도판으로 검증한다.',
   },
 ];
 
@@ -47,7 +51,7 @@ function formatEditionDate(isoDate: string): string | undefined {
 }
 
 export default function Home() {
-  const allNotes = getAllNotes();
+  const allNotes = getAllNotes().filter((note) => note.published);
   const { leadNote, subNotes, sideNotes, archiveNotes } =
     curateFrontPageNotes(allNotes);
 
@@ -55,7 +59,7 @@ export default function Home() {
     0,
     10
   );
-  const editionDate = formatEditionDate(leadDate);
+  const editionDate = formatEditionDate(leadDate) || 'Dec 27, 2026';
   const leadPresentation = leadNote
     ? getFrontPagePresentation(leadNote)
     : undefined;
@@ -64,6 +68,22 @@ export default function Home() {
   const leadExcerptChars = Array.from((leadNote?.excerpt || '').trim());
   const leadDropCap = leadExcerptChars[0] || '';
   const leadExcerptRest = leadExcerptChars.slice(1).join('');
+
+  const archiveItems: HomeArchiveRowItem[] = archiveNotes.map((note) => {
+    const dateLabel = (note.publishedDate || note.created || '').slice(0, 10);
+    const categoryLabel =
+      note.category ||
+      (note.tags && note.tags.length > 0 ? note.tags[0] : 'NOTE');
+    const presentation = getFrontPagePresentation(note);
+    return {
+      slug: note.slug,
+      dateLabel,
+      categoryLabel,
+      title: presentation.title,
+      excerpt: note.excerpt || '',
+      series: note.series || undefined,
+    };
+  });
 
   return (
     <>
@@ -75,8 +95,8 @@ export default function Home() {
         <Container>
           <div className="max-w-5xl mx-auto">
             <GazetteMasthead
-              vol="VOL. 01"
-              issue="FRONT PAGE"
+              vol="ED. 06"
+              issue="SPECIAL ISSUES"
               dateStr={editionDate}
             />
             <div
@@ -86,7 +106,7 @@ export default function Home() {
                 letterSpacing: '0.22em',
               }}
             >
-              디자인 · 타이포그래피 · 디지털 정원 저널
+              디자인 시스템 · 타이포그래피 · 특집호 발행지
             </div>
 
             {leadNote ? (
@@ -179,14 +199,14 @@ export default function Home() {
                                 letterSpacing: '0.12em',
                               }}
                             >
-                              SERIES • {leadNote.series}
+                              SPECIAL ISSUE • {leadNote.series}
                             </div>
                           )}
 
                           <div className="flex flex-wrap items-center gap-4">
                             <Link
                               href={`/notes/${leadNote.slug}`}
-                              className="inline-flex items-center min-h-11 gap-2 border-2 px-5 py-2.5 text-sm font-serif font-bold transition-colors"
+                              className="inline-flex items-center min-h-11 gap-2 border-2 rounded-sm px-5 py-2.5 text-sm font-serif font-bold transition-colors"
                               style={{
                                 borderColor: 'var(--mds-color-text-primary)',
                                 color: 'var(--mds-color-text-primary)',
@@ -195,6 +215,17 @@ export default function Home() {
                             >
                               <span>기사 전문 읽기</span>
                               <ArrowRight size={15} aria-hidden="true" />
+                            </Link>
+                            <Link
+                              href="/series"
+                              className="inline-flex items-center min-h-11 gap-1.5 font-mono text-xs font-bold uppercase mds-link"
+                              style={{
+                                color: 'var(--mds-color-brand-primary)',
+                                letterSpacing: '0.14em',
+                              }}
+                            >
+                              <span>특집호 책장 보기</span>
+                              <ArrowRight size={13} aria-hidden="true" />
                             </Link>
                           </div>
                         </div>
@@ -306,7 +337,7 @@ export default function Home() {
                   )}
                 </div>
 
-                {/* Right 1/3 (4 cols): Garden Notes Side Column + Woodcut Botanical Plate */}
+                {/* Right 1/3 (4 cols): Editorial Notes Side Column + Woodcut Botanical Plate */}
                 <aside
                   className="lg:col-span-4 lg:pl-8 lg:border-l flex flex-col justify-between gap-8"
                   style={{ borderColor: 'var(--mds-color-border-subtle)' }}
@@ -320,7 +351,7 @@ export default function Home() {
                         letterSpacing: '0.18em',
                       }}
                     >
-                      GARDEN NOTES • 단신
+                      FEATURED DISPATCHES • 단신
                     </div>
 
                     <div
@@ -350,7 +381,7 @@ export default function Home() {
                                 letterSpacing: '0.14em',
                               }}
                             >
-                              {d || 'SEED'}
+                              {d || 'ISSUE'}
                               {note.status ? ` • ${note.status}` : ''}
                             </div>
                             {presentation.kicker && (
@@ -401,7 +432,7 @@ export default function Home() {
         </div>
       </Container>
 
-      {/* Archive Index List */}
+      {/* Archive Index List + Hover Monoline SVG Plate Preview */}
       <section
         className="py-10 md:py-14"
         style={{ backgroundColor: 'var(--mds-color-bg-base)' }}
@@ -423,7 +454,7 @@ export default function Home() {
                   className="text-2xl sm:text-3xl font-bold font-serif tracking-tight mt-1"
                   style={{ color: 'var(--mds-color-text-primary)' }}
                 >
-                  지난 지면과 정원 기록
+                  지난 특집호와 발행 기록
                 </h2>
               </div>
               <Link
@@ -436,71 +467,7 @@ export default function Home() {
               </Link>
             </div>
 
-            {archiveNotes.length > 0 && (
-              <div
-                className="border-t"
-                style={{ borderColor: 'var(--mds-color-border-subtle)' }}
-              >
-                {archiveNotes.map((note) => {
-                  const dateLabel = (
-                    note.publishedDate ||
-                    note.created ||
-                    ''
-                  ).slice(0, 10);
-                  const categoryLabel =
-                    note.category ||
-                    (note.tags && note.tags.length > 0 ? note.tags[0] : 'NOTE');
-                  const presentation = getFrontPagePresentation(note);
-
-                  return (
-                    <Link
-                      key={note.slug}
-                      href={`/notes/${note.slug}`}
-                      className="group block border-b py-5 transition-colors hover:bg-bg-surface px-2 -mx-2 mds-link"
-                      style={{
-                        borderColor: 'var(--mds-color-border-subtle)',
-                      }}
-                    >
-                      <div className="grid md:grid-cols-12 gap-2 md:gap-6 items-baseline">
-                        <div className="md:col-span-3 flex items-center gap-3 font-mono text-xs">
-                          <span
-                            style={{ color: 'var(--mds-color-text-secondary)' }}
-                          >
-                            {dateLabel || 'UNDATED'}
-                          </span>
-                          <span
-                            className="uppercase tracking-wider"
-                            style={{
-                              color: 'var(--mds-color-text-secondary)',
-                            }}
-                          >
-                            {categoryLabel}
-                          </span>
-                        </div>
-
-                        <div className="md:col-span-8">
-                          <h3
-                            className="font-serif font-bold tracking-tight keep-all text-lg sm:text-xl"
-                            style={{ color: 'var(--mds-color-text-primary)' }}
-                          >
-                            {presentation.title}
-                          </h3>
-                        </div>
-
-                        <div className="hidden md:flex md:col-span-1 justify-end pr-2">
-                          <ArrowUpRight
-                            size={18}
-                            aria-hidden="true"
-                            className="mds-nudge group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                            style={{ color: 'var(--mds-color-text-secondary)' }}
-                          />
-                        </div>
-                      </div>
-                    </Link>
-                  );
-                })}
-              </div>
-            )}
+            <HomeArchiveWithPreview items={archiveItems} />
 
             <div className="mt-14">
               <div
@@ -515,7 +482,7 @@ export default function Home() {
                       letterSpacing: '0.18em',
                     }}
                   >
-                    EDITORIAL PRINCIPLES — 이 지면의 규칙
+                    EDITORIAL PRINCIPLES — 이 발행지의 규칙
                   </span>
                   <BotanicalColophonOrnament variant="sprout" width={40} />
                 </div>
