@@ -22,7 +22,7 @@ vi.mock('@mindulle/ui', async (importOriginal) => {
 });
 
 describe('UnifiedDetail Series vs Standalone Reading Split', () => {
-  it('renders Art Nouveau margin backdrop, omits ArticleRightRail, keeps collapsible TOC & Series flip controls on serialized articles', () => {
+  it('renders Art Nouveau margin backdrop, omits ArticleRightRail & top collapsible TOC, and keeps Series ribbon/flip/nav on serialized articles', () => {
     const note = getNoteBySlug('four-medium-design-grammar');
     expect(note).toBeTruthy();
 
@@ -62,13 +62,11 @@ describe('UnifiedDetail Series vs Standalone Reading Split', () => {
       bottomSeriesNav?.querySelector('a[data-vt-trigger="next"]')
     ).not.toBeNull();
 
-    // Top Collapsible CONTENTS remains visible on ALL viewports (no xl:hidden)
+    // Top Collapsible CONTENTS omitted on serialized articles (no stacked TOC below SeriesRibbon)
     const tocHeading = Array.from(container.querySelectorAll('button')).find(
       (btn) => btn.textContent?.includes('CONTENTS • 목차 보기')
     );
-    expect(tocHeading).toBeTruthy();
-    const tocWrapper = tocHeading?.closest('div.mb-8');
-    expect(tocWrapper?.className).not.toContain('xl:hidden');
+    expect(tocHeading).toBeUndefined();
   });
 
   it('renders Left-Margin Vienna Secession ornament, Desktop Right Sticky Rail (CONTENTS + RELATIONS), and omits Series backdrop on standalone articles', () => {
@@ -110,5 +108,25 @@ describe('UnifiedDetail Series vs Standalone Reading Split', () => {
     expect(tocHeading).toBeTruthy();
     const tocWrapper = tocHeading?.closest('div.mb-8');
     expect(tocWrapper?.className).toContain('xl:hidden');
+
+    // Distinct category badge (REFERENCE • design) remains visible
+    expect(
+      container.querySelector('a[href="/notes?category=design"]')
+    ).not.toBeNull();
+  });
+
+  it('omits duplicate category badge when dispatch label already matches note category (e.g. ESSAY on The-Gardener)', () => {
+    const note = getNoteBySlug('The-Gardener');
+    expect(note).toBeTruthy();
+
+    const { container } = render(
+      <UnifiedDetail note={note!} backlinks={[]} isBlogView />
+    );
+
+    const header = container.querySelector('header');
+    expect(header?.textContent).toContain('ESSAY');
+    expect(
+      header?.querySelector('a[href="/notes?category=essay"]')
+    ).toBeNull();
   });
 });

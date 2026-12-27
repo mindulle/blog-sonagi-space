@@ -43,9 +43,13 @@ export function UnifiedDetail({
   const h2Count = headings.filter((h) => h.level === 2).length;
   const seriesContext = getSeriesContext(note.series, note.slug);
   const isSerialized = Boolean(seriesContext);
-  const showCollapsibleToc = isSerialized
-    ? headings.length > 0
-    : h2Count >= 4;
+  const showCollapsibleToc = !isSerialized && h2Count >= 4;
+  const dispatchLabel = seriesContext
+    ? `ISSUE ${seriesContext.issueNumber} · EP ${String(seriesContext.seriesOrder).padStart(2, '0')}`
+    : getEditorialDispatchLabel(note);
+  const showCategoryBadge =
+    Boolean(note.category) &&
+    note.category!.trim().toLowerCase() !== dispatchLabel.trim().toLowerCase();
   const localRelations = isSerialized
     ? []
     : getLocalGraphNeighbors(note.slug, 5);
@@ -138,13 +142,9 @@ export function UnifiedDetail({
               }}
             >
               <MindulleSymbol size={14} aria-hidden="true" />
-              <span>
-                {seriesContext
-                  ? `ISSUE ${seriesContext.issueNumber} · EP ${String(seriesContext.seriesOrder).padStart(2, '0')}`
-                  : getEditorialDispatchLabel(note)}
-              </span>
+              <span>{dispatchLabel}</span>
             </span>
-            {note.category && (
+            {showCategoryBadge && note.category && (
               <Link
                 href={`/notes?category=${note.category}`}
                 className="uppercase mds-link"
@@ -209,8 +209,8 @@ export function UnifiedDetail({
           />
         )}
 
-        {showCollapsibleToc && (
-          <div className={isSerialized ? 'mb-8' : 'mb-8 xl:hidden'}>
+        {!seriesContext && showCollapsibleToc && (
+          <div className="mb-8 xl:hidden">
             <CollapsibleSection
               title="CONTENTS • 목차 보기"
               defaultExpanded={false}
