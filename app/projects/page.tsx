@@ -6,7 +6,7 @@ import {
   EditorialPageHeader,
   HairlineRule,
 } from '@/components/editorial';
-import { GrowthGlyph } from '@/components/blog/GrowthGlyph';
+import { MindulleSymbol } from '@/components/ui';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
@@ -155,7 +155,7 @@ export default function ProjectsPage() {
         description="Only work that clears five gates is published. Each case ships its reproduction, the fix diff, and the record that it passed."
         action={
           <div className="flex justify-end">
-            <GrowthGlyph stage="rosette" size={34} />
+            <MindulleSymbol size={32} aria-hidden="true" />
           </div>
         }
         className="mb-8 sm:mb-10"

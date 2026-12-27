@@ -64,7 +64,221 @@ export function getPlateCode(variant: PlateVariant): string {
 
 export interface MonolinePlateSvgProps {
   variant: PlateVariant;
+  /**
+   * Optional series title or slug used to deterministically generate a unique
+   * Swiss-editorial geometric composition whenever `variant === 'journal'`.
+   */
+  seedKey?: string;
   className?: string;
+}
+
+/**
+ * Stable 32-bit FNV-1a hash for deterministic SSR/hydration-identical
+ * generative SVG geometry (zero randomness).
+ */
+export function hashSeedKey(seedKey: string): number {
+  let hash = 0x811c9dc5;
+  for (let i = 0; i < seedKey.length; i++) {
+    hash ^= seedKey.charCodeAt(i);
+    hash = Math.imul(hash, 0x01000193);
+  }
+  return hash >>> 0;
+}
+
+function nextSeededUnit(state: { value: number }): number {
+  // Mulberry32 step (pure deterministic PRNG)
+  state.value = (state.value + 0x6d2b79f5) >>> 0;
+  let t = state.value;
+  t = Math.imul(t ^ (t >>> 15), t | 1);
+  t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+}
+
+function renderGenerativeSwissPlate(seedKey: string) {
+  const hash = hashSeedKey(seedKey || 'mindulle-journal');
+  const rng = { value: hash };
+
+  const motif = hash % 4; // 0: concentric rings, 1: nested Swiss columns, 2: twin arcs, 3: diagonal meridian + parallels
+  const colSplit = Math.round(72 + nextSeededUnit(rng) * 96); // 72..168
+  const rowSplit = Math.round(52 + nextSeededUnit(rng) * 52); // 52..104
+  const ringCx = Math.round(88 + nextSeededUnit(rng) * 64); // 88..152
+  const ringCy = Math.round(62 + nextSeededUnit(rng) * 32); // 62..94
+  const primaryR = Math.round(28 + nextSeededUnit(rng) * 18); // 28..46
+  const secondaryR = Math.max(12, primaryR - Math.round(10 + nextSeededUnit(rng) * 10));
+  const parallelCount = 3 + (hash % 4); // 3..6
+  const accentX = Math.round(54 + nextSeededUnit(rng) * 132);
+  const accentY = Math.round(42 + nextSeededUnit(rng) * 72);
+  const diagFlip = ((hash >>> 3) & 1) === 1;
+
+  const parallelLines = Array.from({ length: parallelCount }, (_, idx) => {
+    const offset = idx * 9;
+    return {
+      id: idx,
+      y: Math.min(130, 40 + offset + (hash % 18)),
+      x1: diagFlip ? 40 : 126,
+      x2: diagFlip ? 114 : 200,
+    };
+  });
+
+  return (
+    <g data-generative-seed={seedKey || 'mindulle-journal'} data-generative-motif={motif}>
+      {/* Deterministic 1px Swiss hairline grid guides */}
+      <line
+        x1={colSplit}
+        y1="20"
+        x2={colSplit}
+        y2="136"
+        stroke="var(--mds-color-border-default)"
+        strokeWidth="1"
+      />
+      <line
+        x1="28"
+        y1={rowSplit}
+        x2="212"
+        y2={rowSplit}
+        stroke="var(--mds-color-border-default)"
+        strokeWidth="1"
+      />
+
+      {motif === 0 && (
+        <>
+          <circle
+            cx={ringCx}
+            cy={ringCy}
+            r={primaryR}
+            stroke="var(--mds-color-text-primary)"
+            strokeWidth="2"
+          />
+          <circle
+            cx={ringCx}
+            cy={ringCy}
+            r={secondaryR}
+            stroke="var(--mds-color-text-secondary)"
+            strokeWidth="1.2"
+            strokeDasharray="3 3"
+          />
+          <line
+            x1={ringCx - primaryR - 14}
+            y1={ringCy}
+            x2={ringCx + primaryR + 14}
+            y2={ringCy}
+            stroke="var(--mds-color-text-primary)"
+            strokeWidth="1.6"
+          />
+        </>
+      )}
+
+      {motif === 1 && (
+        <>
+          <rect
+            x="38"
+            y="28"
+            width={Math.max(54, colSplit - 38)}
+            height="100"
+            rx="2"
+            stroke="var(--mds-color-text-primary)"
+            strokeWidth="2"
+          />
+          <rect
+            x={colSplit + 8}
+            y="28"
+            width={Math.max(36, 202 - colSplit - 8)}
+            height={Math.max(32, rowSplit - 28)}
+            rx="2"
+            stroke="var(--mds-color-text-secondary)"
+            strokeWidth="1.2"
+          />
+          {parallelLines.map((line) => (
+            <line
+              key={line.id}
+              x1={line.x1}
+              y1={line.y}
+              x2={line.x2}
+              y2={line.y}
+              stroke="var(--mds-color-text-secondary)"
+              strokeWidth="1.2"
+            />
+          ))}
+        </>
+      )}
+
+      {motif === 2 && (
+        <>
+          <path
+            d={`M 42 ${rowSplit} A ${primaryR} ${primaryR} 0 0 1 ${42 + primaryR * 2} ${rowSplit}`}
+            stroke="var(--mds-color-text-primary)"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+          />
+          <path
+            d={`M ${200 - primaryR * 2} ${rowSplit} A ${primaryR} ${primaryR} 0 0 0 200 ${rowSplit}`}
+            stroke="var(--mds-color-text-primary)"
+            strokeWidth="2"
+            strokeLinecap="round"
+          />
+          <rect
+            x={ringCx - 24}
+            y={rowSplit - 18}
+            width="48"
+            height="36"
+            rx="2"
+            stroke="var(--mds-color-text-secondary)"
+            strokeWidth="1.2"
+          />
+        </>
+      )}
+
+      {motif === 3 && (
+        <>
+          <rect
+            x="36"
+            y="26"
+            width="168"
+            height="104"
+            rx="2"
+            stroke="var(--mds-color-text-primary)"
+            strokeWidth="2"
+          />
+          <line
+            x1={diagFlip ? '36' : '204'}
+            y1="26"
+            x2={diagFlip ? '204' : '36'}
+            y2="130"
+            stroke="var(--mds-color-text-primary)"
+            strokeWidth="1.8"
+          />
+          {parallelLines.map((line) => (
+            <line
+              key={line.id}
+              x1={line.x1}
+              y1={line.y}
+              x2={line.x2}
+              y2={line.y}
+              stroke="var(--mds-color-text-secondary)"
+              strokeWidth="1.2"
+            />
+          ))}
+        </>
+      )}
+
+      {/* Single Amber Accent Point + Precision Caliper Rule */}
+      <line
+        x1={accentX}
+        y1={Math.max(22, accentY - 18)}
+        x2={accentX}
+        y2={Math.min(134, accentY + 18)}
+        stroke="var(--mds-color-brand-primary)"
+        strokeWidth="1.2"
+        strokeDasharray="2 3"
+      />
+      <circle
+        cx={accentX}
+        cy={accentY}
+        r="4.5"
+        fill="var(--mds-color-brand-primary)"
+      />
+    </g>
+  );
 }
 
 /**
@@ -73,6 +287,7 @@ export interface MonolinePlateSvgProps {
  */
 export function MonolinePlateSvg({
   variant,
+  seedKey,
   className = '',
 }: MonolinePlateSvgProps) {
   return (
@@ -422,81 +637,8 @@ export function MonolinePlateSvg({
         </g>
       )}
 
-      {variant === 'journal' && (
-        <g>
-          {/* Broadsheet front page wire */}
-          <rect
-            x="40"
-            y="22"
-            width="160"
-            height="112"
-            rx="3"
-            stroke="var(--mds-color-text-primary)"
-            strokeWidth="2"
-          />
-          <line
-            x1="54"
-            y1="38"
-            x2="186"
-            y2="38"
-            stroke="var(--mds-color-text-primary)"
-            strokeWidth="2"
-          />
-          <line
-            x1="54"
-            y1="44"
-            x2="186"
-            y2="44"
-            stroke="var(--mds-color-border-default)"
-            strokeWidth="1"
-          />
-          <line
-            x1="132"
-            y1="54"
-            x2="132"
-            y2="122"
-            stroke="var(--mds-color-border-default)"
-            strokeWidth="1"
-          />
-          <rect
-            x="54"
-            y="56"
-            width="66"
-            height="28"
-            stroke="var(--mds-color-text-secondary)"
-            strokeWidth="1.2"
-          />
-          <line
-            x1="54"
-            y1="96"
-            x2="120"
-            y2="96"
-            stroke="var(--mds-color-text-secondary)"
-            strokeWidth="1.2"
-          />
-          <line
-            x1="54"
-            y1="108"
-            x2="110"
-            y2="108"
-            stroke="var(--mds-color-border-default)"
-            strokeWidth="1"
-          />
-          <circle
-            cx="159"
-            cy="88"
-            r="14"
-            stroke="var(--mds-color-brand-primary)"
-            strokeWidth="1.8"
-          />
-          <circle
-            cx="159"
-            cy="88"
-            r="3.5"
-            fill="var(--mds-color-brand-primary)"
-          />
-        </g>
-      )}
+      {variant === 'journal' &&
+        renderGenerativeSwissPlate(seedKey || 'mindulle-journal')}
     </svg>
   );
 }

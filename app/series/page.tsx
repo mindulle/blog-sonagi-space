@@ -1,7 +1,7 @@
 import { getAllSeries } from '@/lib/series';
 import { Container } from '@/components/ui/Container';
+import { MindulleSymbol } from '@/components/ui';
 import { EditorialEndRule, EditorialPageHeader } from '@/components/editorial';
-import { GrowthGlyph } from '@/components/blog/GrowthGlyph';
 import { SeriesShelf } from '@/components/blog/SeriesShelf';
 
 export const metadata = {
@@ -24,7 +24,7 @@ export default function SeriesIndexPage() {
             description="분량에 비례하는 책등, 모노라인 도판 표지, 그리고 편별 완독 진도를 기록하는 민들레 발행지의 연재 단행본 서가입니다."
             action={
               <div className="flex justify-end">
-                <GrowthGlyph stage="pappus" size={40} />
+                <MindulleSymbol size={34} aria-hidden="true" />
               </div>
             }
             className="mb-8 sm:mb-12"

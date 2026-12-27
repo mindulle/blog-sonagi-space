@@ -7,15 +7,17 @@ import type { Backlink } from './BacklinksSection';
 import { CollapsibleSection } from './CollapsibleSection';
 import { ShareButtons } from './ShareButtons';
 import { ReadingProgress } from './ReadingProgress';
-import { GrowthGlyph, normalizeStage } from './GrowthGlyph';
 import { SeriesNav } from './SeriesNav';
+import { SeriesRibbon } from './SeriesRibbon';
 import { ColophonStamp } from './ColophonStamp';
 import { LocalGraph } from './LocalGraph';
+import { MindulleSymbol } from '@/components/ui';
 import { HairlineRule, EndMark } from '@/components/editorial';
 import { RevealSection } from '@/components/common';
 
 import { extractHeadings } from '@/lib/headings';
 import { getSeriesContext } from '@/lib/series';
+import { getEditorialDispatchLabel } from '@/lib/curation';
 import { getAllNotes, type NoteWithContent, shouldShowDeck } from '@/lib/notes';
 
 interface UnifiedDetailProps {
@@ -82,7 +84,7 @@ export function UnifiedDetail({
               className="inline-flex items-center min-h-11 gap-1.5 font-semibold transition-colors hover:text-brand-primary"
               style={{ color: 'var(--mds-color-text-secondary)' }}
             >
-              ← {isBlogView ? 'ALL NOTES' : 'GARDEN'}
+              ← ALL DISPATCHES
             </Link>
             <div
               className="flex items-center gap-2 tabular-nums"
@@ -97,24 +99,22 @@ export function UnifiedDetail({
             </div>
           </div>
 
-          {/* 생장 단계 / 카테고리 / 태그 */}
+          {/* 발행 분류 / 카테고리 / 태그 */}
           <div className="flex flex-wrap items-center gap-3 mb-3 font-mono text-xs">
-            {note.status && (
-              <span
-                className="inline-flex items-center gap-1.5 font-bold uppercase"
-                style={{
-                  color: 'var(--mds-color-brand-primary-hover)',
-                  letterSpacing: '0.18em',
-                }}
-              >
-                <GrowthGlyph
-                  stage={normalizeStage(note.status)}
-                  size={13}
-                  strokeColor="var(--mds-color-brand-primary-hover)"
-                />
-                <span>{normalizeStage(note.status)}</span>
+            <span
+              className="inline-flex items-center gap-1.5 font-bold uppercase"
+              style={{
+                color: 'var(--mds-color-brand-primary-hover)',
+                letterSpacing: '0.18em',
+              }}
+            >
+              <MindulleSymbol size={14} aria-hidden="true" />
+              <span>
+                {seriesContext
+                  ? `ISSUE ${seriesContext.issueNumber} · EP ${String(seriesContext.seriesOrder).padStart(2, '0')}`
+                  : getEditorialDispatchLabel(note)}
               </span>
-            )}
+            </span>
             {note.category && (
               <Link
                 href={`/notes?category=${note.category}`}
@@ -166,6 +166,19 @@ export function UnifiedDetail({
 
           <HairlineRule thick className="mt-7 mb-0" />
         </header>
+
+        {seriesContext && (
+          <SeriesRibbon
+            series={seriesContext.series}
+            issueNumber={seriesContext.issueNumber}
+            seriesOrder={seriesContext.seriesOrder}
+            total={seriesContext.total}
+            prev={seriesContext.prev}
+            next={seriesContext.next}
+            entries={seriesContext.entries}
+            currentSlug={note.slug}
+          />
+        )}
 
         {showCollapsibleToc && (
           <div className="mb-8">

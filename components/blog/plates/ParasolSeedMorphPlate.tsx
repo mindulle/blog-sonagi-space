@@ -243,7 +243,7 @@ export function ParasolSeedMorphPlate() {
             />
           </div>
 
-          <div className="flex flex-wrap gap-2">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
             {PRESETS.map((preset) => {
               const isSelected = morph === preset.value;
               return (
@@ -252,7 +252,7 @@ export function ParasolSeedMorphPlate() {
                   type="button"
                   onClick={() => setMorph(preset.value)}
                   aria-pressed={isSelected}
-                  className="inline-flex items-center justify-center min-h-11 px-3 py-1.5 border-2 rounded-sm font-mono text-xs font-semibold cursor-pointer mds-focus-ring"
+                  className="inline-flex items-center justify-center min-h-11 px-2.5 py-1.5 border-2 rounded-sm font-mono text-xs font-semibold whitespace-nowrap cursor-pointer mds-focus-ring"
                   style={{
                     borderColor: isSelected
                       ? 'var(--mds-color-brand-primary)'

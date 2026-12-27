@@ -2,20 +2,21 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
+import { MindulleSymbol } from '@/components/ui';
 import {
-  BotanicalColophonOrnament,
-  BotanicalSpecimenFigure,
   DropCap,
   EndMark,
   GazetteMasthead,
   HairlineRule,
 } from '@/components/editorial';
+import { MonolinePlateSvg } from '@/components/editorial/MonolinePlateSvg';
 import {
   HomeArchiveWithPreview,
   type HomeArchiveRowItem,
 } from '@/components/blog/HomeArchiveWithPreview';
 import {
   curateFrontPageNotes,
+  getEditorialDispatchLabel,
   getFrontPagePresentation,
   getLatestPublishedDate,
 } from '@/lib/curation';
@@ -136,13 +137,11 @@ export default function Home() {
                           • {leadDate}
                         </span>
                       )}
-                      {leadNote.status && (
-                        <span
-                          style={{ color: 'var(--mds-color-text-secondary)' }}
-                        >
-                          • {leadNote.status}
-                        </span>
-                      )}
+                      <span
+                        style={{ color: 'var(--mds-color-text-secondary)' }}
+                      >
+                        • {getEditorialDispatchLabel(leadNote)}
+                      </span>
                     </div>
 
                     {leadKicker && (
@@ -300,8 +299,8 @@ export default function Home() {
                                 letterSpacing: '0.16em',
                               }}
                             >
-                              {d || 'DISPATCH'}
-                              {note.status ? ` • ${note.status}` : ''}
+                              {d || 'DISPATCH'} •{' '}
+                              {getEditorialDispatchLabel(note)}
                             </div>
                             {presentation.kicker && (
                               <div
@@ -340,7 +339,7 @@ export default function Home() {
                   )}
                 </div>
 
-                {/* Right 1/3 (4 cols): Editorial Notes Side Column + Woodcut Botanical Plate */}
+                {/* Right 1/3 (4 cols): Editorial Notes Side Column + Monoline Specimen Plate */}
                 <aside
                   className="lg:col-span-4 lg:pl-8 lg:border-l flex flex-col justify-between gap-8"
                   style={{ borderColor: 'var(--mds-color-border-subtle)' }}
@@ -384,8 +383,7 @@ export default function Home() {
                                 letterSpacing: '0.14em',
                               }}
                             >
-                              {d || 'ISSUE'}
-                              {note.status ? ` • ${note.status}` : ''}
+                              {d || 'ISSUE'} • {getEditorialDispatchLabel(note)}
                             </div>
                             {presentation.kicker && (
                               <div
@@ -417,7 +415,49 @@ export default function Home() {
                     className="pt-5 border-t"
                     style={{ borderColor: 'var(--mds-color-border-subtle)' }}
                   >
-                    <BotanicalSpecimenFigure />
+                    <figure
+                      data-editorial-monoline-plate=""
+                      className="border-2 rounded-sm p-3"
+                      style={{
+                        borderColor: 'var(--mds-color-text-primary)',
+                        backgroundColor: 'var(--mds-color-bg-surface)',
+                      }}
+                    >
+                      <div
+                        className="flex items-center justify-between gap-2 pb-2 mb-2 border-b font-mono text-xs uppercase"
+                        style={{
+                          borderColor: 'var(--mds-color-border-subtle)',
+                          color: 'var(--mds-color-brand-primary)',
+                          letterSpacing: '0.14em',
+                        }}
+                      >
+                        <span className="truncate min-w-0">
+                          THE SINGLE SEED
+                        </span>
+                        <span className="whitespace-nowrap shrink-0">
+                          ED. 06
+                        </span>
+                      </div>
+                      <div
+                        className="border p-2"
+                        style={{
+                          borderColor: 'var(--mds-color-border-subtle)',
+                          backgroundColor: 'var(--mds-color-bg-base)',
+                        }}
+                      >
+                        <MonolinePlateSvg variant="seed" />
+                      </div>
+                      <figcaption
+                        className="mt-2 flex items-center justify-between gap-2 font-mono text-xs uppercase"
+                        style={{
+                          color: 'var(--mds-color-text-secondary)',
+                          letterSpacing: '0.12em',
+                        }}
+                      >
+                        <span>2PX MONOLINE SPECIMEN</span>
+                        <span>85 : 15</span>
+                      </figcaption>
+                    </figure>
                   </div>
                 </aside>
               </div>
@@ -426,11 +466,11 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* Botanical Section Break with Dispersing Pappus Woodcut Ornament */}
+      {/* Editorial Section Break with Monoline THE SINGLE SEED Mark */}
       <Container>
         <div className="max-w-5xl mx-auto flex items-center gap-5 py-1">
           <HairlineRule thick className="flex-1 my-0" />
-          <BotanicalColophonOrnament variant="pappus" width={54} />
+          <MindulleSymbol size={24} aria-hidden="true" />
           <HairlineRule thick className="flex-1 my-0" />
         </div>
       </Container>
@@ -487,7 +527,7 @@ export default function Home() {
                   >
                     EDITORIAL PRINCIPLES — 이 발행지의 규칙
                   </span>
-                  <BotanicalColophonOrnament variant="sprout" width={40} />
+                  <MindulleSymbol size={20} aria-hidden="true" />
                 </div>
                 <ul className="mt-4 grid gap-4 sm:grid-cols-3 sm:gap-8">
                   {PRINCIPLES.map((row) => (

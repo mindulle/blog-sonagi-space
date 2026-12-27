@@ -170,7 +170,7 @@ export default async function SeriesDetailPage({ params }: Props) {
                   backgroundColor: 'var(--mds-color-bg-surface)',
                 }}
               >
-                <MonolinePlateSvg variant={plateVariant} />
+                <MonolinePlateSvg variant={plateVariant} seedKey={series} />
               </div>
             </div>
           </div>

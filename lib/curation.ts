@@ -1,4 +1,5 @@
 import type { Note } from './notes';
+import { SERIES_EDITORIAL_META } from './series';
 
 /**
  * Front-page editorial curation order.
@@ -15,14 +16,14 @@ const FRONT_PAGE_SUB_SLUGS = [
 ] as const;
 
 const FRONT_PAGE_SIDE_SLUGS = [
+  'mds-ed06-specimen-redesign',
+  'korean-design-vernacular',
   'case-study-editorial-system',
-  'The-Gardener',
-  'Pixel-Perfect-Intro',
 ] as const;
 
 const FRONT_PAGE_ARCHIVE_ORDER = [
-  'mds-ed06-specimen-redesign',
-  'korean-design-vernacular',
+  'Pixel-Perfect-Intro',
+  'The-Gardener',
   'UI-Typography-Criteria',
   'design-system-shape-color-semantics',
   '건강한_이별_연민이_거둬지는_순간',
@@ -118,6 +119,48 @@ export function getFrontPagePresentation(note: Note): FrontPageTitlePresentation
   }
 
   return { title: note.title };
+}
+
+export type EditorialFormatKind =
+  | 'special-issue'
+  | 'reference'
+  | 'essay';
+
+/**
+ * Classifies a note into clean editorial journal format buckets while
+ * preserving full backward compatibility with legacy frontmatter `status`.
+ */
+export function getEditorialFormatKind(note: Note): EditorialFormatKind {
+  if (note.series) return 'special-issue';
+  const tags = (note.tags || []).map((t) => t.toLowerCase());
+  if (
+    tags.includes('vernacular') ||
+    tags.includes('typography') ||
+    tags.includes('tokens') ||
+    tags.includes('case-study') ||
+    note.category === 'design'
+  ) {
+    return 'reference';
+  }
+  return 'essay';
+}
+
+/**
+ * Clean editorial journal badge label for Home, /notes, and article headers
+ * (replaces legacy digital-garden growth-stage chrome like EVERGREEN/PAPPUS).
+ */
+export function getEditorialDispatchLabel(note: Note): string {
+  if (note.series) {
+    const issueNumber = SERIES_EDITORIAL_META[note.series]?.issueNumber;
+    return issueNumber ? `ISSUE ${issueNumber}` : 'SPECIAL ISSUE';
+  }
+  const tags = (note.tags || []).map((t) => t.toLowerCase());
+  if (tags.includes('case-study')) return 'CASE STUDY';
+  if (tags.includes('vernacular') || tags.includes('typography')) {
+    return 'REFERENCE';
+  }
+  if (note.category === 'essay') return 'ESSAY';
+  return 'DISPATCH';
 }
 
 export function getLatestPublishedDate(notes: Note[]): string {

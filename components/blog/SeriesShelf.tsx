@@ -149,7 +149,7 @@ export function SeriesShelf({ seriesList }: SeriesShelfProps) {
                     backgroundColor: 'var(--mds-color-bg-base)',
                   }}
                 >
-                  <MonolinePlateSvg variant={variant} />
+                  <MonolinePlateSvg variant={variant} seedKey={item.series} />
                 </Link>
 
                 {/* Edition Tag + Serif Issue Title */}

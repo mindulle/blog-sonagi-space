@@ -125,8 +125,8 @@ export function HomeArchiveWithPreview({ items }: HomeArchiveWithPreviewProps) {
               letterSpacing: '0.14em',
             }}
           >
-            <span>{plateCode}</span>
-            <span className="tabular-nums">
+            <span className="truncate min-w-0">{plateCode}</span>
+            <span className="tabular-nums whitespace-nowrap shrink-0">
               {String(activeIndex + 1).padStart(2, '0')} /{' '}
               {String(items.length).padStart(2, '0')}
             </span>
@@ -139,7 +139,10 @@ export function HomeArchiveWithPreview({ items }: HomeArchiveWithPreviewProps) {
               backgroundColor: 'var(--mds-color-bg-base)',
             }}
           >
-            <MonolinePlateSvg variant={activeVariant} />
+            <MonolinePlateSvg
+              variant={activeVariant}
+              seedKey={activeItem.series || activeItem.slug}
+            />
           </div>
 
           <div

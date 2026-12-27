@@ -19,6 +19,8 @@ export interface SeriesEntry {
 export interface SeriesContext {
   /** 시리즈 식별자 (frontmatter 의 `series` 값) */
   series: string;
+  /** 특집호 번호 (예: '01', '02', '03') */
+  issueNumber: string;
   /** 시리즈 내 현재 글의 순번 (1-based, 정렬 후 실제 위치) */
   seriesOrder: number;
   /** 시리즈에 속한 글 총 개수 */
@@ -129,6 +131,7 @@ export function getSeriesContext(
 
   return {
     series,
+    issueNumber: SERIES_EDITORIAL_META[series]?.issueNumber ?? '00',
     seriesOrder: index + 1,
     total: entries.length,
     prev: index > 0 ? entries[index - 1] : undefined,

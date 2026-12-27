@@ -1,9 +1,9 @@
 import Link from 'next/link';
 import { getAllNotes } from '@/lib/notes';
 import { Container } from '@/components/ui/Container';
+import { MindulleSymbol } from '@/components/ui';
 import { NotesGarden } from '@/components/blog/NotesGarden';
 import { EditorialEndRule, EditorialPageHeader } from '@/components/editorial';
-import { GrowthGlyph } from '@/components/blog/GrowthGlyph';
 
 export const metadata = {
   title: '기록 아카이브 • Archive',
@@ -32,7 +32,7 @@ export default async function NotesPage({
             description="디자인 시스템, 조판 규율, 인터랙티브 모션과 UI 엔지니어링 에세이를 날짜와 주제별로 탐색합니다."
             action={
               <div className="flex items-center gap-3">
-                <GrowthGlyph stage="pappus" size={36} className="shrink-0" />
+                <MindulleSymbol size={30} className="shrink-0" aria-hidden="true" />
                 <Link
                   href="/series"
                   className="text-xs font-mono font-semibold mds-link inline-flex items-center min-h-11 gap-1.5 transition-colors"
