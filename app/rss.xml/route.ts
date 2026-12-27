@@ -6,15 +6,15 @@ export async function GET() {
   const notes = getAllNotes().filter((n) => n.published);
 
   const feed = new RSS({
-    title: '소나기 블로그 & 디지털 정원',
+    title: '민들레 발행지 • Mindulle Journal',
     description:
-      '웹 개발, 디자인 시스템(MDS), 그리고 디지털 정원사의 생각을 기록하는 소나기 스페이스입니다.',
+      '민들레 디자인 시스템(ED. 06 · MDS)으로 조판한 특집호(Special Issues) 에디토리얼 저널입니다.',
     site_url: baseUrl,
     feed_url: `${baseUrl}/rss.xml`,
     language: 'ko-KR',
     image_url: `${baseUrl}/og-image.png`,
     pubDate: new Date(),
-    copyright: `All rights reserved ${new Date().getFullYear()}, Sonagi`,
+    copyright: `All rights reserved ${new Date().getFullYear()}, Mindulle Journal`,
   });
 
   notes.forEach((note) => {
@@ -23,7 +23,7 @@ export async function GET() {
       description: note.excerpt || '',
       url: `${baseUrl}/notes/${note.slug}`,
       date: note.publishedDate || note.created || new Date(),
-      author: 'Sonagi',
+      author: 'Mindulle',
       categories: [note.category, ...(note.tags || [])].filter(
         Boolean
       ) as string[],

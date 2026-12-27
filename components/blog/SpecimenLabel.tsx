@@ -374,7 +374,7 @@ export function SpecimenLabel({
             className="text-xs uppercase tracking-wider hidden sm:inline"
             style={{ color: 'var(--color-text-muted)' }}
           >
-            MDS v0.1.0 • BOTANICAL SSOT
+            ED. 06 · MDS • SPECIMEN SSOT
           </span>
           <HerbariumSeal size={32} registrationNo={specimenNo.slice(0, 8)} />
         </div>

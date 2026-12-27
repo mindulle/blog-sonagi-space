@@ -59,7 +59,7 @@ export default function OpenGraphImage() {
                   marginBottom: 16,
                 }}
               >
-                VOL. 01 • MINDULLE GARDEN • DIGITAL GARDEN
+                ED. 06 • MINDULLE JOURNAL • SPECIAL ISSUES
               </div>
               <div
                 style={{
@@ -70,7 +70,7 @@ export default function OpenGraphImage() {
                   fontFamily: 'Georgia, serif',
                 }}
               >
-                MINDULLE GARDEN
+                MINDULLE JOURNAL
               </div>
             </div>
 
@@ -91,8 +91,8 @@ export default function OpenGraphImage() {
                   color: '#57534e',
                 }}
               >
-                <span>blog.sonagi.space — Broadsheet Editorial &amp; Notes</span>
-                <span>MDS v0.1.0 • 85:15 HOUSE STYLE</span>
+                <span>blog.sonagi.space — Special Issues Editorial Journal</span>
+                <span>ED. 06 · MDS • 85:15 HOUSE STYLE</span>
               </div>
             </div>
           </div>

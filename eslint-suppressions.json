@@ -9,11 +9,6 @@
       "count": 3
     }
   },
-  "app/series/[id]/page.tsx": {
-    "tailwindcss/no-arbitrary-value": {
-      "count": 15
-    }
-  },
   "components/blog/HerbariumTexture.tsx": {
     "tailwindcss/no-arbitrary-value": {
       "count": 1
@@ -99,19 +94,9 @@
       "count": 1
     }
   },
-  "components/editorial/GazetteMasthead.tsx": {
-    "tailwindcss/no-arbitrary-value": {
-      "count": 17
-    }
-  },
   "components/editorial/HairlineRule.tsx": {
     "tailwindcss/no-arbitrary-value": {
       "count": 6
-    }
-  },
-  "components/layout/Header.tsx": {
-    "tailwindcss/no-arbitrary-value": {
-      "count": 1
     }
   },
   "components/ui/Logo.tsx": {

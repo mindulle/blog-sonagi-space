@@ -1,4 +1,5 @@
-import { getNoteBySlug } from '@/lib/notes';
+import { notFound } from 'next/navigation';
+import { getAllNotes, getNoteBySlug } from '@/lib/notes';
 import { UnifiedDetail } from '@/components/blog/UnifiedDetail';
 import type { Backlink } from '@/components/blog/BacklinksSection';
 import backlinksData from '@/lib/generated/backlinks.json';
@@ -8,7 +9,9 @@ interface Props {
 }
 
 export async function generateStaticParams() {
-  return [];
+  return getAllNotes()
+    .filter((note) => note.published)
+    .map((note) => ({ slug: note.slug }));
 }
 
 export async function generateMetadata({ params }: Props) {
@@ -16,7 +19,7 @@ export async function generateMetadata({ params }: Props) {
   const decodedSlug = decodeURIComponent(slug);
   const note = getNoteBySlug(decodedSlug);
 
-  if (!note) {
+  if (!note || !note.published) {
     return { title: 'Not Found' };
   }
 
@@ -64,8 +67,8 @@ export default async function NotePage({ params }: Props) {
   const decodedSlug = decodeURIComponent(slug);
   const note = getNoteBySlug(decodedSlug);
 
-  if (!note) {
-    return <div>Not found</div>;
+  if (!note || !note.published) {
+    notFound();
   }
 
   const backlinks: Backlink[] =

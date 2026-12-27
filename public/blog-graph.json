@@ -54,14 +54,6 @@
       "hiddenNeighbors": 0
     },
     {
-      "id": "UXUI Portfolio Structure",
-      "title": "UXUI Portfolio Structure",
-      "visibility": "public",
-      "val": 1,
-      "group": "etc",
-      "hiddenNeighbors": 1
-    },
-    {
       "id": "atelier-sonagi-parasol-installation",
       "title": "소나기 파라솔에서 초승달과 열기구까지 — 2,600개 필라멘트로 빚은 순수 웹 설치작품",
       "visibility": "public",
@@ -91,6 +83,22 @@
       "visibility": "public",
       "val": 1,
       "group": "etc",
+      "hiddenNeighbors": 0
+    },
+    {
+      "id": "korean-design-vernacular",
+      "title": "한국어 디자인 현장 표현 사전 — 감각어를 CSS 토큰과 모션 곡선으로 번역하기",
+      "visibility": "public",
+      "val": 1,
+      "group": "design",
+      "hiddenNeighbors": 0
+    },
+    {
+      "id": "mds-ed06-specimen-redesign",
+      "title": "문서에서 표본집으로 — design.sonagi.space를 체험형 에디토리얼 디자인 시스템(ED. 06)으로 다시 짓기",
+      "visibility": "public",
+      "val": 1,
+      "group": "design",
       "hiddenNeighbors": 0
     },
     {
@@ -199,6 +207,51 @@
     {
       "source": "mindulle-single-seed-symbol",
       "target": "four-medium-design-grammar"
+    },
+    {
+      "source": "korean-design-vernacular",
+      "target": "four-medium-design-grammar"
+    },
+    {
+      "source": "korean-design-vernacular",
+      "target": "mds-ed06-specimen-redesign"
+    },
+    {
+      "source": "mds-ed06-specimen-redesign",
+      "target": "case-study-editorial-system"
+    },
+    {
+      "source": "mds-ed06-specimen-redesign",
+      "target": "mindulle-single-seed-symbol"
+    },
+    {
+      "source": "mds-ed06-specimen-redesign",
+      "target": "sonagi-design-system"
+    },
+    {
+      "source": "Pixel-Perfect-Intro",
+      "target": "UI-Typography-Criteria",
+      "kind": "series"
+    },
+    {
+      "source": "UI-Typography-Criteria",
+      "target": "Figma-AutoLayout-CSS-Flexbox",
+      "kind": "series"
+    },
+    {
+      "source": "Figma-AutoLayout-CSS-Flexbox",
+      "target": "Design-Token-Variables",
+      "kind": "series"
+    },
+    {
+      "source": "Design-Token-Variables",
+      "target": "Component-Handoff-Pipeline",
+      "kind": "series"
+    },
+    {
+      "source": "sonagi-design-system-blog",
+      "target": "case-study-editorial-system",
+      "kind": "series"
     }
   ]
 }

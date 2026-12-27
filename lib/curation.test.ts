@@ -1,5 +1,9 @@
 import { describe, it, expect } from 'vitest';
-import { curateFrontPageNotes, getFrontPagePresentation } from './curation';
+import {
+  curateFrontPageNotes,
+  getFrontPagePresentation,
+  getLatestPublishedDate,
+} from './curation';
 import type { Note } from './notes';
 
 function makeNote(
@@ -18,6 +22,23 @@ function makeNote(
 
 describe('Front-Page Editorial Curation', () => {
   const sampleCorpus: Note[] = [
+    makeNote({
+      slug: 'mds-ed06-specimen-redesign',
+      title:
+        '문서에서 표본집으로 — design.sonagi.space를 체험형 에디토리얼 디자인 시스템(ED. 06)으로 다시 짓기',
+      created: '2026-12-27',
+      publishedDate: '2026-12-27',
+      series: '소나기 디자인 시스템 만들기',
+      seriesOrder: 7,
+    }),
+    makeNote({
+      slug: 'korean-design-vernacular',
+      title:
+        '한국어 디자인 현장 표현 사전 — 감각어를 CSS 토큰과 모션 곡선으로 번역하기',
+      created: '2026-12-27',
+      publishedDate: '2026-12-27',
+      tags: ['vernacular', 'design'],
+    }),
     makeNote({
       slug: 'atelier-sonagi-parasol-installation',
       title:
@@ -81,7 +102,7 @@ describe('Front-Page Editorial Curation', () => {
     }),
   ];
 
-  it('features the newest flagship dispatches on the front page', () => {
+  it('features the newest 2026-12-27 essays in FEATURED DISPATCHES with zero duplicates', () => {
     const curated = curateFrontPageNotes(sampleCorpus);
     expect(curated.leadNote?.slug).toBe('atelier-sonagi-parasol-installation');
     expect(curated.subNotes.map((n) => n.slug)).toEqual([
@@ -89,10 +110,18 @@ describe('Front-Page Editorial Curation', () => {
       'mindulle-single-seed-symbol',
     ]);
     expect(curated.sideNotes.map((n) => n.slug)).toEqual([
+      'mds-ed06-specimen-redesign',
+      'korean-design-vernacular',
       'case-study-editorial-system',
-      'The-Gardener',
-      'Pixel-Perfect-Intro',
     ]);
+
+    const allPlaced = [
+      curated.leadNote?.slug,
+      ...curated.subNotes.map((n) => n.slug),
+      ...curated.sideNotes.map((n) => n.slug),
+      ...curated.archiveNotes.map((n) => n.slug),
+    ].filter(Boolean);
+    expect(new Set(allPlaced).size).toBe(allPlaced.length);
   });
 
   it('moves Figma Flexbox tutorial to archive and excludes sample test notes from front page', () => {
@@ -118,5 +147,25 @@ describe('Front-Page Editorial Curation', () => {
     const presentation = getFrontPagePresentation(typographyNote);
     expect(presentation.kicker).toBe('UI Typography Criteria');
     expect(presentation.title).toContain('타이포그래피');
+  });
+
+  it('computes latest edition date across all published notes even when leadNote is pinned earlier', () => {
+    const withNewerDispatch: Note[] = [
+      ...sampleCorpus,
+      makeNote({
+        slug: 'mds-ed06-specimen-redesign',
+        title: 'ED. 06 표본집 리디자인',
+        created: '2026-12-27',
+        publishedDate: '2026-12-27',
+      }),
+      makeNote({
+        slug: 'unpublished-future-draft',
+        title: '미공개 초안',
+        created: '2027-01-15',
+        publishedDate: '2027-01-15',
+        published: false,
+      }),
+    ];
+    expect(getLatestPublishedDate(withNewerDispatch)).toBe('2026-12-27');
   });
 });

@@ -4,6 +4,12 @@ import rehypeHighlight from 'rehype-highlight';
 import { remarkWikilinks } from '@/lib/remark-wikilinks';
 import Link from 'next/link';
 import { WikiLinkPreview } from './WikiLinkPreview';
+import { Sidenote } from './Sidenote';
+import {
+  BaselineMeasurePlate,
+  MotionPhysicsComparatorPlate,
+  ParasolSeedMorphPlate,
+} from './plates';
 import { getNoteBySlug } from '@/lib/notes';
 import GithubSlugger from 'github-slugger';
 import { visit } from 'unist-util-visit';
@@ -118,6 +124,10 @@ interface CustomAnchorProps extends React.AnchorHTMLAttributes<HTMLAnchorElement
 }
 
 const components = {
+  Sidenote,
+  ParasolSeedMorphPlate,
+  MotionPhysicsComparatorPlate,
+  BaselineMeasurePlate,
   h2: ({ children, className = '', style, ...rest }: React.HTMLAttributes<HTMLHeadingElement>) => (
     <h2
       {...rest}

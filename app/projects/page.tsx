@@ -6,12 +6,12 @@ import {
   EditorialPageHeader,
   HairlineRule,
 } from '@/components/editorial';
-import { GrowthGlyph } from '@/components/blog/GrowthGlyph';
+import { MindulleSymbol } from '@/components/ui';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   // 글로벌 공유(99designs/Upwork) 대상 지면이므로 템플릿의 한글 접미사를 붙이지 않는다.
-  title: { absolute: 'Engineering Audits — Mindulle Garden' },
+  title: { absolute: 'Engineering Audits — Mindulle Journal' },
   description:
     'Three defect diagnoses, published in full: reproduction, fix diff, and the verification gate that passed.',
   alternates: { canonical: '/projects' },
@@ -19,14 +19,14 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_US',
     url: '/projects',
-    siteName: 'Mindulle Garden',
-    title: 'Engineering Audits — Mindulle Garden',
+    siteName: 'Mindulle Journal',
+    title: 'Engineering Audits — Mindulle Journal',
     description:
       'Three defect diagnoses, published in full: reproduction, fix diff, and the verification gate that passed.',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Engineering Audits — Mindulle Garden',
+    title: 'Engineering Audits — Mindulle Journal',
     description:
       'Three defect diagnoses, published in full: reproduction, fix diff, and the verification gate that passed.',
   },
@@ -155,7 +155,7 @@ export default function ProjectsPage() {
         description="Only work that clears five gates is published. Each case ships its reproduction, the fix diff, and the record that it passed."
         action={
           <div className="flex justify-end">
-            <GrowthGlyph stage="rosette" size={34} />
+            <MindulleSymbol size={32} aria-hidden="true" />
           </div>
         }
         className="mb-8 sm:mb-10"

@@ -1,41 +1,134 @@
 'use client';
 
-import { useSyncExternalStore } from 'react';
-import { useTheme } from 'next-themes';
-import { Moon, Sun } from 'lucide-react';
+import React, { useEffect, useState, useSyncExternalStore } from 'react';
+import {
+  applyTheme,
+  readStoredTheme,
+  THEME_CHANGE_EVENT,
+  type MdsTheme,
+} from '@/lib/theme';
+
+function SunIcon() {
+  return (
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41" />
+    </svg>
+  );
+}
+
+function MoonIcon() {
+  return (
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7Z" />
+    </svg>
+  );
+}
+
+const emptySubscribe = () => () => {};
+
+function subscribeTheme(callback: () => void) {
+  window.addEventListener(THEME_CHANGE_EVENT, callback);
+  window.addEventListener('storage', callback);
+  return () => {
+    window.removeEventListener(THEME_CHANGE_EVENT, callback);
+    window.removeEventListener('storage', callback);
+  };
+}
 
 /**
- * 지면 판본 토글. 버튼 상자가 아니라 모노 텍스트 한 줄이다.
- * 디자인 시스템의 NightEditionToggle 패턴을 따른다.
- * 상태는 라이트/다크 2단 — '시스템'은 판본 개념이 아니라 두지 않는다.
+ * Sister-publication DAY ↔ NIGHT monochrome Sun/Moon sliding pill switch.
+ * DAY = #FBF9F5 newsprint, NIGHT = #161616 dark ink blueprint.
+ * Zero FOUC + zero hydration mismatch via static pre-paint THEME_INIT_SCRIPT
+ * and React useSyncExternalStore.
  */
 export function ThemeToggle({ className = '' }: { className?: string }) {
-  const { resolvedTheme, setTheme } = useTheme();
-
   const mounted = useSyncExternalStore(
-    () => () => {},
+    emptySubscribe,
     () => true,
     () => false
   );
+  const [transitionsReady, setTransitionsReady] = useState(false);
+  const theme = useSyncExternalStore<MdsTheme>(
+    subscribeTheme,
+    readStoredTheme,
+    () => 'day'
+  );
 
-  const isNight = resolvedTheme === 'dark';
-  const toggle = () => setTheme(isNight ? 'light' : 'dark');
+  useEffect(() => {
+    applyTheme(theme, { persist: false });
+  }, [theme]);
+
+  useEffect(() => {
+    const frameId = window.requestAnimationFrame(() => {
+      setTransitionsReady(true);
+    });
+    return () => window.cancelAnimationFrame(frameId);
+  }, []);
+
+  const select = (next: MdsTheme) => {
+    applyTheme(next, { persist: true });
+  };
+
+  const isNight = theme === 'night';
+  const label = isNight
+    ? 'NIGHT 테마 활성 — 클릭하면 DAY로 전환'
+    : 'DAY 테마 활성 — 클릭하면 NIGHT로 전환';
 
   return (
     <button
       type="button"
-      onClick={toggle}
-      aria-pressed={mounted ? isNight : undefined}
-      aria-label={isNight ? '주간판으로 전환' : '야간판으로 전환'}
-      className={`inline-flex items-center justify-center min-h-11 min-w-11 font-mono text-xs uppercase tracking-widest bg-transparent border-0 p-0 cursor-pointer transition-colors text-text-secondary hover:text-text-primary ${className}`}
+      role="switch"
+      aria-checked={mounted ? isNight : false}
+      aria-label={label}
+      title={label}
+      data-theme-toggle=""
+      data-theme-switch=""
+      data-active-theme={theme}
+      data-theme-mounted={transitionsReady ? 'true' : 'false'}
+      onClick={() => select(isNight ? 'day' : 'night')}
+      className={`mds-theme-switch mds-focus-ring ${className}`}
     >
-      <span className="hidden md:inline">
-        {mounted && isNight ? '주간판' : '야간판'} ·{' '}
-        {mounted && isNight ? 'Day' : 'Night'}
+      <span className="mds-theme-switch__track" aria-hidden="true">
+        <span className="mds-theme-switch__icon mds-theme-switch__icon--sun">
+          <SunIcon />
+        </span>
+        <span className="mds-theme-switch__icon mds-theme-switch__icon--moon">
+          <MoonIcon />
+        </span>
+        <span className="mds-theme-switch__thumb">
+          <span className="mds-theme-switch__thumb-icon mds-theme-switch__thumb-icon--sun">
+            <SunIcon />
+          </span>
+          <span className="mds-theme-switch__thumb-icon mds-theme-switch__thumb-icon--moon">
+            <MoonIcon />
+          </span>
+        </span>
       </span>
-      <span className="md:hidden" aria-hidden="true">
-        {mounted && isNight ? <Sun size={18} /> : <Moon size={18} />}
-      </span>
+      <span className="sr-only">DAY</span>
+      <span className="sr-only">NIGHT</span>
     </button>
   );
 }

@@ -8,7 +8,7 @@ export function Footer() {
 
   return (
     <footer
-      className="border-t"
+      className="border-t-2"
       style={{
         backgroundColor: 'var(--mds-color-bg-overlay)',
         borderColor: 'var(--mds-color-border-default)',
@@ -21,7 +21,7 @@ export function Footer() {
             <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
               <Link
                 href="/"
-                aria-label="MINDULLE GARDEN 홈"
+                aria-label="민들레 발행지 홈"
                 className="inline-flex items-center min-h-11 transition-opacity hover:opacity-80 text-text-primary"
               >
                 <Logo height={22} />
@@ -31,7 +31,7 @@ export function Footer() {
                 aria-hidden="true"
               />
               <p className="text-xs text-text-secondary">
-                민들레 디자인 시스템(MDS)으로 조판한 메이커의 열린 신문
+                민들레 디자인 시스템(ED. 06 · MDS)으로 조판한 특집호 발행지
                 지면입니다.
               </p>
             </div>
@@ -102,7 +102,7 @@ export function Footer() {
             className="pt-4 border-t flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 text-xs text-text-secondary"
             style={{ borderColor: 'var(--mds-color-border-subtle)' }}
           >
-            <p>© {currentYear} MINDULLE GARDEN. All rights reserved.</p>
+            <p>© {currentYear} MINDULLE JOURNAL. All rights reserved.</p>
             <p>
               Typeset with{' '}
               <a
@@ -121,7 +121,7 @@ export function Footer() {
                 aria-label="민들레 디자인 시스템 (새 창으로 열림)"
                 className="inline-flex items-center justify-center min-h-11 min-w-11 px-1 mds-link text-brand-primary-hover"
               >
-                MDS v0.1.0
+                ED. 06 · MDS
               </a>
             </p>
           </div>

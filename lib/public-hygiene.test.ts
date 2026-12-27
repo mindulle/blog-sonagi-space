@@ -1,0 +1,55 @@
+import { describe, it, expect } from 'vitest';
+import { getAllNotes, getNoteBySlug } from './notes';
+import { getAllSeries } from './series';
+import sitemap from '@/app/sitemap';
+import noteSummaries from '@/public/note-summaries.json';
+
+describe('Public Hygiene & Special Issues Catalog', () => {
+  it('excludes unpublished UXUI Portfolio Structure sample from public notes, series, and sitemap', () => {
+    const publicNotes = getAllNotes().filter((n) => n.published);
+    const publicSlugs = publicNotes.map((n) => n.slug);
+
+    expect(publicSlugs).not.toContain('UXUI Portfolio Structure');
+
+    const seriesList = getAllSeries();
+    const seriesNames = seriesList.map((s) => s.series);
+
+    expect(seriesNames).not.toContain('UX/UI 디자이너 취업 및 포트폴리오 전략');
+    expect(seriesNames).toEqual([
+      '민들레 시각 언어와 설치작품',
+      '소나기 디자인 시스템 만들기',
+      '픽셀 퍼펙트 UI 엔지니어링 가이드',
+    ]);
+    expect(seriesList.map((s) => s.issueNumber)).toEqual(['01', '02', '03']);
+
+    const urls = sitemap().map((entry) => entry.url);
+    expect(urls.some((u) => u.includes('UXUI'))).toBe(false);
+    expect(urls.some((u) => u.includes('포트폴리오'))).toBe(false);
+
+    // Static public/note-summaries.json must exclude unpublished notes completely
+    const summaryEntries = Object.values(
+      noteSummaries as Record<string, { slug: string; published?: boolean }>
+    );
+    expect(Object.keys(noteSummaries)).not.toContain('UXUI Portfolio Structure');
+    expect(summaryEntries.every((entry) => entry.published === true)).toBe(true);
+  });
+
+  it('publishes both promoted wiki essays with zero retired or internal domain leaks', () => {
+    const finale = getNoteBySlug('mds-ed06-specimen-redesign');
+    const lexicon = getNoteBySlug('korean-design-vernacular');
+
+    expect(finale?.published).toBe(true);
+    expect(finale?.series).toBe('소나기 디자인 시스템 만들기');
+    expect(finale?.seriesOrder).toBe(7);
+
+    expect(lexicon?.published).toBe(true);
+    expect(lexicon?.series).toBe('');
+
+    for (const note of [finale, lexicon]) {
+      expect(note?.rawContent).not.toMatch(/code\.sonagi\.space/i);
+      expect(note?.rawContent).not.toMatch(/\.lab\.sonagi\.space/i);
+      expect(note?.rawContent).not.toMatch(/localhost:\d+/i);
+      expect(note?.rawContent).toContain('<Sidenote');
+    }
+  });
+});

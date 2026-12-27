@@ -38,6 +38,7 @@ for (const fileName of files) {
   const fullPath = path.join(NOTES_DIR, fileName);
   const raw = fs.readFileSync(fullPath, 'utf8');
   const { data, content } = matter(raw);
+  if (data.published === false) continue;
   noteMap.set(slug.toLowerCase().replace(/[-_\s]/g, ' '), {
     slug,
     title: data.title || slug,

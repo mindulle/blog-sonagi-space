@@ -4,7 +4,11 @@ import { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
 import { Search } from 'lucide-react';
 import { WikiGraph } from './WikiGraph';
-import { GrowthStage, normalizeStage } from './GrowthGlyph';
+import {
+  getEditorialDispatchLabel,
+  getEditorialFormatKind,
+  type EditorialFormatKind,
+} from '@/lib/curation';
 import type { Note } from '@/lib/notes';
 
 interface NotesGardenProps {
@@ -77,28 +81,20 @@ const DOMAIN_CATEGORIES: DomainCategory[] = [
   },
   {
     id: 'philosophy',
-    nameKo: '정원사의 사유',
-    nameEn: 'Philosophy',
+    nameKo: '에세이 & 사유',
+    nameEn: 'Essays & Craft',
     tags: ['philosophy', 'digital-garden', 'gardener', 'writing', 'concept'],
   },
 ];
 
-const BOTANICAL_STAGES: Array<{
-  id: GrowthStage;
+const EDITORIAL_FORMATS: Array<{
+  id: EditorialFormatKind;
   label: string;
 }> = [
-  { id: 'seed', label: 'SEED' },
-  { id: 'sprout', label: 'SPROUT' },
-  { id: 'rosette', label: 'ROSETTE' },
-  { id: 'pappus', label: 'PAPPUS' },
+  { id: 'special-issue', label: 'SPECIAL ISSUE' },
+  { id: 'reference', label: 'REFERENCE' },
+  { id: 'essay', label: 'ESSAY' },
 ];
-
-const STAGE_LABEL: Record<string, string> = {
-  seed: 'SEED',
-  sprout: 'SPROUT',
-  rosette: 'ROSETTE',
-  pappus: 'PAPPUS',
-};
 
 interface GraphNode {
   id: string;
@@ -163,19 +159,18 @@ export function NotesGarden({
     };
   }, [showGraph, graphData]);
 
-  const stageCounts = useMemo(() => {
+  const formatCounts = useMemo(() => {
     const counts: Record<string, number> = {
       all: initialNotes ? initialNotes.length : 0,
-      seed: 0,
-      sprout: 0,
-      rosette: 0,
-      pappus: 0,
+      'special-issue': 0,
+      reference: 0,
+      essay: 0,
     };
 
     if (initialNotes) {
       initialNotes.forEach((note) => {
-        const canonical = normalizeStage(note.status);
-        counts[canonical] = (counts[canonical] || 0) + 1;
+        const kind = getEditorialFormatKind(note);
+        counts[kind] = (counts[kind] || 0) + 1;
       });
     }
     return counts;
@@ -217,8 +212,8 @@ export function NotesGarden({
         if (!hasTag) return false;
       }
       if (selectedStage) {
-        const canonical = normalizeStage(note.status);
-        if (canonical !== selectedStage) return false;
+        const kind = getEditorialFormatKind(note);
+        if (kind !== selectedStage) return false;
       }
 
       if (selectedDomain) {
@@ -414,15 +409,15 @@ export function NotesGarden({
                 fontWeight: selectedStage === null ? 700 : 500,
               }}
             >
-              ALL ({stageCounts.all})
+              ALL ({formatCounts.all})
             </button>
-            {BOTANICAL_STAGES.map((st) => {
-              const isActive = selectedStage === st.id;
+            {EDITORIAL_FORMATS.map((fmt) => {
+              const isActive = selectedStage === fmt.id;
               return (
                 <button
-                  key={st.id}
+                  key={fmt.id}
                   type="button"
-                  onClick={() => setSelectedStage(isActive ? null : st.id)}
+                  onClick={() => setSelectedStage(isActive ? null : fmt.id)}
                   className="inline-flex items-center min-h-11 border-b-2 transition-colors uppercase tracking-wider"
                   style={{
                     borderColor: isActive
@@ -434,7 +429,7 @@ export function NotesGarden({
                     fontWeight: isActive ? 700 : 500,
                   }}
                 >
-                  {st.label} ({stageCounts[st.id] || 0})
+                  {fmt.label} ({formatCounts[fmt.id] || 0})
                 </button>
               );
             })}
@@ -563,7 +558,7 @@ export function NotesGarden({
               className="font-semibold"
               style={{ color: 'var(--mds-color-text-secondary)' }}
             >
-              GRAPH PLATE 01 • RHIZOME MESH
+              INDEX GRAPH 01 • CROSS-REFERENCES
             </span>
             <div className="flex items-center gap-3 tabular-nums">
               <span>
@@ -648,9 +643,7 @@ export function NotesGarden({
                 note.category ||
                 (note.tags && note.tags.length > 0 ? note.tags[0] : 'NOTE')
               ).toUpperCase();
-              const stage = note.status
-                ? STAGE_LABEL[normalizeStage(note.status)]
-                : null;
+              const dispatchLabel = getEditorialDispatchLabel(note);
 
               return (
                 <li
@@ -703,14 +696,14 @@ export function NotesGarden({
                             </p>
                           )}
                         </div>
-                        {stage && (
+                        {dispatchLabel && (
                           <span
                             className="shrink-0 font-mono text-xs font-bold tracking-[0.14em] uppercase"
                             style={{
                               color: 'var(--mds-color-brand-primary-hover)',
                             }}
                           >
-                            {stage}
+                            {dispatchLabel}
                           </span>
                         )}
                       </div>
@@ -732,14 +725,14 @@ export function NotesGarden({
                           <span>·</span>
                           <span className="uppercase truncate">{section}</span>
                         </div>
-                        {stage && (
+                        {dispatchLabel && (
                           <span
                             className="shrink-0 font-mono font-bold tracking-[0.14em] uppercase"
                             style={{
                               color: 'var(--mds-color-brand-primary-hover)',
                             }}
                           >
-                            {stage}
+                            {dispatchLabel}
                           </span>
                         )}
                       </div>

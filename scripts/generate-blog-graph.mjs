@@ -8,10 +8,10 @@ import matter from 'gray-matter';
  * public/blog-graph.json 을 만든다.
  *
  * 규칙은 docs/graph.md 참조.
- * - 범위: 발행 노트 + 1-hop 이웃
+ * - 범위: 발행 노트(published === true) + 1-hop 이웃 + 같은 시리즈 인접 편 링크
  * - 이웃 예산: 노트당 8개 (초과분은 hiddenNeighbors 로 기록)
  * - 전체 노드 예산: 120개
- * - private 노드는 제외
+ * - private 및 미발행(published !== true) 노드는 엄격히 제외
  */
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -36,6 +36,37 @@ if (!fs.existsSync(GRAPH_FILE) || !fs.existsSync(NOTES_DIR)) {
 const graph = JSON.parse(fs.readFileSync(GRAPH_FILE, 'utf8'));
 const byId = new Map(graph.nodes.map((node) => [node.id, node]));
 
+const files = fs
+  .readdirSync(NOTES_DIR)
+  .filter((fileName) => fileName.endsWith('.md'));
+
+const allLocalNotes = files.map((fileName) => {
+  const slug = fileName.replace(/\.md$/, '');
+  const raw = fs.readFileSync(path.join(NOTES_DIR, fileName), 'utf8');
+  const { data } = matter(raw);
+  return {
+    slug,
+    title: data.title || slug,
+    published: data.published === true,
+    series: typeof data.series === 'string' ? data.series : '',
+    seriesOrder:
+      typeof data.seriesOrder === 'number'
+        ? data.seriesOrder
+        : Number.MAX_SAFE_INTEGER,
+  };
+});
+
+const unpublishedSlugs = new Set(
+  allLocalNotes.filter((n) => !n.published).map((n) => n.slug)
+);
+const blogNotes = allLocalNotes.filter((note) => note.published);
+const blogSlugs = new Set(blogNotes.map((note) => note.slug));
+
+const isPublic = (node) =>
+  Boolean(node) &&
+  node.visibility !== 'private' &&
+  !unpublishedSlugs.has(node.id);
+
 const links = graph.links
   .map((link) => ({
     source: endpoint(link.source),
@@ -47,7 +78,9 @@ const links = graph.links
       link.target &&
       link.source !== link.target &&
       !DUMMY_IDS.has(link.source) &&
-      !DUMMY_IDS.has(link.target)
+      !DUMMY_IDS.has(link.target) &&
+      !unpublishedSlugs.has(link.source) &&
+      !unpublishedSlugs.has(link.target)
   );
 
 const degree = new Map();
@@ -55,26 +88,6 @@ for (const link of links) {
   degree.set(link.source, (degree.get(link.source) || 0) + 1);
   degree.set(link.target, (degree.get(link.target) || 0) + 1);
 }
-
-const files = fs
-  .readdirSync(NOTES_DIR)
-  .filter((fileName) => fileName.endsWith('.md'));
-
-const blogNotes = files
-  .map((fileName) => {
-    const slug = fileName.replace(/\.md$/, '');
-    const raw = fs.readFileSync(path.join(NOTES_DIR, fileName), 'utf8');
-    const { data } = matter(raw);
-    return {
-      slug,
-      title: data.title || slug,
-      published: data.published !== false,
-    };
-  })
-  .filter((note) => note.published);
-
-const blogSlugs = new Set(blogNotes.map((note) => note.slug));
-const isPublic = (node) => Boolean(node) && node.visibility !== 'private';
 
 const kept = new Map();
 const incidentBySlug = new Map(blogNotes.map((note) => [note.slug, []]));
@@ -151,6 +164,34 @@ for (const link of links) {
   if (keptLinkKeys.has(key)) continue;
   keptLinkKeys.add(key);
   finalLinks.push({ source: link.source, target: link.target });
+}
+
+// 시리즈 인접 편(prev <-> next) 링크를 추가해 연재 기사가 풍부한 로컬 그래프를 갖도록 한다.
+const seriesGroups = new Map();
+for (const note of blogNotes) {
+  if (!note.series) continue;
+  if (!seriesGroups.has(note.series)) {
+    seriesGroups.set(note.series, []);
+  }
+  seriesGroups.get(note.series).push(note);
+}
+
+for (const entries of seriesGroups.values()) {
+  entries.sort((a, b) => {
+    if (a.seriesOrder !== b.seriesOrder) return a.seriesOrder - b.seriesOrder;
+    return a.title.localeCompare(b.title);
+  });
+
+  for (let i = 0; i < entries.length - 1; i++) {
+    const a = entries[i].slug;
+    const b = entries[i + 1].slug;
+    const fwd = `${a}->${b}`;
+    const rev = `${b}->${a}`;
+    if (!keptLinkKeys.has(fwd) && !keptLinkKeys.has(rev)) {
+      keptLinkKeys.add(fwd);
+      finalLinks.push({ source: a, target: b, kind: 'series' });
+    }
+  }
 }
 
 // 잘려나간 이웃 수를 실제 링크 기준으로 다시 계산한다.

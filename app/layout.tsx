@@ -1,27 +1,34 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import { Header } from '@/components/layout/Header';
+import { Footer } from '@/components/layout/Footer';
+import { BaselineGridProvider } from '@/components/common/BaselineGridOverlay';
+import { THEME_INIT_SCRIPT } from '@/lib/theme';
+import { VIEW_TRANSITION_INIT_SCRIPT } from '@/lib/view-transition';
+import { GoogleAnalytics } from '@next/third-parties/google';
+import { Toaster } from 'sonner';
 
 export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL || 'https://blog.sonagi.space'
   ),
   title: {
-    default: '민들레 정원 • Mindulle Garden',
-    template: '%s | 민들레 정원',
+    default: '민들레 발행지 • Mindulle Journal',
+    template: '%s | 민들레 발행지',
   },
   description:
-    '민들레 디자인 시스템(MDS)과 함께 가꾸는 메이커의 열린 사유(Thinking in Public)이자 담백한 신문지(Broadsheet) 에디토리얼 지면입니다.',
+    '민들레 디자인 시스템(ED. 06 · MDS)으로 조판한 특집호(Special Issues) 에디토리얼 저널 — 디자인 시스템, 모션 문법, UI 엔지니어링 기록을 발행합니다.',
   keywords: [
-    '민들레정원',
-    '디지털가든',
+    '민들레발행지',
+    'Mindulle Journal',
+    'Special Issues',
     'Next.js',
     '소나기',
-    '개발',
     '디자인시스템',
     'MDS',
-    '포트폴리오',
+    'UI엔지니어링',
   ],
-  authors: [{ name: 'Sonagi Developer', url: 'https://blog.sonagi.space' }],
+  authors: [{ name: 'Mindulle', url: 'https://blog.sonagi.space' }],
   icons: {
     icon: [
       { url: '/favicon.ico?v=3', sizes: '16x16 32x32 48x48 64x64' },
@@ -34,33 +41,27 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'ko_KR',
     url: 'https://blog.sonagi.space',
-    siteName: '민들레 정원 • Mindulle Garden',
-    title: '민들레 정원 • Mindulle Garden',
+    siteName: '민들레 발행지 • Mindulle Journal',
+    title: '민들레 발행지 • Mindulle Journal',
     description:
-      '민들레 디자인 시스템(MDS)과 함께 가꾸는 메이커의 열린 사유이자 담백한 신문지 에디토리얼 지면입니다.',
+      '민들레 디자인 시스템(ED. 06 · MDS)으로 조판한 특집호(Special Issues) 에디토리얼 저널입니다.',
     images: [
       {
         url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: '민들레 정원 대표 이미지',
+        alt: '민들레 발행지 대표 이미지',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: '민들레 정원 • Mindulle Garden',
+    title: '민들레 발행지 • Mindulle Journal',
     description:
-      '민들레 디자인 시스템(MDS)과 함께 가꾸는 메이커의 열린 사유이자 담백한 신문지 에디토리얼 지면입니다.',
+      '민들레 디자인 시스템(ED. 06 · MDS)으로 조판한 특집호(Special Issues) 에디토리얼 저널입니다.',
     images: ['/og-image.png'],
   },
 };
-
-import { Header } from '@/components/layout/Header';
-import { Footer } from '@/components/layout/Footer';
-import { ThemeProvider } from '@/components/providers/ThemeProvider';
-import { GoogleAnalytics } from '@next/third-parties/google';
-import { Toaster } from 'sonner';
 
 export default function RootLayout({
   children,
@@ -78,20 +79,20 @@ export default function RootLayout({
           href="https://fonts.gstatic.com"
           crossOrigin="anonymous"
         />
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        <script
+          dangerouslySetInnerHTML={{ __html: VIEW_TRANSITION_INIT_SCRIPT }}
+        />
       </head>
       <body className="antialiased">
-        <ThemeProvider
-          attribute="data-theme"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
+        <span className="mds-vt-hairline" aria-hidden="true" />
+        <BaselineGridProvider>
           <div className="flex flex-col min-h-screen">
             <Header />
             <main className="flex-1">{children}</main>
             <Footer />
           </div>
-        </ThemeProvider>
+        </BaselineGridProvider>
         <Toaster position="top-center" />
         {gaId && <GoogleAnalytics gaId={gaId} />}
       </body>

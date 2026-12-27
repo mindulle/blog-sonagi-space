@@ -50,6 +50,8 @@ for (const fileName of files) {
   const raw = fs.readFileSync(path.join(NOTES_DIR, fileName), 'utf8');
   const { data, content } = matter(raw);
 
+  if (data.published !== true) continue;
+
   summaries[slug] = {
     slug,
     title: data.title || slug,

@@ -1,141 +1,40 @@
 import { getAllSeries } from '@/lib/series';
 import { Container } from '@/components/ui/Container';
+import { MindulleSymbol } from '@/components/ui';
 import { EditorialEndRule, EditorialPageHeader } from '@/components/editorial';
-import { GrowthGlyph } from '@/components/blog/GrowthGlyph';
-import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
+import { SeriesShelf } from '@/components/blog/SeriesShelf';
 
 export const metadata = {
-  title: '연재 기획 • Series',
-  description: '하나의 주제로 깊고 길게 이어지는 사유의 연작들을 모아봅니다.',
-};
-
-const MICRO = {
-  fontFamily: 'var(--mds-font-mono, monospace)',
-  letterSpacing: '0.18em',
+  title: '특집호 책장 • Special Issues',
+  description:
+    '하나의 주제로 깊고 길게 이어지는 민들레 발행지의 특집호(Special Issues) 단행본 책장입니다.',
 };
 
 export default function SeriesIndexPage() {
   const seriesList = getAllSeries();
-  // 7호를 넘으면 파트 미리보기를 한 줄로 접어 리듬을 유지한다.
-  const compact = seriesList.length > 6;
 
   return (
     <div className="py-8 sm:py-12">
       <Container>
         <div className="max-w-5xl mx-auto">
           <EditorialPageHeader
-            kicker="SPECIAL ISSUES • INDEX"
-            metaRight={`TOTAL ${seriesList.length} SERIES`}
-            title="연재 기획 (Series)"
-            description="하나의 주제로 깊고 길게 이어지는 연작들을 특집호 표지로 모았습니다."
+            kicker="SPECIAL ISSUES • BOOKSHELF"
+            metaRight={`${seriesList.length} FLAGSHIP ISSUES`}
+            title="특집호 책장 (Special Issues)"
+            description="분량에 비례하는 책등, 모노라인 도판 표지, 그리고 편별 완독 진도를 기록하는 민들레 발행지의 연재 단행본 서가입니다."
             action={
               <div className="flex justify-end">
-                <GrowthGlyph stage="pappus" size={40} />
+                <MindulleSymbol size={34} aria-hidden="true" />
               </div>
             }
-            className="mb-10 sm:mb-14"
+            className="mb-8 sm:mb-12"
           />
 
-          {seriesList.length === 0 ? (
-            <div
-              className="border-y py-12 text-center font-mono text-xs uppercase"
-              style={{
-                borderColor: 'var(--mds-color-border-subtle)',
-                color: 'var(--mds-color-text-muted)',
-                ...MICRO,
-              }}
-            >
-              등록된 연재 기획이 없습니다.
-            </div>
-          ) : (
-            <div className="grid gap-6 sm:grid-cols-2">
-              {seriesList.map((s, idx) => {
-                const seriesUrl = `/series/${encodeURIComponent(s.series)}`;
-                const issueNo = String(idx + 1).padStart(2, '0');
-                return (
-                  <Link
-                    key={s.series}
-                    href={seriesUrl}
-                    className="group block border-t-2 pt-4 pb-5 mds-lift"
-                    style={{ borderColor: 'var(--mds-color-text-primary)' }}
-                  >
-                    <div
-                      className="flex items-baseline justify-between font-mono text-xs uppercase"
-                      style={{
-                        ...MICRO,
-                        color: 'var(--mds-color-text-secondary)',
-                      }}
-                    >
-                      <span
-                        className="tabular-nums"
-                        style={{
-                          color: 'var(--mds-color-brand-primary-hover)',
-                        }}
-                      >
-                        ISSUE {issueNo}
-                      </span>
-                      <span className="tabular-nums">
-                        {s.total} {s.total === 1 ? 'PART' : 'PARTS'}
-                      </span>
-                    </div>
+          <SeriesShelf seriesList={seriesList} />
 
-                    <h2
-                      className="mt-3 font-serif text-2xl font-bold leading-snug tracking-tight keep-all"
-                      style={{ color: 'var(--mds-color-text-primary)' }}
-                    >
-                      {s.series}
-                    </h2>
-
-                    {compact ? (
-                      <p
-                        className="mt-3 text-sm leading-relaxed keep-all"
-                        style={{ color: 'var(--mds-color-text-secondary)' }}
-                      >
-                        {s.entries.length}편 · 최근: {s.entries[0]?.title}
-                      </p>
-                    ) : (
-                      <ul className="mt-3 space-y-1">
-                        {s.entries.slice(0, 3).map((entry, i) => (
-                          <li
-                            key={entry.slug}
-                            className="flex gap-2 text-sm leading-relaxed keep-all"
-                            style={{ color: 'var(--mds-color-text-secondary)' }}
-                          >
-                            <span
-                              className="font-mono text-xs tabular-nums shrink-0 pt-0.5"
-                              style={{
-                                ...MICRO,
-                                color: 'var(--mds-color-text-muted)',
-                              }}
-                            >
-                              {String(i + 1).padStart(2, '0')}
-                            </span>
-                            <span>{entry.title}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-
-                    <span
-                      className="mt-3 inline-flex min-h-11 items-center gap-1 font-mono text-xs uppercase"
-                      style={{
-                        ...MICRO,
-                        color: 'var(--mds-color-brand-primary-hover)',
-                      }}
-                    >
-                      {s.entries.length > 3
-                        ? `${s.entries.length - 3}편 더 보기`
-                        : '호 전체 보기'}
-                      <ArrowUpRight size={12} aria-hidden />
-                    </span>
-                  </Link>
-                );
-              })}
-            </div>
-          )}
-
-          <EditorialEndRule />
+          <div className="mt-10">
+            <EditorialEndRule />
+          </div>
         </div>
       </Container>
     </div>

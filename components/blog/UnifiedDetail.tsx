@@ -7,14 +7,20 @@ import type { Backlink } from './BacklinksSection';
 import { CollapsibleSection } from './CollapsibleSection';
 import { ShareButtons } from './ShareButtons';
 import { ReadingProgress } from './ReadingProgress';
-import { GrowthGlyph, normalizeStage } from './GrowthGlyph';
 import { SeriesNav } from './SeriesNav';
+import { SeriesRibbon } from './SeriesRibbon';
+import { SeriesPageFlip } from './SeriesPageFlip';
+import { ArticleRightRail } from './ArticleRightRail';
+import { ColophonStamp } from './ColophonStamp';
 import { LocalGraph } from './LocalGraph';
+import { MindulleSymbol } from '@/components/ui';
 import { HairlineRule, EndMark } from '@/components/editorial';
 import { RevealSection } from '@/components/common';
 
 import { extractHeadings } from '@/lib/headings';
 import { getSeriesContext } from '@/lib/series';
+import { getEditorialDispatchLabel } from '@/lib/curation';
+import { getLocalGraphNeighbors } from '@/lib/relations';
 import { getAllNotes, type NoteWithContent, shouldShowDeck } from '@/lib/notes';
 
 interface UnifiedDetailProps {
@@ -33,9 +39,10 @@ export function UnifiedDetail({
   const h2Count = headings.filter((h) => h.level === 2).length;
   const showCollapsibleToc = h2Count >= 4;
   const seriesContext = getSeriesContext(note.series, note.slug);
+  const localRelations = getLocalGraphNeighbors(note.slug, 5);
   const relatedNotes = !seriesContext
     ? getAllNotes()
-        .filter((n) => n.slug !== note.slug)
+        .filter((n) => n.published && n.slug !== note.slug)
         .map((n) => {
           let score = 0;
           if (note.category && n.category === note.category) score += 3;
@@ -66,10 +73,15 @@ export function UnifiedDetail({
   return (
     <>
       <ReadingProgress />
-      <main
-        className="mx-auto px-4 sm:px-6 py-8 sm:py-12"
-        style={{ maxWidth: '720px' }}
-      >
+      {seriesContext && (seriesContext.prev || seriesContext.next) && (
+        <SeriesPageFlip prev={seriesContext.prev} next={seriesContext.next} />
+      )}
+      <div className="mds-article-layout">
+        {/* Left editorial breathing column on >=1280px */}
+        <div className="hidden xl:block" aria-hidden="true" />
+
+        {/* Untouched 720px Center Article Column */}
+        <div className="mds-article-stage px-4 sm:px-6 py-8 sm:py-12">
         <header className="mb-10">
           {/* 상단 신문 이중선 (홈 D++ 문법) */}
           <HairlineRule double thick className="mt-0 mb-5" />
@@ -84,7 +96,7 @@ export function UnifiedDetail({
               className="inline-flex items-center min-h-11 gap-1.5 font-semibold transition-colors hover:text-brand-primary"
               style={{ color: 'var(--mds-color-text-secondary)' }}
             >
-              ← {isBlogView ? 'ALL NOTES' : 'GARDEN'}
+              ← ALL DISPATCHES
             </Link>
             <div
               className="flex items-center gap-2 tabular-nums"
@@ -99,24 +111,22 @@ export function UnifiedDetail({
             </div>
           </div>
 
-          {/* 생장 단계 / 카테고리 / 태그 */}
+          {/* 발행 분류 / 카테고리 / 태그 */}
           <div className="flex flex-wrap items-center gap-3 mb-3 font-mono text-xs">
-            {note.status && (
-              <span
-                className="inline-flex items-center gap-1.5 font-bold uppercase"
-                style={{
-                  color: 'var(--mds-color-brand-primary-hover)',
-                  letterSpacing: '0.18em',
-                }}
-              >
-                <GrowthGlyph
-                  stage={normalizeStage(note.status)}
-                  size={13}
-                  strokeColor="var(--mds-color-brand-primary-hover)"
-                />
-                <span>{normalizeStage(note.status)}</span>
+            <span
+              className="inline-flex items-center gap-1.5 font-bold uppercase"
+              style={{
+                color: 'var(--mds-color-brand-primary-hover)',
+                letterSpacing: '0.18em',
+              }}
+            >
+              <MindulleSymbol size={14} aria-hidden="true" />
+              <span>
+                {seriesContext
+                  ? `ISSUE ${seriesContext.issueNumber} · EP ${String(seriesContext.seriesOrder).padStart(2, '0')}`
+                  : getEditorialDispatchLabel(note)}
               </span>
-            )}
+            </span>
             {note.category && (
               <Link
                 href={`/notes?category=${note.category}`}
@@ -169,8 +179,21 @@ export function UnifiedDetail({
           <HairlineRule thick className="mt-7 mb-0" />
         </header>
 
+        {seriesContext && (
+          <SeriesRibbon
+            series={seriesContext.series}
+            issueNumber={seriesContext.issueNumber}
+            seriesOrder={seriesContext.seriesOrder}
+            total={seriesContext.total}
+            prev={seriesContext.prev}
+            next={seriesContext.next}
+            entries={seriesContext.entries}
+            currentSlug={note.slug}
+          />
+        )}
+
         {showCollapsibleToc && (
-          <div className="mb-8">
+          <div className="mb-8 xl:hidden">
             <CollapsibleSection
               title="CONTENTS • 목차 보기"
               defaultExpanded={false}
@@ -188,6 +211,15 @@ export function UnifiedDetail({
           <EndMark size={16} className="ml-0" />
           <HairlineRule className="flex-1 my-0" />
         </div>
+
+        {/* 완독 콜로폰 인장 (THE SINGLE SEED · READ) */}
+        <ColophonStamp
+          slug={note.slug}
+          series={seriesContext?.series}
+          seriesOrder={seriesContext?.seriesOrder}
+          total={seriesContext?.total}
+          readingMinutes={readingMinutes}
+        />
 
         {seriesContext && (
           <div className="mt-12 mb-8">
@@ -301,7 +333,17 @@ export function UnifiedDetail({
             <ShareButtons title={note.title} url={currentUrl} />
           </div>
         )}
-      </main>
+        </div>
+
+        {/* Dedicated 240px Desktop Right Sticky Rail (>=1280px ONLY) */}
+        <ArticleRightRail
+          slug={note.slug}
+          title={note.title}
+          headings={headings}
+          relations={localRelations}
+          seriesContext={seriesContext}
+        />
+      </div>
     </>
   );
 }
