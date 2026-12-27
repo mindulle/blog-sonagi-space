@@ -19,11 +19,6 @@
       "count": 6
     }
   },
-  "components/blog/MDXContent.tsx": {
-    "tailwindcss/no-arbitrary-value": {
-      "count": 10
-    }
-  },
   "components/blog/NoteCard.tsx": {
     "tailwindcss/no-arbitrary-value": {
       "count": 4
