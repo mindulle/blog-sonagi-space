@@ -33,10 +33,11 @@ describe('UnifiedDetail Series vs Standalone Reading Split', () => {
     const layout = container.querySelector('.mds-article-layout');
     expect(layout?.getAttribute('data-reading-mode')).toBe('series');
 
-    // Art Nouveau margin backdrop present for ISSUE 01
+    // Art Nouveau margin backdrop present for ISSUE 01; standalone left backdrop omitted
     expect(
       container.querySelector('[data-series-backdrop="issue01"]')
     ).not.toBeNull();
+    expect(container.querySelector('[data-standalone-backdrop]')).toBeNull();
 
     // Right Sticky Rail & RELATIONS MiniLocalGraph completely omitted
     expect(container.querySelector('[data-article-right-rail]')).toBeNull();
@@ -56,7 +57,7 @@ describe('UnifiedDetail Series vs Standalone Reading Split', () => {
     expect(tocWrapper?.className).not.toContain('xl:hidden');
   });
 
-  it('renders Desktop Right Sticky Rail (CONTENTS + RELATIONS) and omits Art Nouveau backdrop on standalone articles', () => {
+  it('renders Left-Margin Vienna Secession ornament, Desktop Right Sticky Rail (CONTENTS + RELATIONS), and omits Series backdrop on standalone articles', () => {
     const note = getNoteBySlug('korean-design-vernacular');
     expect(note).toBeTruthy();
 
@@ -67,14 +68,25 @@ describe('UnifiedDetail Series vs Standalone Reading Split', () => {
     const layout = container.querySelector('.mds-article-layout');
     expect(layout?.getAttribute('data-reading-mode')).toBe('standalone');
 
-    // No Art Nouveau margin backdrop, no Series ribbon/flip
+    // Left-margin standalone Vienna Secession ornament present (currentColor, zero hex, aria-hidden)
+    const standaloneBackdrop = container.querySelector(
+      '[data-standalone-backdrop="left"]'
+    );
+    expect(standaloneBackdrop).not.toBeNull();
+    expect(standaloneBackdrop?.getAttribute('aria-hidden')).toBe('true');
+    expect(standaloneBackdrop?.innerHTML).toContain('currentColor');
+    expect(standaloneBackdrop?.innerHTML).not.toMatch(/#[0-9a-fA-F]{3,6}/);
+
+    // No Series Art Nouveau margin backdrop, no Series ribbon/flip
     expect(container.querySelector('[data-series-backdrop]')).toBeNull();
     expect(container.querySelector('[data-series-ribbon]')).toBeNull();
     expect(container.querySelector('[data-edge-flip]')).toBeNull();
 
-    // Right Sticky Rail with CONTENTS TOC & RELATIONS MiniLocalGraph rendered
+    // Right Sticky Rail with CONTENTS TOC (sleek scrollbar) & RELATIONS MiniLocalGraph rendered
     expect(container.querySelector('[data-article-right-rail]')).not.toBeNull();
-    expect(container.querySelector('[data-rail-toc]')).not.toBeNull();
+    const railToc = container.querySelector('[data-rail-toc]');
+    expect(railToc).not.toBeNull();
+    expect(railToc?.querySelector('.mds-rail-scroll')).not.toBeNull();
     expect(container.querySelector('[data-relations-graph]')).not.toBeNull();
 
     // Inline collapsible TOC stays xl:hidden so desktop has zero duplicate TOC

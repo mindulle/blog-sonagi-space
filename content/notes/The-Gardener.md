@@ -24,7 +24,7 @@ excerpt: '정원사(Gardener)로서의 집필 철학과 디지털 정원의 멘�
 
 ---
 
-### 🌐 Executive Abstract (For Global Readers & Clients)
+### Executive Abstract (For Global Readers & Clients)
 
 > **Core Thesis**: _The Gardener_ rejects the traditional publishing paradigm (The Perfection Trap) where writing remains hidden in draft folders until deemed "finished." Instead, it establishes an open **Topological Knowledge Network** that cultivates ideas in public from raw germinating seeds (_Seed_) to fully mature, airborne syntheses (_Pappus_).
 >

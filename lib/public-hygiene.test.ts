@@ -75,4 +75,31 @@ describe('Public Hygiene & Special Issues Catalog', () => {
       expect(note?.rawContent).toContain('<Sidenote');
     }
   });
+
+  it('contains zero color emojis in published markdown headings', () => {
+    const colorEmojiRe =
+      /(?:\p{Emoji_Presentation}|\p{Extended_Pictographic}\uFE0F)/u;
+    const publicNotes = getAllNotes().filter((n) => n.published);
+    expect(publicNotes.length).toBeGreaterThan(0);
+
+    const offenders: string[] = [];
+    for (const meta of publicNotes) {
+      const full = getNoteBySlug(meta.slug);
+      expect(full).toBeTruthy();
+
+      let inFence = false;
+      for (const line of full!.rawContent.split('\n')) {
+        if (/^```/.test(line.trim())) {
+          inFence = !inFence;
+          continue;
+        }
+        if (inFence) continue;
+        if (/^#{1,6}\s+/.test(line) && colorEmojiRe.test(line)) {
+          offenders.push(`${meta.slug}: ${line}`);
+        }
+      }
+    }
+
+    expect(offenders).toEqual([]);
+  });
 });

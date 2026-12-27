@@ -15,7 +15,10 @@ import { ColophonStamp } from './ColophonStamp';
 import { LocalGraph } from './LocalGraph';
 import { MindulleSymbol } from '@/components/ui';
 import { HairlineRule, EndMark } from '@/components/editorial';
-import { SeriesMarginBackdrop } from '@/components/editorial/bookplates';
+import {
+  SeriesMarginBackdrop,
+  StandaloneMarginBackdrop,
+} from '@/components/editorial/bookplates';
 import { RevealSection } from '@/components/common';
 
 import { extractHeadings } from '@/lib/headings';
@@ -79,7 +82,11 @@ export function UnifiedDetail({
   return (
     <>
       <ReadingProgress />
-      {seriesContext && <SeriesMarginBackdrop series={seriesContext.series} />}
+      {seriesContext ? (
+        <SeriesMarginBackdrop series={seriesContext.series} />
+      ) : (
+        <StandaloneMarginBackdrop />
+      )}
       {seriesContext && (seriesContext.prev || seriesContext.next) && (
         <SeriesPageFlip prev={seriesContext.prev} next={seriesContext.next} />
       )}
