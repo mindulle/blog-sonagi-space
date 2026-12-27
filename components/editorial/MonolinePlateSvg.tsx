@@ -48,17 +48,17 @@ export function resolvePlateVariant(slugOrSeries: string): PlateVariant {
 export function getPlateCode(variant: PlateVariant): string {
   switch (variant) {
     case 'seed':
-      return 'PLATE I · SINGLE SEED';
+      return 'PLATE · SEED';
     case 'motion':
-      return 'PLATE II · MOTION GRAMMAR';
+      return 'PLATE · MOTION';
     case 'specimen':
-      return 'PLATE III · ED. 06 SPECIMEN';
+      return 'PLATE · SYSTEM';
     case 'vernacular':
-      return 'PLATE IV · LEXICON TYPE';
+      return 'PLATE · LEXICON';
     case 'grid':
-      return 'PLATE V · PIXEL SYSTEM';
+      return 'PLATE · GRID';
     default:
-      return 'PLATE VI · FOLIO';
+      return 'PLATE · FOLIO';
   }
 }
 

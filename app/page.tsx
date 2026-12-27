@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import React from 'react';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
@@ -9,6 +9,11 @@ import {
   GazetteMasthead,
   HairlineRule,
 } from '@/components/editorial';
+import {
+  ArtNouveauBookplateSvg,
+  resolveArticleBookplate,
+  type BookplateId,
+} from '@/components/editorial/bookplates';
 import { MonolinePlateSvg } from '@/components/editorial/MonolinePlateSvg';
 import {
   HomeArchiveWithPreview,
@@ -79,6 +84,12 @@ export default function Home() {
       note.category ||
       (note.tags && note.tags.length > 0 ? note.tags[0] : 'NOTE');
     const presentation = getFrontPagePresentation(note);
+    const resolvedPlate = resolveArticleBookplate({
+      slug: note.slug,
+      series: note.series,
+      category: note.category,
+      tags: note.tags,
+    });
     return {
       slug: note.slug,
       dateLabel,
@@ -86,8 +97,24 @@ export default function Home() {
       title: presentation.title,
       excerpt: note.excerpt || '',
       series: note.series || undefined,
+      tags: note.tags,
+      plateId: resolvedPlate.id,
+      plateLabel: resolvedPlate.label,
     };
   });
+
+  // Pre-render only the unique Art Nouveau plates referenced on Home (0 KB client path bloat)
+  const archivePlateMap: Partial<Record<BookplateId, React.ReactNode>> = {};
+  for (const item of archiveItems) {
+    if (item.plateId && !archivePlateMap[item.plateId]) {
+      archivePlateMap[item.plateId] = (
+        <ArtNouveauBookplateSvg
+          id={item.plateId}
+          className="h-full w-auto max-w-full block"
+        />
+      );
+    }
+  }
 
   return (
     <>
@@ -168,7 +195,7 @@ export default function Home() {
                       </h2>
                     </Link>
 
-                    {/* Lead Split: Drop-Cap Editorial Copy + Studio Desk Visual Plate */}
+                    {/* Lead Split: Drop-Cap Editorial Copy + ISSUE 01 Art Nouveau Bookplate */}
                     <div className="grid grid-cols-1 sm:grid-cols-12 gap-6 mt-6 items-start">
                       <div className="sm:col-span-7 flex flex-col justify-between gap-6">
                         {leadDropCap && (
@@ -233,24 +260,35 @@ export default function Home() {
                         </div>
                       </div>
 
-                      <figure className="sm:col-span-5 w-full">
-                        <div
-                          className="border p-1.5"
+                      <figure
+                        className="sm:col-span-5 w-full"
+                        data-home-lead-bookplate="issue01"
+                      >
+                        <Link
+                          href={`/notes/${leadNote.slug}`}
+                          aria-label={`ISSUE 01 특집호 도판 — ${leadDisplayTitle} 읽기`}
+                          className="group block border-2 rounded-sm p-2 transition-colors mds-focus-ring"
                           style={{
-                            borderColor: 'var(--mds-color-border-default)',
+                            borderColor: 'var(--mds-color-text-primary)',
                             backgroundColor: 'var(--mds-color-bg-surface)',
                           }}
                         >
-                          <Image
-                            src="/editorial/editorial-desk-specimen.webp"
-                            alt="햇살이 드는 원목 책상 위에 펼쳐진 빈 노트, 그리드 조판 시트, 만년필과 마른 들풀 표본"
-                            width={1200}
-                            height={1600}
-                            sizes="(max-width: 640px) 100vw, 260px"
-                            priority
-                            className="w-full h-auto block"
-                          />
-                        </div>
+                          <div
+                            className="border p-2.5"
+                            style={{
+                              borderColor: 'var(--mds-color-border-subtle)',
+                              backgroundColor: 'var(--mds-color-bg-base)',
+                              color: 'var(--mds-color-text-primary)',
+                            }}
+                          >
+                            <div className="mds-bookplate-frame">
+                              <ArtNouveauBookplateSvg
+                                issue="issue01"
+                                className="w-full h-full block"
+                              />
+                            </div>
+                          </div>
+                        </Link>
                         <figcaption className="mt-2 flex items-baseline justify-between gap-2 font-mono text-xs uppercase">
                           <span
                             style={{
@@ -258,7 +296,7 @@ export default function Home() {
                               letterSpacing: '0.12em',
                             }}
                           >
-                            PLATE I — FIELD DESK
+                            PLATE I · ISSUE 01 BOOKPLATE
                           </span>
                           <span
                             style={{
@@ -412,14 +450,14 @@ export default function Home() {
                   </div>
 
                   <div
-                    className="pt-5 border-t"
+                    className="mt-2 pt-6 border-t"
                     style={{ borderColor: 'var(--mds-color-border-subtle)' }}
                   >
                     <figure
                       data-editorial-monoline-plate=""
-                      className="border-2 rounded-sm p-3"
+                      className="border rounded-sm p-3"
                       style={{
-                        borderColor: 'var(--mds-color-text-primary)',
+                        borderColor: 'var(--mds-color-border-default)',
                         backgroundColor: 'var(--mds-color-bg-surface)',
                       }}
                     >
@@ -510,7 +548,10 @@ export default function Home() {
               </Link>
             </div>
 
-            <HomeArchiveWithPreview items={archiveItems} />
+            <HomeArchiveWithPreview
+              items={archiveItems}
+              plateMap={archivePlateMap}
+            />
 
             <div className="mt-14">
               <div

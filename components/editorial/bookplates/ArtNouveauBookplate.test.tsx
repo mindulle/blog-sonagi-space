@@ -1,10 +1,14 @@
 import { describe, it, expect } from 'vitest';
 import { render } from '@testing-library/react';
 import {
+  ArtNouveauBookplateSvg,
   resolveArtNouveauBookplate,
+  resolveArticleBookplate,
   SeriesBookplateFrame,
   SeriesMarginBackdrop,
 } from './ArtNouveauBookplate';
+import { StandaloneMarginBackdrop } from './StandaloneMarginBackdrop';
+import { ALL_BOOKPLATE_IDS, getBookplatePath } from './registry';
 import { SeriesShelf } from '@/components/blog/SeriesShelf';
 import type { SeriesSummary } from '@/lib/series';
 
@@ -132,5 +136,133 @@ describe('ArtNouveauBookplate & SeriesShelf 2-up layout', () => {
     expect(
       shelfThree.container.querySelector('[data-bookplate-fallback="monoline"]')
     ).not.toBeNull();
+  });
+
+  it('resolves all 6 permanent GP66 Art Nouveau plates deterministically across topics and excludes design-system from systems', () => {
+    // 1) Series match
+    expect(
+      resolveArticleBookplate({
+        slug: 'atelier-sonagi-parasol-installation',
+        series: '민들레 시각 언어와 설치작품',
+      })
+    ).toEqual({ id: 'issue01', label: 'ISSUE 01 · PLATE' });
+    expect(
+      resolveArticleBookplate({
+        slug: 'mds-ed06-specimen-redesign',
+        series: '소나기 디자인 시스템 만들기',
+        tags: ['design-system', 'architecture'],
+      })
+    ).toEqual({ id: 'issue02', label: 'ISSUE 02 · PLATE' });
+
+    // 2) Systems / AI / Backend / Infra match (excluding design-system)
+    expect(
+      resolveArticleBookplate({
+        slug: 'cloudflare-workers-rag-pipeline',
+        tags: ['ai', 'llm', 'cloudflare', 'workflow'],
+      })
+    ).toEqual({ id: 'systems', label: 'PLATE · SYSTEMS' });
+    expect(
+      resolveArticleBookplate({
+        slug: 'distributed-database-notes',
+        category: 'backend',
+        tags: ['database', 'architecture'],
+      })
+    ).toEqual({ id: 'systems', label: 'PLATE · SYSTEMS' });
+
+    // 3) Lexicon / Reference match
+    expect(
+      resolveArticleBookplate({
+        slug: 'korean-design-vernacular',
+        category: 'design',
+        tags: ['design', 'typography', 'vernacular'],
+      })
+    ).toEqual({ id: 'lexicon', label: 'PLATE · LEXICON' });
+    expect(
+      resolveArticleBookplate({
+        slug: 'editorial-copy-guide',
+        category: 'REFERENCE',
+      })
+    ).toEqual({ id: 'lexicon', label: 'PLATE · LEXICON' });
+
+    // 4) Engineering / UI match
+    for (const slug of [
+      'Pixel-Perfect-Intro',
+      'Figma-AutoLayout-CSS-Flexbox',
+      'Design-Token-Variables',
+      'Component-Handoff-Pipeline',
+      'UI-Typography-Criteria',
+    ]) {
+      expect(resolveArticleBookplate({ slug, category: 'design' })).toEqual({
+        id: 'engineering',
+        label: 'PLATE · ENGINEERING',
+      });
+    }
+
+    // 5) Standalone Design System match (NOT misclassified as systems!)
+    expect(
+      resolveArticleBookplate({
+        slug: 'custom-design-system-audit',
+        category: 'design',
+        tags: ['design-system', 'tokens'],
+      })
+    ).toEqual({ id: 'issue02', label: 'PLATE · SYSTEM' });
+
+    // 6) Standalone Brand / Motion / Atelier match
+    expect(
+      resolveArticleBookplate({
+        slug: 'mindulle-brand-study',
+        category: 'design',
+        tags: ['brand', 'motion'],
+      })
+    ).toEqual({ id: 'issue01', label: 'PLATE · BRAND' });
+
+    // 7) Essay & default fallback (including The-Gardener with essay category)
+    expect(
+      resolveArticleBookplate({
+        slug: 'The-Gardener',
+        category: 'essay',
+        tags: ['digital-garden', 'writing', 'design-system', 'mds'],
+      })
+    ).toEqual({ id: 'essay', label: 'PLATE · ESSAY' });
+    expect(
+      resolveArticleBookplate({
+        slug: 'quiet-reflection',
+      })
+    ).toEqual({ id: 'essay', label: 'PLATE · ESSAY' });
+  });
+
+  it('verifies all 6 bookplate SVGs and StandaloneMarginBackdrop are pure currentColor with zero script, event handlers, or hex literals', () => {
+    expect(ALL_BOOKPLATE_IDS).toEqual([
+      'issue01',
+      'issue02',
+      'engineering',
+      'lexicon',
+      'essay',
+      'systems',
+    ]);
+
+    for (const id of ALL_BOOKPLATE_IDS) {
+      const pathD = getBookplatePath(id);
+      expect(pathD.length).toBeGreaterThan(1000);
+
+      const { container } = render(<ArtNouveauBookplateSvg id={id} />);
+      const html = container.innerHTML;
+      expect(
+        container.querySelector(`[data-artnouveau-bookplate="${id}"]`)
+      ).not.toBeNull();
+      expect(html).toContain('fill="currentColor"');
+      expect(html).not.toMatch(/<script/i);
+      expect(html).not.toMatch(/\bon[a-z]+\s*=/i);
+      expect(html).not.toMatch(/#[0-9a-fA-F]{3,6}/);
+
+      const backdrop = render(<StandaloneMarginBackdrop plateId={id} />);
+      const backdropRoot = backdrop.container.querySelector(
+        `[data-standalone-backdrop="left"][data-bookplate-id="${id}"]`
+      );
+      expect(backdropRoot).not.toBeNull();
+      expect(backdropRoot?.getAttribute('aria-hidden')).toBe('true');
+      expect(backdropRoot?.innerHTML).toContain('fill="currentColor"');
+      expect(backdropRoot?.innerHTML).not.toMatch(/#[0-9a-fA-F]{3,6}/);
+    }
   });
 });

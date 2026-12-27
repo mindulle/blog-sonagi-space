@@ -33,15 +33,22 @@ export type {
 
 export {
   ArtNouveauBookplateSvg,
+  BookplateSvg,
   SeriesBookplateFrame,
   SeriesMarginBackdrop,
   StandaloneMarginBackdrop,
   resolveArtNouveauBookplate,
+  resolveArticleBookplate,
 } from './bookplates';
 export type {
+  BookplateId,
   BookplateIssueKey,
+  ArticleBookplateInput,
+  ResolvedArticleBookplate,
   ArtNouveauBookplateSvgProps,
+  BookplateSvgProps,
   SeriesBookplateFrameProps,
   SeriesMarginBackdropProps,
+  StandaloneMarginBackdropProps,
 } from './bookplates';
 

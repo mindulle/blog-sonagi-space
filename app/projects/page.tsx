@@ -94,7 +94,7 @@ const SYSTEMS = [
   {
     no: '01',
     name: 'Design system pipeline',
-    line: 'W3C design tokens → CSS variables → Figma variables, synchronised in one direction. Page hierarchy, component sections and naming enforced by spec.',
+    line: '293 W3C DTCG tokens, 22 UI primitives, and 25 monoline icons — live experiential ED. 06 specimen with interactive rules and errata.',
     href: 'https://design.sonagi.space',
     label: 'design.sonagi.space',
   },
@@ -105,22 +105,36 @@ const SYSTEMS = [
     href: 'https://github.com/mindulle/engineering-audits',
     label: 'engineering-audits',
   },
+  {
+    no: '03',
+    name: 'Factcheck Workbench',
+    line: 'Zero-AI bilingual fact-checking workbench on Cloudflare Workers with primary-source API proxies and deterministic style linting.',
+    href: 'https://check.sonagi.space',
+    label: 'check.sonagi.space',
+  },
+  {
+    no: '04',
+    name: 'Sonagi Draw',
+    line: 'Hand-drawn whiteboard and Stage 3.5 motion-storyboard studio with .tldr file mode and silent loop clip playback.',
+    href: 'https://draw.sonagi.space',
+    label: 'draw.sonagi.space',
+  },
 ];
 
 const ELSEWHERE = [
   {
     no: '01',
-    name: 'Showreel',
-    line: '3D cinematic portfolio, winter into spring.',
-    href: 'https://sonagi.space',
-    label: 'sonagi.space',
+    name: 'Atelier',
+    line: '60fps 2D generative installation, three acts, zero UI chrome.',
+    href: 'https://atelier.sonagi.space',
+    label: 'atelier.sonagi.space',
   },
   {
     no: '02',
     name: 'Writing',
-    line: 'Design system notes, handoff essays, and the garden archive.',
-    href: '/notes',
-    label: '/notes',
+    line: 'Special Issues monographs, interactive craft plates, and reference essays.',
+    href: '/series',
+    label: '/series',
     internal: true,
   },
 ];
@@ -313,7 +327,7 @@ export default function ProjectsPage() {
               key={system.no}
               className={
                 'py-5 border-b' +
-                (index === 0 ? ' sm:border-r sm:pr-6' : ' sm:pl-6')
+                (index % 2 === 0 ? ' sm:border-r sm:pr-6' : ' sm:pl-6')
               }
               style={{ borderColor: 'var(--mds-color-border-subtle)' }}
             >
