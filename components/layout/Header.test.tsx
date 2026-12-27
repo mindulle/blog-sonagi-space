@@ -102,6 +102,12 @@ describe('Header active navigation state for Series vs Standalone notes', () => 
     expect(trigger?.className).toContain('min-h-11');
     expect(trigger?.className).toContain('min-w-11');
     expect(trigger?.getAttribute('aria-label')).toContain('⌘K');
+
+    const inner = container.querySelector('.mds-topbar__inner');
+    expect(inner?.className).toContain('px-3');
+    expect(inner?.className).toContain('sm:px-6');
+    expect(container.querySelector('.mds-topbar__brand')).not.toBeNull();
+    expect(container.querySelector('.mds-topbar__actions')).not.toBeNull();
   });
 
   it('opens SearchModal on ⌘K and / (ignoring / inside inputs), filters live, navigates on ArrowDown+Enter, closes on Escape, and excludes unpublished notes', () => {

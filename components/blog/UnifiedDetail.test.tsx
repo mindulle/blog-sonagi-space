@@ -126,13 +126,23 @@ describe('UnifiedDetail Series vs Standalone Reading Split', () => {
     const tocWrapper = tocHeading?.closest('div.mb-8');
     expect(tocWrapper?.className).toContain('xl:hidden');
 
-    // Distinct category badge (REFERENCE • design) remains visible with >=44px mobile tap target
+    // Distinct category badge & #tag chips use compact .mds-meta-chip (invisible >=44px ::after tap area, no min-h-11 wrap bloat)
     const categoryLink = container.querySelector(
       'a[href="/notes?category=design"]'
     );
     expect(categoryLink).not.toBeNull();
     expect(categoryLink?.className).toContain('inline-flex');
-    expect(categoryLink?.className).toContain('min-h-11');
+    expect(categoryLink?.className).toContain('mds-meta-chip');
+    expect(categoryLink?.className).not.toContain('min-h-11');
+
+    const tagLinks = Array.from(
+      container.querySelectorAll('a[data-article-tag]')
+    );
+    expect(tagLinks.length).toBeGreaterThan(0);
+    for (const tagLink of tagLinks) {
+      expect(tagLink.className).toContain('mds-meta-chip');
+      expect(tagLink.className).not.toContain('min-h-11');
+    }
   });
 
   it('omits duplicate category badge when dispatch label already matches note category (e.g. ESSAY on The-Gardener)', () => {

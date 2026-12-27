@@ -283305,20 +283305,8 @@
       "target": "일러스트레이터(Illustrator)"
     },
     {
-      "source": "design-system-shape-color-semantics",
-      "target": "sonagi-design-system"
-    },
-    {
       "source": "wikilink-test",
       "target": "architecture"
-    },
-    {
-      "source": "sonagi-design-system-blog",
-      "target": "sonagi-design-system"
-    },
-    {
-      "source": "sonagi-design-system-blog",
-      "target": "design-system-shape-color-semantics"
     },
     {
       "source": "wikilink-test",
@@ -283327,10 +283315,6 @@
     {
       "source": "Sample-Series-Part-1",
       "target": "sample-series-part-2"
-    },
-    {
-      "source": "건강한_이별_연민이_거둬지는_순간",
-      "target": "어른들을_위한_마음_나머지_공부_목차"
     },
     {
       "source": "The-Gardener",
@@ -283342,23 +283326,7 @@
     },
     {
       "source": "The-Gardener",
-      "target": "design-token-variables"
-    },
-    {
-      "source": "The-Gardener",
-      "target": "노트-이름"
-    },
-    {
-      "source": "The-Gardener",
-      "target": "uxui-portfolio-structure"
-    },
-    {
-      "source": "UXUI Portfolio Structure",
-      "target": "the-gardener"
-    },
-    {
-      "source": "design-system-shape-color-semantics",
-      "target": "the-gardener"
+      "target": "Design-Token-Variables"
     },
     {
       "source": "atelier-sonagi-parasol-installation",
@@ -283369,28 +283337,20 @@
       "target": "four-medium-design-grammar"
     },
     {
+      "source": "design-system-shape-color-semantics",
+      "target": "sonagi-design-system"
+    },
+    {
+      "source": "design-system-shape-color-semantics",
+      "target": "The-Gardener"
+    },
+    {
       "source": "four-medium-design-grammar",
       "target": "case-study-editorial-system"
     },
     {
       "source": "four-medium-design-grammar",
       "target": "atelier-sonagi-parasol-installation"
-    },
-    {
-      "source": "mindulle-single-seed-symbol",
-      "target": "case-study-editorial-system"
-    },
-    {
-      "source": "mindulle-single-seed-symbol",
-      "target": "atelier-sonagi-parasol-installation"
-    },
-    {
-      "source": "mindulle-single-seed-symbol",
-      "target": "the-gardener"
-    },
-    {
-      "source": "mindulle-single-seed-symbol",
-      "target": "four-medium-design-grammar"
     },
     {
       "source": "korean-design-vernacular",
@@ -283411,6 +283371,30 @@
     {
       "source": "mds-ed06-specimen-redesign",
       "target": "sonagi-design-system"
+    },
+    {
+      "source": "mindulle-single-seed-symbol",
+      "target": "case-study-editorial-system"
+    },
+    {
+      "source": "mindulle-single-seed-symbol",
+      "target": "atelier-sonagi-parasol-installation"
+    },
+    {
+      "source": "mindulle-single-seed-symbol",
+      "target": "The-Gardener"
+    },
+    {
+      "source": "mindulle-single-seed-symbol",
+      "target": "four-medium-design-grammar"
+    },
+    {
+      "source": "sonagi-design-system-blog",
+      "target": "sonagi-design-system"
+    },
+    {
+      "source": "sonagi-design-system-blog",
+      "target": "design-system-shape-color-semantics"
     }
   ]
 }

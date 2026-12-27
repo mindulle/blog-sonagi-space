@@ -131,13 +131,13 @@ export function Header({
       data-mds-topbar=""
       className="mds-topbar sticky top-0 w-full h-16"
     >
-      <div className="mx-auto flex h-full max-w-5xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+      <div className="mds-topbar__inner mx-auto flex h-full max-w-5xl items-center justify-between gap-2 sm:gap-3 px-3 sm:px-6 lg:px-8">
         {/* Left: THE SINGLE SEED + MINDULLE mark */}
         <Link
           href="/"
           aria-label="민들레 발행지 홈"
           onClick={() => setIsMobileMenuOpen(false)}
-          className="inline-flex min-h-11 items-center transition-opacity hover:opacity-80 text-text-primary shrink-0"
+          className="mds-topbar__brand inline-flex min-h-11 items-center transition-opacity hover:opacity-80 text-text-primary shrink-0"
         >
           <Logo height={26} />
         </Link>
@@ -164,7 +164,7 @@ export function Header({
         </nav>
 
         {/* Right: Search Trigger (⌘K / /) + DAY↔NIGHT switch + Mobile Menu */}
-        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <div className="mds-topbar__actions flex items-center gap-1.5 sm:gap-2.5 md:gap-2 shrink-0">
           <button
             ref={searchTriggerRef}
             type="button"

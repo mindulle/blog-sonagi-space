@@ -149,9 +149,12 @@ export function UnifiedDetail({
           </div>
 
           {/* 발행 분류 / 카테고리 / 태그 */}
-          <div className="flex flex-wrap items-center gap-3 mb-3 font-mono text-xs">
+          <div
+            data-article-meta-strip=""
+            className="flex flex-wrap items-center gap-x-3 gap-y-1.5 mb-3 font-mono text-xs"
+          >
             <span
-              className="inline-flex items-center gap-1.5 font-bold uppercase"
+              className="inline-flex items-center gap-1.5 py-0.5 leading-5 font-bold uppercase"
               style={{
                 color: 'var(--mds-color-brand-primary-hover)',
                 letterSpacing: '0.18em',
@@ -163,7 +166,7 @@ export function UnifiedDetail({
             {showCategoryBadge && note.category && (
               <Link
                 href={`/notes?category=${note.category}`}
-                className="inline-flex items-center min-h-11 px-1 uppercase mds-link"
+                className="mds-meta-chip inline-flex items-center px-1 py-0.5 leading-5 uppercase mds-link"
                 style={{
                   color: 'var(--mds-color-text-secondary)',
                   letterSpacing: '0.16em',
@@ -176,7 +179,8 @@ export function UnifiedDetail({
               <Link
                 key={tag}
                 href={`/notes?tag=${encodeURIComponent(tag)}`}
-                className="inline-flex items-center justify-center min-h-11 min-w-11 px-1 tracking-wide mds-link transition-colors"
+                data-article-tag={tag}
+                className="mds-meta-chip inline-flex items-center justify-center px-1 py-0.5 leading-5 tracking-wide mds-link transition-colors"
                 style={{ color: 'var(--mds-color-text-secondary)' }}
               >
                 #{tag}

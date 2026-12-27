@@ -5,6 +5,33 @@ import { getAllNotes, getNoteBySlug } from './notes';
 import { getAllSeries } from './series';
 import sitemap from '@/app/sitemap';
 import noteSummaries from '@/public/note-summaries.json';
+import blogGraph from '@/public/blog-graph.json';
+
+function stripMarkdownCode(markdown: string): string {
+  const lines = markdown.split('\n');
+  let fence: string | null = null;
+  const kept: string[] = [];
+  for (const line of lines) {
+    const m = line.trimStart().match(/^(`{3,})/);
+    if (m) {
+      if (!fence) {
+        fence = m[1];
+      } else if (m[1].length >= fence.length) {
+        fence = null;
+      }
+      continue;
+    }
+    if (!fence) kept.push(line);
+  }
+  return kept.join('\n').replace(/`[^`\n]+`/g, '');
+}
+
+function normalizeWikilinkKey(value: string): string {
+  return value
+    .toLowerCase()
+    .replace(/[-_\s]/g, ' ')
+    .trim();
+}
 
 describe('Public Hygiene & Special Issues Catalog', () => {
   it('excludes unpublished UXUI Portfolio Structure sample from public notes, series, and sitemap', () => {
@@ -125,5 +152,58 @@ describe('Public Hygiene & Special Issues Catalog', () => {
     expect(caseStudy?.rawContent).toContain('<BaselineMeasurePlate');
     expect(caseStudy?.rawContent).not.toContain('단축키 G');
     expect(specimen?.rawContent).not.toContain('[G]');
+  });
+
+  it('contains zero stray color emojis across ALL published notes', () => {
+    const strayEmojiRe = /[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu;
+    const publicNotes = getAllNotes().filter((n) => n.published);
+    expect(publicNotes.length).toBeGreaterThan(0);
+
+    const offenders: string[] = [];
+    for (const meta of publicNotes) {
+      const full = getNoteBySlug(meta.slug);
+      expect(full).toBeTruthy();
+      const matches = full!.rawContent.match(strayEmojiRe);
+      if (matches && matches.length > 0) {
+        offenders.push(`${meta.slug}: ${Array.from(new Set(matches)).join(' ')}`);
+      }
+    }
+
+    expect(offenders).toEqual([]);
+  });
+
+  it('contains zero dead unpublished [[...]] wikilinks outside code blocks across ALL published notes', () => {
+    const publicNotes = getAllNotes().filter((n) => n.published);
+    const publishedKeys = new Set(
+      publicNotes.map((n) => normalizeWikilinkKey(n.slug))
+    );
+    const wikilinkRe = /\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g;
+
+    const deadLinks: string[] = [];
+    for (const meta of publicNotes) {
+      const full = getNoteBySlug(meta.slug);
+      expect(full).toBeTruthy();
+      const prose = stripMarkdownCode(full!.rawContent);
+
+      for (const match of prose.matchAll(wikilinkRe)) {
+        const target = match[1].split('#')[0].trim();
+        if (!publishedKeys.has(normalizeWikilinkKey(target))) {
+          deadLinks.push(`${meta.slug}: [[${match[1]}]]`);
+        }
+      }
+    }
+
+    expect(deadLinks).toEqual([]);
+
+    // Repaired wikilinks in design-system-shape-color-semantics appear as real graph edges
+    const edges = (
+      blogGraph as { links: Array<{ source: string; target: string }> }
+    ).links.map((l) => `${l.source}->${l.target}`);
+    expect(edges).toContain(
+      'design-system-shape-color-semantics->sonagi-design-system'
+    );
+    expect(edges).toContain(
+      'design-system-shape-color-semantics->The-Gardener'
+    );
   });
 });
