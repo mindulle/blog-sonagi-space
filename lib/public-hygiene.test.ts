@@ -1,3 +1,5 @@
+import fs from 'fs';
+import path from 'path';
 import { describe, it, expect } from 'vitest';
 import { getAllNotes, getNoteBySlug } from './notes';
 import { getAllSeries } from './series';
@@ -74,5 +76,54 @@ describe('Public Hygiene & Special Issues Catalog', () => {
       expect(note?.rawContent).not.toMatch(/localhost:\d+/i);
       expect(note?.rawContent).toContain('<Sidenote');
     }
+  });
+
+  it('contains zero color emojis in published markdown headings', () => {
+    const colorEmojiRe =
+      /(?:\p{Emoji_Presentation}|\p{Extended_Pictographic}\uFE0F)/u;
+    const publicNotes = getAllNotes().filter((n) => n.published);
+    expect(publicNotes.length).toBeGreaterThan(0);
+
+    const offenders: string[] = [];
+    for (const meta of publicNotes) {
+      const full = getNoteBySlug(meta.slug);
+      expect(full).toBeTruthy();
+
+      let inFence = false;
+      for (const line of full!.rawContent.split('\n')) {
+        if (/^```/.test(line.trim())) {
+          inFence = !inFence;
+          continue;
+        }
+        if (inFence) continue;
+        if (/^#{1,6}\s+/.test(line) && colorEmojiRe.test(line)) {
+          offenders.push(`${meta.slug}: ${line}`);
+        }
+      }
+    }
+
+    expect(offenders).toEqual([]);
+  });
+
+  it('includes Pretendard before monospace in --mds-font-mono to prevent Windows Gulim fallback', () => {
+    const globalsCss = fs.readFileSync(
+      path.join(process.cwd(), 'app', 'globals.css'),
+      'utf8'
+    );
+    const monoMatch = globalsCss.match(/--mds-font-mono:\s*([^;]+);/);
+    expect(monoMatch).toBeTruthy();
+    const monoStack = monoMatch![1];
+    const pretendardIdx = monoStack.indexOf('Pretendard');
+    const monospaceIdx = monoStack.lastIndexOf('monospace');
+    expect(pretendardIdx).toBeGreaterThan(-1);
+    expect(monospaceIdx).toBeGreaterThan(pretendardIdx);
+  });
+
+  it('keeps in-essay BaselineMeasurePlate intact while omitting removed global [G] shortcut copy', () => {
+    const caseStudy = getNoteBySlug('case-study-editorial-system');
+    const specimen = getNoteBySlug('mds-ed06-specimen-redesign');
+    expect(caseStudy?.rawContent).toContain('<BaselineMeasurePlate');
+    expect(caseStudy?.rawContent).not.toContain('단축키 G');
+    expect(specimen?.rawContent).not.toContain('[G]');
   });
 });

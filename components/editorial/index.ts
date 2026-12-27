@@ -35,6 +35,7 @@ export {
   ArtNouveauBookplateSvg,
   SeriesBookplateFrame,
   SeriesMarginBackdrop,
+  StandaloneMarginBackdrop,
   resolveArtNouveauBookplate,
 } from './bookplates';
 export type {

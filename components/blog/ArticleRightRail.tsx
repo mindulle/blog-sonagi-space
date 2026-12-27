@@ -63,7 +63,7 @@ export function ArticleRightRail({
       className="mds-right-rail"
     >
       <div
-        className="sticky top-24 space-y-4 overflow-y-auto scrollbar-thin pr-1"
+        className="sticky top-24 space-y-4 overflow-y-auto mds-rail-scroll pr-1.5"
         style={{ maxHeight: 'calc(100vh - 112px)' }}
       >
         {/* (a) CONTENTS — Active Section TOC */}
@@ -90,7 +90,10 @@ export function ArticleRightRail({
                 {headings.length}
               </span>
             </div>
-            <div className="overflow-y-auto scrollbar-thin" style={{ maxHeight: '26vh' }}>
+            <div
+              className="overflow-y-auto mds-rail-scroll pr-1.5"
+              style={{ maxHeight: 'min(48vh, 420px)' }}
+            >
               <TableOfContents headings={headings} />
             </div>
           </section>

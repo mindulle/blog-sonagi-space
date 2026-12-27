@@ -15,7 +15,10 @@ import { ColophonStamp } from './ColophonStamp';
 import { LocalGraph } from './LocalGraph';
 import { MindulleSymbol } from '@/components/ui';
 import { HairlineRule, EndMark } from '@/components/editorial';
-import { SeriesMarginBackdrop } from '@/components/editorial/bookplates';
+import {
+  SeriesMarginBackdrop,
+  StandaloneMarginBackdrop,
+} from '@/components/editorial/bookplates';
 import { RevealSection } from '@/components/common';
 
 import { extractHeadings } from '@/lib/headings';
@@ -40,9 +43,13 @@ export function UnifiedDetail({
   const h2Count = headings.filter((h) => h.level === 2).length;
   const seriesContext = getSeriesContext(note.series, note.slug);
   const isSerialized = Boolean(seriesContext);
-  const showCollapsibleToc = isSerialized
-    ? headings.length > 0
-    : h2Count >= 4;
+  const showCollapsibleToc = !isSerialized && h2Count >= 4;
+  const dispatchLabel = seriesContext
+    ? `ISSUE ${seriesContext.issueNumber} · EP ${String(seriesContext.seriesOrder).padStart(2, '0')}`
+    : getEditorialDispatchLabel(note);
+  const showCategoryBadge =
+    Boolean(note.category) &&
+    note.category!.trim().toLowerCase() !== dispatchLabel.trim().toLowerCase();
   const localRelations = isSerialized
     ? []
     : getLocalGraphNeighbors(note.slug, 5);
@@ -79,7 +86,11 @@ export function UnifiedDetail({
   return (
     <>
       <ReadingProgress />
-      {seriesContext && <SeriesMarginBackdrop series={seriesContext.series} />}
+      {seriesContext ? (
+        <SeriesMarginBackdrop series={seriesContext.series} />
+      ) : (
+        <StandaloneMarginBackdrop />
+      )}
       {seriesContext && (seriesContext.prev || seriesContext.next) && (
         <SeriesPageFlip prev={seriesContext.prev} next={seriesContext.next} />
       )}
@@ -102,11 +113,18 @@ export function UnifiedDetail({
             style={{ letterSpacing: '0.18em' }}
           >
             <Link
-              href="/notes"
+              href={
+                seriesContext
+                  ? `/series/${encodeURIComponent(seriesContext.series)}`
+                  : '/notes'
+              }
+              data-article-backlink={seriesContext ? 'series' : 'notes'}
               className="inline-flex items-center min-h-11 gap-1.5 font-semibold transition-colors hover:text-brand-primary"
               style={{ color: 'var(--mds-color-text-secondary)' }}
             >
-              ← ALL DISPATCHES
+              {seriesContext
+                ? `← ISSUE ${seriesContext.issueNumber}`
+                : '← ALL DISPATCHES'}
             </Link>
             <div
               className="flex items-center gap-2 tabular-nums"
@@ -131,13 +149,9 @@ export function UnifiedDetail({
               }}
             >
               <MindulleSymbol size={14} aria-hidden="true" />
-              <span>
-                {seriesContext
-                  ? `ISSUE ${seriesContext.issueNumber} · EP ${String(seriesContext.seriesOrder).padStart(2, '0')}`
-                  : getEditorialDispatchLabel(note)}
-              </span>
+              <span>{dispatchLabel}</span>
             </span>
-            {note.category && (
+            {showCategoryBadge && note.category && (
               <Link
                 href={`/notes?category=${note.category}`}
                 className="uppercase mds-link"
@@ -202,8 +216,8 @@ export function UnifiedDetail({
           />
         )}
 
-        {showCollapsibleToc && (
-          <div className={isSerialized ? 'mb-8' : 'mb-8 xl:hidden'}>
+        {!seriesContext && showCollapsibleToc && (
+          <div className="mb-8 xl:hidden">
             <CollapsibleSection
               title="CONTENTS • 목차 보기"
               defaultExpanded={false}
@@ -239,8 +253,6 @@ export function UnifiedDetail({
               total={seriesContext.total}
               prev={seriesContext.prev}
               next={seriesContext.next}
-              entries={seriesContext.entries}
-              currentSlug={note.slug}
             />
           </div>
         )}

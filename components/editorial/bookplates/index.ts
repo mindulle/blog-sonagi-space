@@ -10,3 +10,4 @@ export type {
   SeriesBookplateFrameProps,
   SeriesMarginBackdropProps,
 } from './ArtNouveauBookplate';
+export { StandaloneMarginBackdrop } from './StandaloneMarginBackdrop';

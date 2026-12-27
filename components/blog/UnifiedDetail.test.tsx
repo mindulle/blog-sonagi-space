@@ -22,7 +22,7 @@ vi.mock('@mindulle/ui', async (importOriginal) => {
 });
 
 describe('UnifiedDetail Series vs Standalone Reading Split', () => {
-  it('renders Art Nouveau margin backdrop, omits ArticleRightRail, keeps collapsible TOC & Series flip controls on serialized articles', () => {
+  it('renders Art Nouveau margin backdrop, omits ArticleRightRail & top collapsible TOC, and keeps Series ribbon/flip/nav on serialized articles', () => {
     const note = getNoteBySlug('four-medium-design-grammar');
     expect(note).toBeTruthy();
 
@@ -33,10 +33,19 @@ describe('UnifiedDetail Series vs Standalone Reading Split', () => {
     const layout = container.querySelector('.mds-article-layout');
     expect(layout?.getAttribute('data-reading-mode')).toBe('series');
 
-    // Art Nouveau margin backdrop present for ISSUE 01
+    // Top-left backlink points to the monograph page (/series/<series>) instead of /notes
+    const backlink = container.querySelector('a[data-article-backlink="series"]');
+    expect(backlink).not.toBeNull();
+    expect(backlink?.getAttribute('href')).toBe(
+      `/series/${encodeURIComponent('민들레 시각 언어와 설치작품')}`
+    );
+    expect(backlink?.textContent).toContain('ISSUE 01');
+
+    // Art Nouveau margin backdrop present for ISSUE 01; standalone left backdrop omitted
     expect(
       container.querySelector('[data-series-backdrop="issue01"]')
     ).not.toBeNull();
+    expect(container.querySelector('[data-standalone-backdrop]')).toBeNull();
 
     // Right Sticky Rail & RELATIONS MiniLocalGraph completely omitted
     expect(container.querySelector('[data-article-right-rail]')).toBeNull();
@@ -47,16 +56,28 @@ describe('UnifiedDetail Series vs Standalone Reading Split', () => {
     expect(container.querySelector('[data-edge-flip="prev"]')).not.toBeNull();
     expect(container.querySelector('[data-edge-flip="next"]')).not.toBeNull();
 
-    // Top Collapsible CONTENTS remains visible on ALL viewports (no xl:hidden)
+    // Streamlined bottom SeriesNav keeps monograph link & Prev/Next triggers, omits redundant episode list
+    const bottomSeriesNav = container.querySelector('[data-series-nav]');
+    expect(bottomSeriesNav).not.toBeNull();
+    expect(bottomSeriesNav?.querySelector('ul')).toBeNull();
+    expect(
+      bottomSeriesNav?.querySelector('[data-series-monograph-link]')
+    ).not.toBeNull();
+    expect(
+      bottomSeriesNav?.querySelector('a[data-vt-trigger="prev"]')
+    ).not.toBeNull();
+    expect(
+      bottomSeriesNav?.querySelector('a[data-vt-trigger="next"]')
+    ).not.toBeNull();
+
+    // Top Collapsible CONTENTS omitted on serialized articles (no stacked TOC below SeriesRibbon)
     const tocHeading = Array.from(container.querySelectorAll('button')).find(
       (btn) => btn.textContent?.includes('CONTENTS • 목차 보기')
     );
-    expect(tocHeading).toBeTruthy();
-    const tocWrapper = tocHeading?.closest('div.mb-8');
-    expect(tocWrapper?.className).not.toContain('xl:hidden');
+    expect(tocHeading).toBeUndefined();
   });
 
-  it('renders Desktop Right Sticky Rail (CONTENTS + RELATIONS) and omits Art Nouveau backdrop on standalone articles', () => {
+  it('renders Left-Margin Vienna Secession ornament, Desktop Right Sticky Rail (CONTENTS + RELATIONS), and omits Series backdrop on standalone articles', () => {
     const note = getNoteBySlug('korean-design-vernacular');
     expect(note).toBeTruthy();
 
@@ -67,14 +88,31 @@ describe('UnifiedDetail Series vs Standalone Reading Split', () => {
     const layout = container.querySelector('.mds-article-layout');
     expect(layout?.getAttribute('data-reading-mode')).toBe('standalone');
 
-    // No Art Nouveau margin backdrop, no Series ribbon/flip
+    // Top-left backlink points to /notes (ALL DISPATCHES) on standalone articles
+    const backlink = container.querySelector('a[data-article-backlink="notes"]');
+    expect(backlink).not.toBeNull();
+    expect(backlink?.getAttribute('href')).toBe('/notes');
+    expect(backlink?.textContent).toContain('ALL DISPATCHES');
+
+    // Left-margin standalone Vienna Secession ornament present (currentColor, zero hex, aria-hidden)
+    const standaloneBackdrop = container.querySelector(
+      '[data-standalone-backdrop="left"]'
+    );
+    expect(standaloneBackdrop).not.toBeNull();
+    expect(standaloneBackdrop?.getAttribute('aria-hidden')).toBe('true');
+    expect(standaloneBackdrop?.innerHTML).toContain('currentColor');
+    expect(standaloneBackdrop?.innerHTML).not.toMatch(/#[0-9a-fA-F]{3,6}/);
+
+    // No Series Art Nouveau margin backdrop, no Series ribbon/flip
     expect(container.querySelector('[data-series-backdrop]')).toBeNull();
     expect(container.querySelector('[data-series-ribbon]')).toBeNull();
     expect(container.querySelector('[data-edge-flip]')).toBeNull();
 
-    // Right Sticky Rail with CONTENTS TOC & RELATIONS MiniLocalGraph rendered
+    // Right Sticky Rail with CONTENTS TOC (sleek scrollbar) & RELATIONS MiniLocalGraph rendered
     expect(container.querySelector('[data-article-right-rail]')).not.toBeNull();
-    expect(container.querySelector('[data-rail-toc]')).not.toBeNull();
+    const railToc = container.querySelector('[data-rail-toc]');
+    expect(railToc).not.toBeNull();
+    expect(railToc?.querySelector('.mds-rail-scroll')).not.toBeNull();
     expect(container.querySelector('[data-relations-graph]')).not.toBeNull();
 
     // Inline collapsible TOC stays xl:hidden so desktop has zero duplicate TOC
@@ -84,5 +122,25 @@ describe('UnifiedDetail Series vs Standalone Reading Split', () => {
     expect(tocHeading).toBeTruthy();
     const tocWrapper = tocHeading?.closest('div.mb-8');
     expect(tocWrapper?.className).toContain('xl:hidden');
+
+    // Distinct category badge (REFERENCE • design) remains visible
+    expect(
+      container.querySelector('a[href="/notes?category=design"]')
+    ).not.toBeNull();
+  });
+
+  it('omits duplicate category badge when dispatch label already matches note category (e.g. ESSAY on The-Gardener)', () => {
+    const note = getNoteBySlug('The-Gardener');
+    expect(note).toBeTruthy();
+
+    const { container } = render(
+      <UnifiedDetail note={note!} backlinks={[]} isBlogView />
+    );
+
+    const header = container.querySelector('header');
+    expect(header?.textContent).toContain('ESSAY');
+    expect(
+      header?.querySelector('a[href="/notes?category=essay"]')
+    ).toBeNull();
   });
 });

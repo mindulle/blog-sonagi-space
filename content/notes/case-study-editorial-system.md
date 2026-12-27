@@ -45,7 +45,7 @@ status: evergreen
 | `dark:` prefix 금지 | 토큰이 모드를 전환 | 변수 참조만 허용 |
 | UI는 `components/ui` 배럴만 | 디자인 시스템 우회 방지 | 직접 import 금지 |
 
-이 표가 이 프로젝트의 결과물입니다. 화면이 아니라 **규칙이 결과물**입니다.<Sidenote number="1" label="6PX BASELINE">단축키 G를 누르면 페이지 전체에 6px 기준선과 68ch 교정지 투시 레이어가 열립니다. 아래 도판에서는 행간과 행 폭 제약이 깨질 때 한글 조판의 회색 덩어리감이 어떻게 무너지는지 직접 대조할 수 있습니다.</Sidenote>
+이 표가 이 프로젝트의 결과물입니다. 화면이 아니라 **규칙이 결과물**입니다.<Sidenote number="1" label="6PX BASELINE">아래 6px 기준선·68ch 교정지 도판에서 기준선 격자와 행 폭 제약을 직접 켜고 끄며, 규칙이 깨질 때 한글 조판의 회색 덩어리감이 어떻게 무너지는지 대조할 수 있습니다.</Sidenote>
 
 <BaselineMeasurePlate />
 
