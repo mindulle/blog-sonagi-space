@@ -17,6 +17,7 @@ import {
 import {
   curateFrontPageNotes,
   getFrontPagePresentation,
+  getLatestPublishedDate,
 } from '@/lib/curation';
 import { getAllNotes } from '@/lib/notes';
 
@@ -59,7 +60,9 @@ export default function Home() {
     0,
     10
   );
-  const editionDate = formatEditionDate(leadDate) || 'Dec 27, 2026';
+  const latestPublishedDate = getLatestPublishedDate(allNotes);
+  const editionDate =
+    formatEditionDate(latestPublishedDate || leadDate) || 'Dec 27, 2026';
   const leadPresentation = leadNote
     ? getFrontPagePresentation(leadNote)
     : undefined;

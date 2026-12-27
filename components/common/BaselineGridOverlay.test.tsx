@@ -19,9 +19,11 @@ describe('BaselineGridOverlay & G-key input guard', () => {
     );
 
     const overlay = container.querySelector('[data-baseline-grid-overlay]');
+    const badge = container.querySelector('.mds-baseline-xray__badge');
     const button = getByRole('button');
 
     expect(overlay).toHaveAttribute('data-state', 'off');
+    expect(badge?.parentElement).toBe(overlay);
     expect(button).toHaveAttribute('aria-pressed', 'false');
 
     fireEvent.keyDown(window, { key: 'g' });

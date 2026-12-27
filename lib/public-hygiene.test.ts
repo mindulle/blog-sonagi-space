@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { getAllNotes, getNoteBySlug } from './notes';
 import { getAllSeries } from './series';
 import sitemap from '@/app/sitemap';
+import noteSummaries from '@/public/note-summaries.json';
 
 describe('Public Hygiene & Special Issues Catalog', () => {
   it('excludes unpublished UXUI Portfolio Structure sample from public notes, series, and sitemap', () => {
@@ -24,6 +25,13 @@ describe('Public Hygiene & Special Issues Catalog', () => {
     const urls = sitemap().map((entry) => entry.url);
     expect(urls.some((u) => u.includes('UXUI'))).toBe(false);
     expect(urls.some((u) => u.includes('포트폴리오'))).toBe(false);
+
+    // Static public/note-summaries.json must exclude unpublished notes completely
+    const summaryEntries = Object.values(
+      noteSummaries as Record<string, { slug: string; published?: boolean }>
+    );
+    expect(Object.keys(noteSummaries)).not.toContain('UXUI Portfolio Structure');
+    expect(summaryEntries.every((entry) => entry.published === true)).toBe(true);
   });
 
   it('publishes both promoted wiki essays with zero retired or internal domain leaks', () => {

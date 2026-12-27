@@ -1,5 +1,9 @@
 import { describe, it, expect } from 'vitest';
-import { curateFrontPageNotes, getFrontPagePresentation } from './curation';
+import {
+  curateFrontPageNotes,
+  getFrontPagePresentation,
+  getLatestPublishedDate,
+} from './curation';
 import type { Note } from './notes';
 
 function makeNote(
@@ -118,5 +122,25 @@ describe('Front-Page Editorial Curation', () => {
     const presentation = getFrontPagePresentation(typographyNote);
     expect(presentation.kicker).toBe('UI Typography Criteria');
     expect(presentation.title).toContain('타이포그래피');
+  });
+
+  it('computes latest edition date across all published notes even when leadNote is pinned earlier', () => {
+    const withNewerDispatch: Note[] = [
+      ...sampleCorpus,
+      makeNote({
+        slug: 'mds-ed06-specimen-redesign',
+        title: 'ED. 06 표본집 리디자인',
+        created: '2026-12-27',
+        publishedDate: '2026-12-27',
+      }),
+      makeNote({
+        slug: 'unpublished-future-draft',
+        title: '미공개 초안',
+        created: '2027-01-15',
+        publishedDate: '2027-01-15',
+        published: false,
+      }),
+    ];
+    expect(getLatestPublishedDate(withNewerDispatch)).toBe('2026-12-27');
   });
 });

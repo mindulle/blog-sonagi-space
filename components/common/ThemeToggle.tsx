@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useSyncExternalStore } from 'react';
+import React, { useEffect, useState, useSyncExternalStore } from 'react';
 import {
   applyTheme,
   readStoredTheme,
@@ -70,6 +70,7 @@ export function ThemeToggle({ className = '' }: { className?: string }) {
     () => true,
     () => false
   );
+  const [transitionsReady, setTransitionsReady] = useState(false);
   const theme = useSyncExternalStore<MdsTheme>(
     subscribeTheme,
     readStoredTheme,
@@ -79,6 +80,13 @@ export function ThemeToggle({ className = '' }: { className?: string }) {
   useEffect(() => {
     applyTheme(theme, { persist: false });
   }, [theme]);
+
+  useEffect(() => {
+    const frameId = window.requestAnimationFrame(() => {
+      setTransitionsReady(true);
+    });
+    return () => window.cancelAnimationFrame(frameId);
+  }, []);
 
   const select = (next: MdsTheme) => {
     applyTheme(next, { persist: true });
@@ -99,7 +107,7 @@ export function ThemeToggle({ className = '' }: { className?: string }) {
       data-theme-toggle=""
       data-theme-switch=""
       data-active-theme={theme}
-      data-theme-mounted={mounted ? 'true' : 'false'}
+      data-theme-mounted={transitionsReady ? 'true' : 'false'}
       onClick={() => select(isNight ? 'day' : 'night')}
       className={`mds-theme-switch mds-focus-ring ${className}`}
     >

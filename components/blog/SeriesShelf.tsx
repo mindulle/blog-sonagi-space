@@ -200,7 +200,7 @@ export function SeriesShelf({ seriesList }: SeriesShelfProps) {
 
                 {/* +50ms Staggered Episode TOC Preview */}
                 <ol
-                  className="mt-4 pt-3 border-t space-y-2"
+                  className="mt-4 pt-2 border-t space-y-0"
                   style={{ borderColor: 'var(--mds-color-border-subtle)' }}
                 >
                   {item.entries.map((entry, idx) => {
@@ -208,7 +208,7 @@ export function SeriesShelf({ seriesList }: SeriesShelfProps) {
                     return (
                       <li
                         key={entry.slug}
-                        className="mds-issue-card__toc-item flex items-baseline gap-2 text-xs leading-snug"
+                        className="mds-issue-card__toc-item flex items-center gap-2 text-xs leading-snug"
                         style={
                           {
                             '--stagger-index': idx,
@@ -230,10 +230,10 @@ export function SeriesShelf({ seriesList }: SeriesShelfProps) {
                         </span>
                         <Link
                           href={`/notes/${entry.slug}`}
-                          className="truncate hover:underline underline-offset-2 flex-1"
+                          className="inline-flex min-h-11 items-center flex-1 min-w-0 hover:underline underline-offset-2"
                           style={{ color: 'inherit' }}
                         >
-                          {entry.title}
+                          <span className="truncate">{entry.title}</span>
                         </Link>
                         {isRead && (
                           <span

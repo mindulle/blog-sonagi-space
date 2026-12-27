@@ -1,5 +1,6 @@
 'use client';
 
+import type React from 'react';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import type { SeriesEntry } from '@/lib/series';
@@ -50,7 +51,19 @@ export function SeriesNav({
     };
   }, []);
 
-  const handleDirectionalNav = (dir: ViewTransitionDirection) => {
+  const handleDirectionalNav = (
+    event: React.MouseEvent<HTMLAnchorElement>,
+    dir: ViewTransitionDirection
+  ) => {
+    if (
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey ||
+      event.button !== 0
+    ) {
+      return;
+    }
     setViewTransitionDirection(dir);
   };
 
@@ -136,8 +149,8 @@ export function SeriesNav({
               >
                 <a
                   href={`/notes/${entry.slug}`}
-                  onClick={() => {
-                    if (direction) handleDirectionalNav(direction);
+                  onClick={(event) => {
+                    if (direction) handleDirectionalNav(event, direction);
                   }}
                   aria-current={isActive ? 'page' : undefined}
                   className={`flex items-center min-h-11 gap-3 px-3 py-2.5 text-sm transition-colors ${
@@ -196,7 +209,7 @@ export function SeriesNav({
           <a
             href={`/notes/${prev.slug}`}
             data-vt-trigger="prev"
-            onClick={() => handleDirectionalNav('prev')}
+            onClick={(event) => handleDirectionalNav(event, 'prev')}
             className="flex flex-col justify-center min-h-11 px-4 py-3 border-2 rounded-sm transition-colors hover:bg-bg-surface"
             style={{
               borderColor: 'var(--mds-color-border-default)',
@@ -234,7 +247,7 @@ export function SeriesNav({
           <a
             href={`/notes/${next.slug}`}
             data-vt-trigger="next"
-            onClick={() => handleDirectionalNav('next')}
+            onClick={(event) => handleDirectionalNav(event, 'next')}
             className="flex flex-col justify-center items-end text-right min-h-11 px-4 py-3 border-2 rounded-sm transition-colors hover:bg-bg-overlay"
             style={{
               borderColor: 'var(--mds-color-brand-primary)',

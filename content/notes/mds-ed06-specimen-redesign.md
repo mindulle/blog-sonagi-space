@@ -31,8 +31,8 @@ excerpt: '293개 W3C DTCG 토큰과 22종 UI 프리미티브, 35장의 스펙 �
 | 패키지 / 자산 | 규모 · 규격 | 핵심 역할 |
 | :--- | :--- | :--- |
 | **`@mindulle/tokens`** | **293개 시맨틱 토큰** (`--mds-*`) | 3계층 DTCG 토큰 및 DAY/NIGHT 테마 변수 자동 전환 |
-| **`@mindulle/ui`** | **22+종 React 19 UI 프리미티브** | 2px 구조선, 평면 위계(No-Shadow), 3px 포커스 링 |
-| **`@mindulle/icons`** | **25종 2px 단색 SVG 아이콘** | UI 내 컬러 이모지 0% 원칙을 지키는 모노라인 아이콘 세트 |
+| **`@mindulle/ui`** | **22+종 React 19 UI(User Interface, 사용자 인터페이스) 프리미티브** | 2px 구조선, 평면 위계(No-Shadow), 3px 포커스 링 |
+| **`@mindulle/icons`** | **25종 2px 단색 SVG(Scalable Vector Graphics, 확대해도 깨지지 않는 벡터 그래픽) 아이콘** | UI 내 컬러 이모지 0% 원칙을 지키는 모노라인 아이콘 세트 |
 | **`@mindulle/brand-assets`** | **`THE SINGLE SEED` 단일 심볼** | [[mindulle-single-seed-symbol|4획 기하 심볼]]의 전 표면 규격 통일 |
 
 이 네 패키지는 **CI(Continuous Integration, 지속적 통합)** 단계에서 정적 린트, 타입 검사, 그리고 시각 회귀 테스트를 통과해야만 배포됩니다.
@@ -60,7 +60,7 @@ excerpt: '293개 W3C DTCG 토큰과 22종 UI 프리미티브, 35장의 스펙 �
 | **C. Foundation Reference** | 파운데이션·브랜드 (`8장`) | 정의 → 토큰표 → 시각 표본 → 코드 예시 → 사용 규칙 | 금지 기준 1줄 이상 필수 |
 | **D. Guide / Policy / Case** | 거버넌스·사례 (`4장`) | 리드 → 본문 → 정본 기준 링크 | 허용 · 승인 필요 · 금지 3분류 |
 
-또한 모든 문서 본문은 사전에 등록된 7종 MDX 조립 블록만 사용하도록 제한해, 임의의 하드코딩 HEX 색상이나 인라인 스타일이 문서로 새어 들어오는 경로를 원천 차단했습니다.
+또한 모든 문서 본문은 사전에 등록된 7종 **MDX(Markdown + JSX, 마크다운 안에 인터랙티브 컴포넌트를 섞는 문서 형식)** 조립 블록만 사용하도록 제한해, 임의의 하드코딩 **HEX(Hexadecimal Color Code, 16진수 색상 코드)** 색상이나 인라인 스타일이 문서로 새어 들어오는 경로를 원천 차단했습니다.
 
 ## 4. `Specimen ↔ Docs` 2축 IA와 12칼럼 비대칭 벤토
 

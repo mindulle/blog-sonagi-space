@@ -120,6 +120,18 @@ export function getFrontPagePresentation(note: Note): FrontPageTitlePresentation
   return { title: note.title };
 }
 
+export function getLatestPublishedDate(notes: Note[]): string {
+  let latest = '';
+  for (const note of notes) {
+    if (!note.published) continue;
+    const candidate = (note.publishedDate || note.created || '').slice(0, 10);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(candidate) && candidate > latest) {
+      latest = candidate;
+    }
+  }
+  return latest;
+}
+
 export function curateFrontPageNotes(notes: Note[]): CuratedFrontPage {
   const published = notes.filter((n) => n.published);
   const bySlug = new Map(published.map((n) => [n.slug, n]));

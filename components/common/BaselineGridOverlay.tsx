@@ -95,11 +95,10 @@ export function BaselineGridProvider({
         className="mds-baseline-xray"
       >
         <div className="mds-baseline-xray__lines" />
-        <div className="mds-baseline-xray__measure">
-          <span className="mds-baseline-xray__badge">
-            6PX BASELINE · 68CH MEASURE
-          </span>
-        </div>
+        <div className="mds-baseline-xray__measure" />
+        <span className="mds-baseline-xray__badge">
+          6PX BASELINE · 68CH MEASURE
+        </span>
       </div>
     </BaselineGridContext.Provider>
   );
