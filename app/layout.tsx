@@ -36,11 +36,11 @@ export const metadata: Metadata = {
   authors: [{ name: 'Mindulle', url: 'https://blog.sonagi.space' }],
   icons: {
     icon: [
-      { url: '/favicon.ico?v=3', sizes: '16x16 32x32 48x48 64x64' },
-      { url: '/favicon.svg?v=3', type: 'image/svg+xml' },
-      { url: '/icon', type: 'image/png', sizes: '32x32' },
+      { url: '/favicon.ico?v=4', sizes: '16x16 32x32 48x48 64x64' },
+      { url: '/favicon.svg?v=4', type: 'image/svg+xml' },
+      { url: '/icon?v=4', type: 'image/png', sizes: '32x32' },
     ],
-    apple: [{ url: '/apple-icon.png?v=3', sizes: '180x180' }],
+    apple: [{ url: '/apple-icon.png?v=4', sizes: '180x180' }],
   },
   openGraph: {
     type: 'website',
