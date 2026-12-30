@@ -10,16 +10,33 @@ const GRAPH_FILE = path.join(ROOT, 'data/wiki-graph.json');
 
 const WIKILINK_REGEX = /\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g;
 
+/**
+ * Known test, sync-check, and dummy placeholder node IDs that must never
+ * persist in the frozen graph or leak into the public blog graph.
+ */
+const JUNK_NODE_ID_RE =
+  /^(?:sync-test-from-server|\[SYNC_TEST[^\]]*\].*|hello-world|노트[- ]이름)$|pixel_dummy/i;
+
+const isJunkNodeId = (id) => typeof id === 'string' && JUNK_NODE_ID_RE.test(id.trim());
+
 if (!fs.existsSync(NOTES_DIR)) {
   console.log('content/notes/ directory missing.');
   process.exit(0);
 }
 
-// 1. Read existing frozen graph
+// 1. Read existing frozen graph and scrub known test/dummy orphan nodes
 let graphData = { nodes: [], links: [] };
 if (fs.existsSync(GRAPH_FILE)) {
   graphData = JSON.parse(fs.readFileSync(GRAPH_FILE, 'utf8'));
 }
+
+const removedJunkNodes = graphData.nodes.filter((n) => isJunkNodeId(n.id)).length;
+graphData.nodes = graphData.nodes.filter((n) => !isJunkNodeId(n.id));
+graphData.links = graphData.links.filter((l) => {
+  const src = typeof l.source === 'object' && l.source !== null ? l.source.id : l.source;
+  const tgt = typeof l.target === 'object' && l.target !== null ? l.target.id : l.target;
+  return !isJunkNodeId(src) && !isJunkNodeId(tgt);
+});
 
 const existingNodeIds = new Set(graphData.nodes.map(n => n.id));
 const files = fs.readdirSync(NOTES_DIR).filter((f) => f.endsWith('.md'));
@@ -136,4 +153,6 @@ for (const fileName of files) {
 }
 
 fs.writeFileSync(GRAPH_FILE, JSON.stringify(graphData, null, 2), 'utf8');
-console.log(`✅ Graph generation complete: Added ${newNodesCount} nodes and ${newLinksCount} links to the frozen graph.`);
+console.log(
+  `✅ Graph generation complete: Added ${newNodesCount} nodes, ${newLinksCount} links, removed ${removedJunkNodes} junk nodes from the frozen graph.`
+);

@@ -13,6 +13,8 @@ export interface AbcNotationBlockProps {
 
 type AbcJsModule = typeof import('abcjs');
 
+const ABC_MAX_SOURCE_BYTES = 20 * 1024;
+
 /**
  * Extract the `T:` title header from raw ABC notation if no explicit title prop
  * was provided.
@@ -74,6 +76,14 @@ export function AbcNotationBlock({
     const container = canvasRef.current;
 
     if (!container || !trimmedNotation) {
+      if (container) container.innerHTML = '';
+      setRenderState('error');
+      return;
+    }
+
+    if (new TextEncoder().encode(trimmedNotation).length > ABC_MAX_SOURCE_BYTES) {
+      container.innerHTML = '';
+      setRenderState('error');
       return;
     }
 
@@ -96,10 +106,19 @@ export function AbcNotationBlock({
           foregroundColor: 'currentColor',
         });
 
-        visualObjRef.current = tunes?.[0] ?? null;
+        const tune = tunes?.[0] ?? null;
+        if (!tune || !container.querySelector('svg')) {
+          container.innerHTML = '';
+          visualObjRef.current = null;
+          setRenderState('error');
+          return;
+        }
+
+        visualObjRef.current = tune;
         setRenderState('ready');
       } catch {
         if (!cancelled) {
+          container.innerHTML = '';
           setRenderState('error');
         }
       }
@@ -277,12 +296,12 @@ export function AbcNotationBlock({
         <button
           type="button"
           onClick={() => setShowSource((prev) => !prev)}
-          aria-expanded={showSource}
+          aria-expanded={showSource || renderState === 'error'}
           aria-controls={sourceId}
           className="mds-media-ext-link mds-focus-ring inline-flex items-center gap-1 min-h-9 px-2 font-mono text-xs uppercase"
         >
           <span>ABC</span>
-          {showSource ? (
+          {showSource || renderState === 'error' ? (
             <ChevronUp className="w-3.5 h-3.5" aria-hidden="true" />
           ) : (
             <ChevronDown className="w-3.5 h-3.5" aria-hidden="true" />
@@ -290,7 +309,7 @@ export function AbcNotationBlock({
         </button>
       </figcaption>
 
-      {showSource ? (
+      {showSource || renderState === 'error' ? (
         <pre
           id={sourceId}
           className="mds-abc-source m-0 px-4 py-3 font-mono text-xs overflow-x-auto"

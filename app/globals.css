@@ -2321,12 +2321,24 @@ summary:focus-visible,
   background-color: var(--mds-color-bg-base);
 }
 
+.mds-media-video__stage--framed {
+  position: relative;
+  width: 100%;
+}
+
 .mds-media-video__el,
 .editorial-article .mds-media-video__el {
   margin: 0;
   display: block;
   width: 100%;
   height: auto;
+}
+
+.mds-media-video__el--framed,
+.editorial-article .mds-media-video__el--framed {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 /* Lightbox Modal (Museum Frosted Sheet — DAY & NIGHT automatic via MDS tokens) */
@@ -2531,6 +2543,54 @@ summary:focus-visible,
   background-color: var(--mds-color-bg-base);
   color: var(--mds-color-text-secondary);
   line-height: 1.6;
+}
+
+/* 14. Dynamic Mermaid Diagram Block & Sonagi Draw Snapshot Card */
+.mds-mermaid-block,
+.mds-draw-block {
+  display: block;
+  width: 100%;
+  margin: 1.75rem 0;
+  border: 1px solid var(--mds-color-border-default);
+  border-radius: var(--mds-radius-sm, 4px);
+  background-color: var(--mds-color-bg-surface);
+  overflow: hidden;
+}
+
+.mds-mermaid-stage {
+  background-color: var(--mds-color-bg-surface);
+  color: var(--mds-color-text-primary);
+}
+
+.mds-mermaid-canvas {
+  display: flex;
+  justify-content: center;
+  color: var(--mds-color-text-primary);
+}
+
+.mds-mermaid-canvas svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.mds-mermaid-source,
+.prose .mds-mermaid-source {
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--mds-color-border-default);
+  border-radius: 0;
+  background-color: var(--mds-color-bg-base);
+  color: var(--mds-color-text-secondary);
+  line-height: 1.6;
+}
+
+.mds-draw-file-badge {
+  border: 1px solid var(--mds-color-border-default);
+  border-radius: var(--mds-radius-sm, 4px);
+  background-color: var(--mds-color-bg-surface);
+  color: var(--mds-color-text-secondary);
+  letter-spacing: 0.02em;
 }
 
 @media (prefers-reduced-motion: reduce) {

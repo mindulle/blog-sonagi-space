@@ -8,8 +8,11 @@ import { sanitizeMediaSrc } from '@/lib/media-embed';
 export interface MediaFigureProps {
   src?: string;
   alt?: string;
+  title?: string;
   caption?: string;
   credit?: string;
+  width?: number | string;
+  height?: number | string;
   className?: string;
   /**
    * When true (e.g., an inline image nested inside a paragraph with sibling
@@ -38,8 +41,11 @@ const FOCUSABLE_SELECTOR = [
 export function MediaFigure({
   src,
   alt = '',
+  title,
   caption,
   credit,
+  width,
+  height,
   className = '',
   inline = false,
 }: MediaFigureProps) {
@@ -49,8 +55,8 @@ export function MediaFigure({
   const closeBtnRef = useRef<HTMLButtonElement>(null);
 
   const safeSrc = sanitizeMediaSrc(src);
-  const displayCaption = (caption ?? alt ?? '').trim();
-  const displayAlt = (alt || caption || '').trim();
+  const displayCaption = (caption ?? title ?? alt ?? '').trim();
+  const displayAlt = (alt || caption || title || '').trim();
   const displayCredit = credit?.trim() ?? '';
   const hasCaptionStrip = Boolean(displayCaption || displayCredit);
 
@@ -233,6 +239,8 @@ export function MediaFigure({
           <img
             src={safeSrc}
             alt={displayAlt}
+            width={width}
+            height={height}
             loading="lazy"
             decoding="async"
             className="mds-media-figure__img block w-full h-auto"

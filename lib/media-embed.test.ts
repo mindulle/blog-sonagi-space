@@ -1,8 +1,13 @@
 import { describe, it, expect } from 'vitest';
 import {
   isBlockedMediaHost,
+  parseDrawFence,
+  parseFenceMeta,
+  parseVideoFence,
   resolveEmbedUrl,
+  sanitizeMarkdownHref,
   sanitizeMediaSrc,
+  sanitizeSafeHref,
 } from './media-embed';
 
 describe('resolveEmbedUrl — allowlist & normalization', () => {
@@ -194,5 +199,99 @@ describe('sanitizeMediaSrc & isBlockedMediaHost', () => {
     expect(sanitizeMediaSrc('https://code.sonagi.space/a.png')).toBeNull();
     expect(isBlockedMediaHost('foo.lab.sonagi.space')).toBe(true);
     expect(isBlockedMediaHost('design.sonagi.space')).toBe(false);
+  });
+});
+
+describe('sanitizeSafeHref & sanitizeMarkdownHref (XSS defense)', () => {
+  it('allows safe relative paths and public HTTPS URLs for rich-media hrefs while blocking dangerous schemes', () => {
+    expect(sanitizeSafeHref('/notes/case-study-editorial-system')).toBe(
+      '/notes/case-study-editorial-system'
+    );
+    expect(
+      sanitizeSafeHref('https://draw.sonagi.space/?file=board.tldr')
+    ).toBe('https://draw.sonagi.space/?file=board.tldr');
+
+    expect(sanitizeSafeHref('javascript:alert(1)')).toBeNull();
+    expect(sanitizeSafeHref('data:text/html,<script>alert(1)</script>')).toBeNull();
+    expect(sanitizeSafeHref('vbscript:msgbox(1)')).toBeNull();
+    expect(sanitizeSafeHref('http://example.com/board')).toBeNull();
+    expect(sanitizeSafeHref('//evil.com/board')).toBeNull();
+    expect(sanitizeSafeHref('https://secret.lab.sonagi.space/board')).toBeNull();
+    expect(sanitizeSafeHref('https://ide.sonagi.space/board')).toBeNull();
+  });
+
+  it('sanitizes markdown link hrefs while preserving anchors, relative paths, https/http, and mailto', () => {
+    expect(sanitizeMarkdownHref('#section-1')).toBe('#section-1');
+    expect(sanitizeMarkdownHref('/notes/The-Gardener')).toBe('/notes/The-Gardener');
+    expect(sanitizeMarkdownHref('https://design.sonagi.space')).toBe(
+      'https://design.sonagi.space'
+    );
+    expect(sanitizeMarkdownHref('mailto:hello@sonagi.space')).toBe(
+      'mailto:hello@sonagi.space'
+    );
+
+    expect(sanitizeMarkdownHref('javascript:alert(document.cookie)')).toBeNull();
+    expect(sanitizeMarkdownHref('JAVASCRIPT:alert(1)')).toBeNull();
+    expect(sanitizeMarkdownHref('data:text/html;base64,PHNjcmlwdD4=')).toBeNull();
+    expect(sanitizeMarkdownHref('//evil.example.com/phish')).toBeNull();
+  });
+});
+
+describe('parseFenceMeta, parseVideoFence & parseDrawFence', () => {
+  it('parses key-value blocks, strips quotes, ignores comments, and handles bare URL shorthand', () => {
+    const meta = parseFenceMeta(`
+      # comment line
+      src: "/specimen/motion-clip.mp4"
+      caption: '에디토리얼 모션 클립'
+      loop: true
+    `);
+    expect(meta).toEqual({
+      src: '/specimen/motion-clip.mp4',
+      caption: '에디토리얼 모션 클립',
+      loop: 'true',
+    });
+
+    expect(parseFenceMeta('/specimen/motion-clip.mp4')).toEqual({
+      src: '/specimen/motion-clip.mp4',
+    });
+  });
+
+  it('parses ```video fence options with safe defaults', () => {
+    const parsed = parseVideoFence(`
+      src: /specimen/motion-clip.mp4
+      poster: /case-study/study-projects.png
+      caption: 모션 데모
+      loop: true
+      muted: true
+      aspect: 16/10
+    `);
+    expect(parsed).toEqual({
+      src: '/specimen/motion-clip.mp4',
+      poster: '/case-study/study-projects.png',
+      caption: '모션 데모',
+      title: undefined,
+      loop: true,
+      muted: true,
+      autoplay: false,
+      aspect: '16/10',
+    });
+  });
+
+  it('parses ```draw fence options cleanly', () => {
+    const parsed = parseDrawFence(`
+      src: /case-study/study-notes.png
+      title: Garden Architecture
+      file: architecture.tldr
+      href: https://draw.sonagi.space/?file=architecture.tldr
+      caption: 아키텍처 도면 스냅샷
+    `);
+    expect(parsed).toEqual({
+      src: '/case-study/study-notes.png',
+      title: 'Garden Architecture',
+      file: 'architecture.tldr',
+      href: 'https://draw.sonagi.space/?file=architecture.tldr',
+      caption: '아키텍처 도면 스냅샷',
+      credit: undefined,
+    });
   });
 });
