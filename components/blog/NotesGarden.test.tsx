@@ -41,7 +41,7 @@ describe('NotesGarden single-row archive & editorial format column', () => {
     const essayBtn = getByText(/^ESSAY \(\d+\)$/);
     fireEvent.click(essayBtn);
     const rows = container.querySelectorAll('ul > li');
-    expect(rows.length).toBe(2);
+    expect(rows.length).toBe(1);
   });
 });
 

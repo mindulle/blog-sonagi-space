@@ -2,44 +2,59 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { ShieldAlert } from 'lucide-react';
-import { sanitizeMediaSrc } from '@/lib/media-embed';
+import { sanitizeMediaSrc, type VideoAspect } from '@/lib/media-embed';
 
 export interface MediaVideoProps {
   src: string;
   poster?: string;
   caption?: string;
+  title?: string;
   loop?: boolean | 'true' | 'false';
   muted?: boolean | 'true' | 'false';
+  autoPlay?: boolean | 'true' | 'false';
+  aspect?: VideoAspect;
   className?: string;
 }
+
+const VIDEO_ASPECT_CLASS: Record<VideoAspect, string> = {
+  '16/9': 'aspect-video mds-media-video__stage--framed',
+  '4/3': 'mds-embed-ratio--4-3 mds-media-video__stage--framed',
+  '16/10': 'mds-embed-ratio--16-10 mds-media-video__stage--framed',
+  auto: '',
+};
 
 function toBooleanFlag(value?: boolean | 'true' | 'false'): boolean {
   return value === true || value === 'true';
 }
 
 /**
- * Editorial `<Video>` MDX Component.
+ * Editorial `<Video>` / ```` ```video ```` / `<video>` Component.
  *
  * Allows only root-relative `/...` paths or safe `https://` URLs.
- * In motion showcase mode (`loop={true}` or `<Video loop />`), automatically respects
- * `prefers-reduced-motion: reduce` by pausing autoplay and enabling native controls.
+ * Never forces autoplay with sound. Under `prefers-reduced-motion: reduce`,
+ * automatically disables autoplay, pauses playback, and restores native controls.
  */
 export function MediaVideo({
   src,
   poster,
   caption,
+  title,
   loop = false,
   muted = false,
+  autoPlay = false,
+  aspect = '16/9',
   className = '',
 }: MediaVideoProps) {
   const isLoop = toBooleanFlag(loop);
   const isMutedProp = toBooleanFlag(muted);
+  const isAutoPlayProp = toBooleanFlag(autoPlay);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
 
   const safeSrc = sanitizeMediaSrc(src);
   const safePoster = poster ? sanitizeMediaSrc(poster) ?? undefined : undefined;
-  const displayCaption = caption?.trim() ?? '';
+  const displayCaption = (caption ?? title ?? '').trim();
+  const wantsAutoPlay = isLoop || (isAutoPlayProp && isMutedProp);
 
   useEffect(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return;
@@ -61,12 +76,12 @@ export function MediaVideo({
   }, []);
 
   useEffect(() => {
-    if (!isLoop || !prefersReducedMotion) return;
+    if (!wantsAutoPlay || !prefersReducedMotion) return;
     const el = videoRef.current;
     if (el && !el.paused) {
       el.pause();
     }
-  }, [isLoop, prefersReducedMotion]);
+  }, [wantsAutoPlay, prefersReducedMotion]);
 
   if (!safeSrc) {
     return (
@@ -91,9 +106,12 @@ export function MediaVideo({
   }
 
   const isSilentLoopActive = isLoop && !prefersReducedMotion;
+  const effectiveAutoPlay = wantsAutoPlay && !prefersReducedMotion;
   const showControls = !isSilentLoopActive;
-  const effectiveMuted = isLoop ? true : isMutedProp;
+  const effectiveMuted = isLoop || effectiveAutoPlay ? true : isMutedProp;
   const tagLabel = isLoop ? 'MOTION' : 'VIDEO';
+  const stageAspectClass = VIDEO_ASPECT_CLASS[aspect] ?? VIDEO_ASPECT_CLASS['16/9'];
+  const isFramed = aspect !== 'auto';
 
   return (
     <figure
@@ -102,7 +120,7 @@ export function MediaVideo({
       data-video-mode={isLoop ? 'motion' : 'video'}
       data-reduced-motion={prefersReducedMotion ? 'true' : 'false'}
     >
-      <div className="mds-media-video__stage overflow-hidden">
+      <div className={`mds-media-video__stage overflow-hidden ${stageAspectClass}`.trim()}>
         <video
           ref={videoRef}
           src={safeSrc}
@@ -112,12 +130,13 @@ export function MediaVideo({
           controls={showControls}
           muted={effectiveMuted}
           loop={isLoop}
-          autoPlay={isSilentLoopActive}
-          className="mds-media-video__el block w-full h-auto"
+          autoPlay={effectiveAutoPlay}
+          aria-label={displayCaption || '임베드 비디오'}
+          className={`mds-media-video__el block w-full ${isFramed ? 'h-full mds-media-video__el--framed' : 'h-auto'}`}
         />
       </div>
 
-      {(displayCaption || (isLoop && prefersReducedMotion)) && (
+      {(displayCaption || (wantsAutoPlay && prefersReducedMotion)) && (
         <figcaption className="mds-media-caption flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-3 py-2.5 font-mono text-xs">
           <span>
             <span className="mds-media-caption__tag">{tagLabel}</span>
@@ -128,7 +147,7 @@ export function MediaVideo({
               </>
             ) : null}
           </span>
-          {isLoop && prefersReducedMotion ? (
+          {wantsAutoPlay && prefersReducedMotion ? (
             <span className="mds-media-caption__credit">
               REDUCED MOTION · PAUSED
             </span>

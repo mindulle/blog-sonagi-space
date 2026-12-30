@@ -20,14 +20,47 @@ function extractPlainText(node: ElementContent | Element): string {
   return '';
 }
 
-function hasAbcLanguageClass(codeEl: Element): boolean {
+function getCodeLanguageClasses(codeEl: Element): string[] {
   const rawClass: unknown = codeEl.properties?.className;
-  const classes: string[] = Array.isArray(rawClass)
+  return Array.isArray(rawClass)
     ? rawClass.map(String)
     : typeof rawClass === 'string'
       ? rawClass.split(/\s+/)
       : [];
-  return classes.some((cls) => cls === 'language-abc' || cls === 'lang-abc');
+}
+
+function hasLanguageClass(codeEl: Element, names: string[]): boolean {
+  const classes = getCodeLanguageClasses(codeEl).map((c) => c.toLowerCase());
+  return names.some((name) =>
+    classes.some((cls) => cls === `language-${name}` || cls === `lang-${name}`)
+  );
+}
+
+function createFenceInterceptor(
+  languageNames: string[],
+  dataAttribute: string
+) {
+  return (tree: Root) => {
+    visit(tree, 'element', (node: Element) => {
+      if (node.tagName !== 'pre') return;
+      if (!Array.isArray(node.children) || node.children.length === 0) return;
+
+      const codeChild = node.children.find(
+        (child): child is Element =>
+          child.type === 'element' && child.tagName === 'code'
+      );
+      if (!codeChild || !hasLanguageClass(codeChild, languageNames)) return;
+
+      const rawSource = extractPlainText(codeChild).trim();
+      if (!rawSource) return;
+
+      node.properties = {
+        ...(node.properties ?? {}),
+        [dataAttribute]: rawSource,
+      };
+      node.children = [];
+    });
+  };
 }
 
 /**
@@ -39,26 +72,215 @@ function hasAbcLanguageClass(codeEl: Element): boolean {
  * lazily loaded `AbcNotationBlock` client component.
  */
 export function rehypeAbcBlocks() {
+  return createFenceInterceptor(['abc'], 'data-abc-notation');
+}
+
+/**
+ * Intercepts Markdown fenced ```` ```mermaid ```` blocks BEFORE `rehypeHighlight`
+ * so syntax highlighting cannot corrupt raw Mermaid diagram syntax.
+ */
+export function rehypeMermaidBlocks() {
+  return createFenceInterceptor(['mermaid'], 'data-mermaid-source');
+}
+
+/**
+ * Intercepts Markdown fenced ```` ```video ```` blocks BEFORE `rehypeHighlight`
+ * so `MDXContent` routes them to `MediaVideo` with strict URL sanitization.
+ */
+export function rehypeVideoBlocks() {
+  return createFenceInterceptor(['video'], 'data-video-fence');
+}
+
+/**
+ * Intercepts Markdown fenced ```` ```draw ```` (or ```` ```sonagi-draw ````)
+ * blocks BEFORE `rehypeHighlight` so `MDXContent` routes them to
+ * `SonagiDrawBlock` with strict URL sanitization.
+ */
+export function rehypeDrawBlocks() {
+  return createFenceInterceptor(['draw', 'sonagi-draw'], 'data-draw-fence');
+}
+
+interface MdxJsxAttribute {
+  type: 'mdxJsxAttribute';
+  name: string;
+  value?: string | number | boolean | null | { type?: string; value?: string };
+}
+
+interface MdxJsxElementNode {
+  type: 'mdxJsxFlowElement' | 'mdxJsxTextElement';
+  name: string | null;
+  attributes?: Array<MdxJsxAttribute | { type: string }>;
+  children?: Array<MdxJsxElementNode | ElementContent>;
+}
+
+function getMdxAttrValue(
+  node: MdxJsxElementNode,
+  attrNames: string[]
+): string | boolean | undefined {
+  const attrs = Array.isArray(node.attributes) ? node.attributes : [];
+  for (const attr of attrs) {
+    if (attr.type !== 'mdxJsxAttribute') continue;
+    const typed = attr as MdxJsxAttribute;
+    if (!attrNames.includes(typed.name.toLowerCase())) continue;
+    // Boolean shorthand attribute like `<video controls loop autoPlay />` has `value: null`
+    if (typed.value === null || typed.value === undefined) return true;
+    if (typeof typed.value === 'string' || typeof typed.value === 'boolean') {
+      return typed.value;
+    }
+    if (typeof typed.value === 'number') return String(typed.value);
+    if (
+      typeof typed.value === 'object' &&
+      typed.value.type === 'mdxJsxAttributeValueExpression' &&
+      typeof typed.value.value === 'string'
+    ) {
+      const expr = typed.value.value.trim();
+      if (expr === 'true') return true;
+      if (expr === 'false') return false;
+    }
+  }
+  return undefined;
+}
+
+function extractSourceSrcFromNode(node: MdxJsxElementNode | Element): string {
+  const children = Array.isArray(node.children) ? node.children : [];
+  for (const child of children) {
+    if (
+      child.type === 'mdxJsxFlowElement' ||
+      child.type === 'mdxJsxTextElement'
+    ) {
+      const jsxChild = child as MdxJsxElementNode;
+      if (jsxChild.name?.toLowerCase() === 'source') {
+        const src = getMdxAttrValue(jsxChild, ['src']);
+        if (typeof src === 'string' && src.trim()) return src.trim();
+      }
+      const nested = extractSourceSrcFromNode(jsxChild);
+      if (nested) return nested;
+    } else if (child.type === 'element') {
+      if (child.tagName.toLowerCase() === 'source') {
+        const src = child.properties?.src;
+        if (typeof src === 'string' && src.trim()) return src.trim();
+      }
+      const nested = extractSourceSrcFromNode(child);
+      if (nested) return nested;
+    }
+  }
+  return '';
+}
+
+function serializeVideoFenceLines(fields: Record<string, string | boolean | undefined>): string {
+  const lines: string[] = [];
+  for (const [key, val] of Object.entries(fields)) {
+    if (val === undefined || val === false) continue;
+    if (val === true) {
+      lines.push(`${key}: true`);
+    } else {
+      const cleaned = val.replace(/[\r\n]+/g, ' ').trim();
+      if (cleaned) lines.push(`${key}: ${cleaned}`);
+    }
+  }
+  return lines.join('\n');
+}
+
+/**
+ * Intercepts standard HTML/MDX `<video>` tags (including nested `<source src="...">`
+ * children) and converts them into safe `<pre data-video-fence="...">` markers.
+ *
+ * Strips all untrusted/arbitrary attributes and event handlers so standard `<video>`
+ * tags go through the exact same `MediaVideo` sanitizer, reduced-motion guard, and
+ * no-autoplay-with-sound policy as ```` ```video ```` fences.
+ */
+export function rehypeSanitizeVideoElements() {
   return (tree: Root) => {
-    visit(tree, 'element', (node: Element) => {
-      if (node.tagName !== 'pre') return;
-      if (!Array.isArray(node.children) || node.children.length === 0) return;
+    visit(tree, (node, index, parent) => {
+      if (index === undefined || !parent || !('children' in parent)) return;
 
-      const codeChild = node.children.find(
-        (child): child is Element =>
-          child.type === 'element' && child.tagName === 'code'
-      );
-      if (!codeChild || !hasAbcLanguageClass(codeChild)) return;
+      const typedNode = node as Element | MdxJsxElementNode;
+      const isHastVideo =
+        typedNode.type === 'element' &&
+        typedNode.tagName.toLowerCase() === 'video';
+      const isMdxVideo =
+        (typedNode.type === 'mdxJsxFlowElement' ||
+          typedNode.type === 'mdxJsxTextElement') &&
+        typedNode.name?.toLowerCase() === 'video';
 
-      const rawNotation = extractPlainText(codeChild).trim();
-      if (!rawNotation) return;
+      if (!isHastVideo && !isMdxVideo) return;
 
-      node.properties = {
-        ...(node.properties ?? {}),
-        'data-abc-notation': rawNotation,
+      let fields: Record<string, string | boolean | undefined>;
+
+      if (isMdxVideo) {
+        const jsxNode = typedNode as MdxJsxElementNode;
+        const directSrc = getMdxAttrValue(jsxNode, ['src']);
+        const src =
+          typeof directSrc === 'string' && directSrc.trim()
+            ? directSrc.trim()
+            : extractSourceSrcFromNode(jsxNode);
+        const poster = getMdxAttrValue(jsxNode, ['poster']);
+        const caption = getMdxAttrValue(jsxNode, ['caption']);
+        const title = getMdxAttrValue(jsxNode, ['title']);
+        const loop = getMdxAttrValue(jsxNode, ['loop']);
+        const muted = getMdxAttrValue(jsxNode, ['muted']);
+        const autoplay = getMdxAttrValue(jsxNode, ['autoplay']);
+        const aspect = getMdxAttrValue(jsxNode, ['aspect']);
+
+        fields = {
+          src: src || 'invalid:',
+          poster: typeof poster === 'string' ? poster : undefined,
+          caption: typeof caption === 'string' ? caption : undefined,
+          title: typeof title === 'string' ? title : undefined,
+          loop: loop === true || loop === 'true',
+          muted: muted === true || muted === 'true',
+          autoplay: autoplay === true || autoplay === 'true',
+          aspect: typeof aspect === 'string' ? aspect : undefined,
+        };
+      } else {
+        const elNode = typedNode as Element;
+        const props = elNode.properties ?? {};
+        const directSrc = typeof props.src === 'string' ? props.src.trim() : '';
+        const src = directSrc || extractSourceSrcFromNode(elNode);
+        fields = {
+          src: src || 'invalid:',
+          poster: typeof props.poster === 'string' ? props.poster : undefined,
+          caption: typeof props.caption === 'string' ? props.caption : undefined,
+          title: typeof props.title === 'string' ? props.title : undefined,
+          loop: Boolean(props.loop),
+          muted: Boolean(props.muted),
+          autoplay: Boolean(props.autoPlay ?? props.autoplay),
+          aspect: typeof props.aspect === 'string' ? props.aspect : undefined,
+        };
+      }
+
+      const replacement: Element = {
+        type: 'element',
+        tagName: 'pre',
+        properties: {
+          'data-video-fence': serializeVideoFenceLines(fields),
+        },
+        children: [],
       };
-      node.children = [];
+
+      (parent.children as Array<unknown>).splice(index, 1, replacement);
+      return index;
     });
+  };
+}
+
+/**
+ * Unified rehype plugin that intercepts all 4 editorial rich-media fenced blocks
+ * (`abc`, `mermaid`, `video`, `draw`) and standard `<video>` elements BEFORE `rehypeHighlight`.
+ */
+export function rehypeRichMediaBlocks() {
+  const abc = rehypeAbcBlocks();
+  const mermaid = rehypeMermaidBlocks();
+  const video = rehypeVideoBlocks();
+  const draw = rehypeDrawBlocks();
+  const htmlVideo = rehypeSanitizeVideoElements();
+
+  return (tree: Root) => {
+    abc(tree);
+    mermaid(tree);
+    video(tree);
+    draw(tree);
+    htmlVideo(tree);
   };
 }
 

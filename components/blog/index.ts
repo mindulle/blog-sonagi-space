@@ -30,5 +30,9 @@ export { MediaVideo, Video } from './MediaVideo';
 export type { MediaVideoProps } from './MediaVideo';
 export { AbcNotationBlock, AbcNotation } from './AbcNotationBlock';
 export type { AbcNotationBlockProps } from './AbcNotationBlock';
+export { MermaidDiagramBlock, MermaidDiagram } from './MermaidDiagramBlock';
+export type { MermaidDiagramBlockProps } from './MermaidDiagramBlock';
+export { SonagiDrawBlock, DrawBoard } from './SonagiDrawBlock';
+export type { SonagiDrawBlockProps } from './SonagiDrawBlock';
 
 export type { Heading } from './TableOfContents';

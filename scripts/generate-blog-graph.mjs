@@ -23,7 +23,16 @@ const OUT_FILE = path.join(ROOT, 'public/blog-graph.json');
 const NEIGHBOR_BUDGET = 8;
 const NODE_BUDGET = 120;
 const SUMMARY_MAX = 180;
-const DUMMY_IDS = new Set(['노트-이름', '노트 이름']);
+const DUMMY_IDS = new Set([
+  '노트-이름',
+  '노트 이름',
+  'sync-test-from-server',
+  'hello-world',
+]);
+const JUNK_NODE_ID_RE =
+  /^(?:sync-test-from-server|\[SYNC_TEST[^\]]*\].*|hello-world|노트[- ]이름)$|pixel_dummy/i;
+const isJunkId = (id) =>
+  typeof id === 'string' && (DUMMY_IDS.has(id) || JUNK_NODE_ID_RE.test(id.trim()));
 
 const endpoint = (value) =>
   typeof value === 'object' && value !== null ? value.id : value;
@@ -65,7 +74,8 @@ const blogSlugs = new Set(blogNotes.map((note) => note.slug));
 const isPublic = (node) =>
   Boolean(node) &&
   node.visibility !== 'private' &&
-  !unpublishedSlugs.has(node.id);
+  !unpublishedSlugs.has(node.id) &&
+  !isJunkId(node.id);
 
 const links = graph.links
   .map((link) => ({
@@ -77,8 +87,8 @@ const links = graph.links
       link.source &&
       link.target &&
       link.source !== link.target &&
-      !DUMMY_IDS.has(link.source) &&
-      !DUMMY_IDS.has(link.target) &&
+      !isJunkId(link.source) &&
+      !isJunkId(link.target) &&
       !unpublishedSlugs.has(link.source) &&
       !unpublishedSlugs.has(link.target)
   );

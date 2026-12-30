@@ -206,4 +206,76 @@ describe('Public Hygiene & Special Issues Catalog', () => {
       'design-system-shape-color-semantics->The-Gardener'
     );
   });
+
+  it('keeps unpublished personal essay on disk (zero data loss) while excluding it from public lists, sitemap, and blog-graph', () => {
+    const slug = '건강한_이별_연민이_거둬지는_순간';
+    const noteFile = path.join(process.cwd(), 'content', 'notes', `${slug}.md`);
+    expect(fs.existsSync(noteFile)).toBe(true);
+
+    const direct = getNoteBySlug(slug);
+    expect(direct?.published).toBe(false);
+
+    const publicSlugs = getAllNotes()
+      .filter((n) => n.published)
+      .map((n) => n.slug);
+    expect(publicSlugs).not.toContain(slug);
+    expect(Object.keys(noteSummaries)).not.toContain(slug);
+
+    const urls = sitemap().map((entry) => entry.url);
+    expect(urls.some((u) => u.includes(slug) || u.includes(encodeURIComponent(slug)))).toBe(
+      false
+    );
+
+    const blogGraphIds = (blogGraph.nodes as Array<{ id: string }>).map(
+      (n) => n.id
+    );
+    expect(blogGraphIds).not.toContain(slug);
+  });
+
+  it('contains zero decorative Unsplash coverImage URLs across published notes and preserves archive MDS ED. 06 links', () => {
+    for (const slug of ['sonagi-design-system', 'sonagi-design-system-blog']) {
+      const note = getNoteBySlug(slug);
+      expect(note?.published).toBe(true);
+      expect(note?.coverImage).toBe('');
+      expect(note?.rawContent).toContain('https://design.sonagi.space');
+      expect(note?.rawContent).not.toMatch(/unsplash\.com/i);
+    }
+
+    const publicNotes = getAllNotes().filter((n) => n.published);
+    for (const note of publicNotes) {
+      expect(note.coverImage || '').not.toMatch(/unsplash\.com/i);
+    }
+  });
+
+  it('contains zero test/sync-test/dummy orphan nodes in wiki-graph.json and blog-graph.json', () => {
+    const wikiGraphRaw = fs.readFileSync(
+      path.join(process.cwd(), 'data', 'wiki-graph.json'),
+      'utf8'
+    );
+    const wikiGraph = JSON.parse(wikiGraphRaw) as {
+      nodes: Array<{ id: string }>;
+      links: Array<{ source: string | { id: string }; target: string | { id: string } }>;
+    };
+    const wikiIds = new Set(wikiGraph.nodes.map((n) => n.id));
+    const forbiddenIds = [
+      'sync-test-from-server',
+      '[SYNC_TEST_2]_Restored_Sync',
+      '[SYNC_TEST]_Gemini_CLI_Sync_Test',
+      'hello-world',
+      'Generated_sonagi_pixel_dummy_32x32_00001_',
+      'sonagi_pixel_dummy_32x32_00001_.png',
+      '노트-이름',
+    ];
+
+    for (const id of forbiddenIds) {
+      expect(wikiIds.has(id)).toBe(false);
+    }
+
+    const blogGraphIds = new Set(
+      (blogGraph.nodes as Array<{ id: string }>).map((n) => n.id)
+    );
+    for (const id of forbiddenIds) {
+      expect(blogGraphIds.has(id)).toBe(false);
+    }
+  });
 });

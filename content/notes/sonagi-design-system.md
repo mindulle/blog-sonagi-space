@@ -7,8 +7,6 @@ tags:
   - component
 created: '2025-10-20'
 category: design
-coverImage: >-
-  https://images.unsplash.com/photo-1561070791-2526d30994b5?w=1200&h=630&fit=crop
 status: evergreen
 published: true
 publishedDate: '2025-10-20'
@@ -20,7 +18,7 @@ excerpt: '2025년 초기 소나기 디자인 시스템의 색상·타이포그�
 # 소나기 디자인 시스템 소개
 
 > **아카이브 안내** — 이 글은 2025년 초기 설계 기록을 원문 그대로 보존하고 있습니다.
-> ‘소나기 디자인 시스템’은 이후 293개 정본 토큰과 에디토리얼 조판 규격을 갖춘 [**민들레 디자인 시스템(MDS)**](https://design.sonagi.space/)으로 발전했습니다.
+> ‘소나기 디자인 시스템’은 이후 293개 정본 토큰과 에디토리얼 조판 규격을 갖춘 [**민들레 디자인 시스템(MDS) ED. 06**](https://design.sonagi.space)으로 발전했습니다.
 
 **소나기(Sonagi)**는 '소나기처럼 청량한' 디자인 경험을 제공하는 디자인 시스템입니다. 비가 내린 후의 맑고 깨끗한 느낌을 디지털 제품에 담았습니다.
 

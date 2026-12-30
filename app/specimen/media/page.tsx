@@ -110,6 +110,38 @@ K:C
 "C" E2 G2 c2 B2 | "Am" A2 E2 G4 | "F" F2 A2 c2 A2 | "G" G6 z2 |
 "C" e2 d2 c2 G2 | "F" A2 c2 B2 A2 | "Dm7" G2 F2 "G7" E2 D2 | "C" C8 |]
 \`\`\`
+
+## 6. Dynamic Mermaid Diagram (\`\`\`mermaid)
+
+\`\`\`\`mermaid\`\`\`\` 펜스 코드 블록은 클라이언트에서 \`mermaid\`를 지연 로딩해 \`securityLevel: "strict"\` 모드로 렌더링하며, DAY/NIGHT 토큰 전환 시 자동으로 팔레트를 갱신합니다.
+
+\`\`\`mermaid
+%% title: Editorial Media Pipeline
+flowchart LR
+  MD["Markdown Note"] --> REHYPE["rehypeRichMediaBlocks"]
+  REHYPE --> ABC["AbcNotationBlock"]
+  REHYPE --> MERMAID["MermaidDiagramBlock"]
+  REHYPE --> VIDEO["MediaVideo"]
+  REHYPE --> DRAW["SonagiDrawBlock"]
+\`\`\`
+
+## 7. Fenced Video & Sonagi Draw Snapshot (\`\`\`video / \`\`\`draw)
+
+JSX 없이 순수 마크다운 펜스 문법(\`\`\`video, \`\`\`draw)만으로도 16:9 반응형 비디오와 \`sonagi-draw\` \`.tldr\` 정적 스냅샷 도판을 안전하게 삽입할 수 있습니다.
+
+\`\`\`video
+src: /specimen/motion-clip.mp4
+poster: /case-study/study-projects.png
+caption: 펜스 문법(\`\`\`video)으로 임베드한 16:9 반응형 비디오
+\`\`\`
+
+\`\`\`draw
+src: /case-study/study-notes.png
+title: Blog Space Cross Architecture
+file: blog-space-cross-architecture.tldr
+href: https://draw.sonagi.space/?file=blog-space-cross-architecture.tldr
+caption: sonagi-draw에서 내보낸 정적 스냅샷 도판 카드
+\`\`\`
 `;
 
 export default function MediaSpecimenPage() {

@@ -9,14 +9,6 @@
       "group": "etc"
     },
     {
-      "id": "sync-test-from-server",
-      "title": "sync-test-from-server",
-      "visibility": "public",
-      "summary": "This file was created by Antigravity CLI on the server at 2026-05-11.",
-      "val": 1,
-      "group": "orphan"
-    },
-    {
       "id": "index",
       "title": "Design Concepts Index",
       "visibility": "public",
@@ -144577,14 +144569,6 @@
       "group": "orphan"
     },
     {
-      "id": "hello-world",
-      "title": "Hello World",
-      "visibility": "public",
-      "summary": "Welcome to **Sonagi Garden**. This is a sample note to test the rendering capabilities.",
-      "val": 1,
-      "group": "etc"
-    },
-    {
       "id": "getting-started",
       "title": "Getting Started with Sonagi Garden",
       "visibility": "public",
@@ -144897,14 +144881,6 @@
       "group": "etc"
     },
     {
-      "id": "[SYNC_TEST_2]_Restored_Sync",
-      "title": "[SYNC TEST 2] Restored Sync",
-      "visibility": "public",
-      "summary": "- [바로가기](https://example.com/restored-sync-test-2)",
-      "val": 1,
-      "group": "orphan"
-    },
-    {
       "id": "연구자들만_아는_논문_표현의_진실_-_YouTube",
       "title": "연구자들만 아는 논문 표현의 진실 - YouTube",
       "visibility": "public",
@@ -144941,14 +144917,6 @@
       "title": "Atoms: AI로 코드 없이 웹사이트·앱 제작",
       "visibility": "public",
       "summary": "- [바로가기](https://atoms.dev/ko)",
-      "val": 1,
-      "group": "orphan"
-    },
-    {
-      "id": "[SYNC_TEST]_Gemini_CLI_Sync_Test",
-      "title": "[SYNC TEST] Gemini CLI Sync Test",
-      "visibility": "public",
-      "summary": "- [바로가기](https://example.com/sync-test-20260610)",
       "val": 1,
       "group": "orphan"
     },
@@ -158425,14 +158393,6 @@
       "group": "design"
     },
     {
-      "id": "Generated_sonagi_pixel_dummy_32x32_00001_",
-      "title": "Generated sonagi_pixel_dummy_32x32_00001_",
-      "visibility": "public",
-      "summary": "![[sonagi_pixel_dummy_32x32_00001_.png]]",
-      "val": 1,
-      "group": "design"
-    },
-    {
       "id": "Generated_style_10_isometric_00001_",
       "title": "Generated style_10_isometric_00001_",
       "visibility": "public",
@@ -169593,14 +169553,6 @@
       "group": "orphan"
     },
     {
-      "id": "sonagi_pixel_dummy_32x32_00001_.png",
-      "title": "sonagi_pixel_dummy_32x32_00001_.png",
-      "visibility": "missing",
-      "summary": "아직 작성되지 않은 문서입니다.",
-      "val": 1.5,
-      "group": "orphan"
-    },
-    {
       "id": "style_10_isometric_00001_.png",
       "title": "style_10_isometric_00001_.png",
       "visibility": "missing",
@@ -170934,7 +170886,7 @@
     {
       "id": "건강한_이별_연민이_거둬지는_순간",
       "title": "건강한 이별: 연민이 거둬지는 순간, 조용한 단절이 시작된다",
-      "visibility": "public",
+      "visibility": "private",
       "val": 1,
       "group": "etc"
     },
@@ -170955,13 +170907,6 @@
     {
       "id": "design-token-variables",
       "title": "Design-Token-Variables",
-      "visibility": "private",
-      "val": 1,
-      "group": "orphan"
-    },
-    {
-      "id": "노트-이름",
-      "title": "노트 이름",
       "visibility": "private",
       "val": 1,
       "group": "orphan"
@@ -279751,10 +279696,6 @@
     {
       "source": "Generated_jenny_vector_source_00001_",
       "target": "jenny_vector_source_00001_.png"
-    },
-    {
-      "source": "Generated_sonagi_pixel_dummy_32x32_00001_",
-      "target": "sonagi_pixel_dummy_32x32_00001_.png"
     },
     {
       "source": "Generated_style_10_isometric_00001_",

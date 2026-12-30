@@ -26,7 +26,6 @@ const FRONT_PAGE_ARCHIVE_ORDER = [
   'The-Gardener',
   'UI-Typography-Criteria',
   'design-system-shape-color-semantics',
-  '건강한_이별_연민이_거둬지는_순간',
   'Component-Handoff-Pipeline',
   'Design-Token-Variables',
   'Figma-AutoLayout-CSS-Flexbox',
@@ -39,6 +38,7 @@ const FRONT_PAGE_EXCLUDED_SLUGS = new Set([
   'Sample-Series-Part-1',
   'Sample-Series-Part-2',
   'UXUI Portfolio Structure',
+  '건강한_이별_연민이_거둬지는_순간',
 ]);
 
 export interface FrontPageTitlePresentation {

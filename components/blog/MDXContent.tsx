@@ -4,17 +4,24 @@ import remarkGfm from 'remark-gfm';
 import rehypeHighlight from 'rehype-highlight';
 import { remarkWikilinks } from '@/lib/remark-wikilinks';
 import {
-  rehypeAbcBlocks,
   rehypeObsidianFeatures,
+  rehypeRichMediaBlocks,
   rehypeUnwrapImages,
 } from '@/lib/rehype-media';
+import {
+  parseDrawFence,
+  parseVideoFence,
+  sanitizeMarkdownHref,
+} from '@/lib/media-embed';
 import Link from 'next/link';
 import { WikiLinkPreview } from './WikiLinkPreview';
 import { Sidenote } from './Sidenote';
 import { Figure, MediaFigure } from './MediaFigure';
 import { Embed } from './MediaEmbed';
-import { Video } from './MediaVideo';
+import { MediaVideo, Video } from './MediaVideo';
 import { AbcNotation, AbcNotationBlock } from './AbcNotationBlock';
+import { MermaidDiagram, MermaidDiagramBlock } from './MermaidDiagramBlock';
+import { DrawBoard, SonagiDrawBlock } from './SonagiDrawBlock';
 import {
   BaselineMeasurePlate,
   MotionPhysicsComparatorPlate,
@@ -79,6 +86,29 @@ interface CustomImgProps extends React.ImgHTMLAttributes<HTMLImageElement> {
 
 interface CustomPreProps extends React.HTMLAttributes<HTMLPreElement> {
   'data-abc-notation'?: string;
+  'data-mermaid-source'?: string;
+  'data-video-fence'?: string;
+  'data-draw-fence'?: string;
+}
+
+interface CustomVideoProps extends React.VideoHTMLAttributes<HTMLVideoElement> {
+  caption?: string;
+}
+
+function extractVideoSourceFromChildren(children: React.ReactNode): string {
+  let found = '';
+  React.Children.forEach(children, (child) => {
+    if (found || !React.isValidElement(child)) return;
+    const props = child.props as { src?: unknown; children?: React.ReactNode };
+    if (child.type === 'source' && typeof props.src === 'string' && props.src.trim()) {
+      found = props.src.trim();
+      return;
+    }
+    if (props.children) {
+      found = extractVideoSourceFromChildren(props.children);
+    }
+  });
+  return found;
 }
 
 export const mdxComponents = {
@@ -87,6 +117,8 @@ export const mdxComponents = {
   Embed,
   Video,
   AbcNotation,
+  MermaidDiagram,
+  DrawBoard,
   ParasolSeedMorphPlate,
   MotionPhysicsComparatorPlate,
   BaselineMeasurePlate,
@@ -127,10 +159,44 @@ export const mdxComponents = {
     className = '',
     style,
     'data-abc-notation': abcNotation,
+    'data-mermaid-source': mermaidSource,
+    'data-video-fence': videoFence,
+    'data-draw-fence': drawFence,
     ...rest
   }: CustomPreProps) => {
     if (typeof abcNotation === 'string' && abcNotation.trim().length > 0) {
       return <AbcNotationBlock notation={abcNotation} />;
+    }
+    if (typeof mermaidSource === 'string' && mermaidSource.trim().length > 0) {
+      return <MermaidDiagramBlock source={mermaidSource} />;
+    }
+    if (typeof videoFence === 'string' && videoFence.trim().length > 0) {
+      const parsed = parseVideoFence(videoFence);
+      return (
+        <MediaVideo
+          src={parsed.src}
+          poster={parsed.poster}
+          caption={parsed.caption}
+          title={parsed.title}
+          loop={parsed.loop}
+          muted={parsed.muted}
+          autoPlay={parsed.autoplay}
+          aspect={parsed.aspect}
+        />
+      );
+    }
+    if (typeof drawFence === 'string' && drawFence.trim().length > 0) {
+      const parsed = parseDrawFence(drawFence);
+      return (
+        <SonagiDrawBlock
+          src={parsed.src}
+          title={parsed.title}
+          file={parsed.file}
+          href={parsed.href}
+          caption={parsed.caption}
+          credit={parsed.credit}
+        />
+      );
     }
     return (
       <pre
@@ -142,19 +208,65 @@ export const mdxComponents = {
       </pre>
     );
   },
+  video: ({
+    src,
+    poster,
+    title,
+    caption,
+    loop,
+    muted,
+    autoPlay,
+    className = '',
+    children,
+  }: CustomVideoProps) => {
+    const resolvedSrc =
+      typeof src === 'string' && src.trim().length > 0
+        ? src
+        : extractVideoSourceFromChildren(children);
+    return (
+      <MediaVideo
+        src={resolvedSrc}
+        poster={typeof poster === 'string' ? poster : undefined}
+        title={typeof title === 'string' ? title : undefined}
+        caption={typeof caption === 'string' ? caption : undefined}
+        loop={Boolean(loop)}
+        muted={Boolean(muted)}
+        autoPlay={Boolean(autoPlay)}
+        className={className}
+      />
+    );
+  },
   img: ({
     src,
     alt = '',
+    title,
+    width,
+    height,
     className = '',
     'data-inline': dataInline,
-  }: CustomImgProps) => (
-    <MediaFigure
-      src={typeof src === 'string' ? src : undefined}
-      alt={alt}
-      inline={dataInline === 'true'}
-      className={className}
-    />
-  ),
+  }: CustomImgProps) => {
+    const srcStr = typeof src === 'string' ? src : undefined;
+    if (srcStr && /\.(?:mp4|webm)(?:[?#].*)?$/i.test(srcStr.trim())) {
+      return (
+        <MediaVideo
+          src={srcStr}
+          caption={(typeof title === 'string' && title.trim()) || alt || undefined}
+          className={className}
+        />
+      );
+    }
+    return (
+      <MediaFigure
+        src={srcStr}
+        alt={alt}
+        title={typeof title === 'string' ? title : undefined}
+        width={width}
+        height={height}
+        inline={dataInline === 'true'}
+        className={className}
+      />
+    );
+  },
   blockquote: ({
     children,
     className = '',
@@ -228,18 +340,31 @@ export const mdxComponents = {
       );
     }
 
-    // 일반 외부 링크
-    if (href?.startsWith('http')) {
+    const safeHref = sanitizeMarkdownHref(href);
+    if (!safeHref) {
       return (
-        <a href={href} target="_blank" rel="noopener noreferrer" {...rest}>
+        <span
+          className="underline decoration-dotted underline-offset-4"
+          style={{ color: 'var(--mds-color-text-secondary)' }}
+          data-unsafe-link="blocked"
+        >
+          {children}
+        </span>
+      );
+    }
+
+    // 일반 외부 링크
+    if (safeHref.startsWith('http://') || safeHref.startsWith('https://')) {
+      return (
+        <a href={safeHref} target="_blank" rel="noopener noreferrer" {...rest}>
           {children}
         </a>
       );
     }
 
-    // 내부 링크
+    // 내부 링크 및 앵커/mailto
     return (
-      <Link href={href || '#'} {...rest}>
+      <Link href={safeHref} {...rest}>
         {children}
       </Link>
     );
@@ -268,7 +393,7 @@ export function normalizeMarkdownForMdx(raw: string): string {
 export const mdxOptions = {
   remarkPlugins: [remarkGfm, remarkWikilinks],
   rehypePlugins: [
-    rehypeAbcBlocks,
+    rehypeRichMediaBlocks,
     rehypeHighlight,
     rehypeUnwrapImages,
     rehypeObsidianFeatures,
